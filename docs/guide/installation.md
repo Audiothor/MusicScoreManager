@@ -85,6 +85,13 @@ Pour les musiciens ne disposant pas des services Google ou souhaitant une instal
    *(Optionnel : faites un clic droit sur l'exécutable pour créer un raccourci sur le Bureau ou l'épingler à la Barre des tâches).*
 4. **Remarque Windows SmartScreen** : Si un écran bleu « Windows a protégé votre ordinateur » s'affiche au premier démarrage, cliquez sur **« Informations complémentaires »** puis sur le bouton **« Exécuter quand même »**.
 
+> **ℹ️ Compatibilité & spécificités de la version Windows :**  
+> La version Windows propose l'essentiel complet de Music Score Manager (bibliothèque, dossiers, étiquettes, visualiseur PDF 1 & 2 pages, annotations, métronome, lecteur audio multi-pistes, enregistreur de prises micro, setlists, exports `.msmscore`/`.msmsetlist`, sauvegardes `.zip`, atelier PDF et partage Wi-Fi sur réseau local en autorisant le pare-feu Windows).  
+> **Deux fonctions restent pour l'instant réservées à Android** (et sont clairement indiquées comme telles dans l'interface Windows) :
+> - L'**écoute microphone en direct de l'accordeur** *(le diapason de référence `🔊` reste pleinement fonctionnel sous Windows)*.
+> - Le pilotage par **pédaliers Bluetooth HID / contrôleurs MIDI**.
+> *(Pour le Scanner papier sur PC sans caméra, utilisez le bouton « Choisir une image ».)*
+
 ---
 
 ### 🛠️ Pour les Développeurs : Compilation depuis les Sources (.NET MAUI)

@@ -1326,5 +1326,7 @@
   "Viewer_Audio_TrackList_Tooltip": "Kies een audiotrack",
   "Viewer_Audio_PrevTrack": "Vorige track",
   "Viewer_Audio_NextTrack": "Volgende track",
-  "Viewer_Audio_Volume": "Audiovolume"
+  "Viewer_Audio_Volume": "Audiovolume",
+  "Viewer_Tuner_Mic_Windows_Unavailable": "🎙️ Stemmer-microfoon (alleen Android)",
+  "Settings_Android_Only_Badge": "Alleen Android"
 }

@@ -72,6 +72,16 @@ public partial class ViewerPage
             _currentTunerInstrument = TunerService.Instance.Instruments[0];
             PopulateTunerNotePicker(_currentTunerInstrument);
         }
+
+#if WINDOWS
+        if (TunerMicButton != null)
+        {
+            var loc = LocalizationService.Instance;
+            TunerMicButton.IsEnabled = false;
+            TunerMicButton.Opacity = 0.45;
+            TunerMicButton.Text = loc.GetString("Viewer_Tuner_Mic_Windows_Unavailable", "🎙️ Micro accordeur (Android uniquement)");
+        }
+#endif
     }
 
 
@@ -276,6 +286,9 @@ public partial class ViewerPage
 
     private async void OnTunerMicClicked(object sender, EventArgs e)
     {
+#if WINDOWS
+        return;
+#else
         if (TunerService.Instance.IsListening)
         {
             StopTunerListening();
@@ -284,6 +297,7 @@ public partial class ViewerPage
         {
             await StartTunerListeningAsync();
         }
+#endif
     }
 
     private async Task StartTunerListeningAsync()

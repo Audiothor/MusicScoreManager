@@ -6,6 +6,7 @@ Ce document consigne l'historique officiel de toutes les versions de l'applicati
 
 ## Sommaire des Versions
 
+- [v3.4.7 — 29/11/2026](#v347-29112026)
 - [v3.4.6 — 29/11/2026](#v346-29112026)
 - [v3.4.5 — 29/11/2026](#v345-29112026)
 - [v3.4.4 — 29/11/2026](#v344-29112026)
@@ -74,6 +75,18 @@ Ce document consigne l'historique officiel de toutes les versions de l'applicati
 - [v2.5.2 — 07/10/2026](#v252-07102026)
 - [v2.5.1 — 07/10/2026](#v251-07102026)
 - [v2.5.0 — 07/10/2026](#v250-07102026)
+
+---
+
+## v3.4.7 — 29/11/2026
+
+### 1. Clarté & Expérience Utilisateur Windows (0 % impact Android)
+- **1.1. Indication claire des 2 fonctions matérielles réservées à Android (`#if WINDOWS`) :**
+  - **Accordeur (`ViewerPage.Tuner.cs`) :** le bouton d'écoute micro est grisé sous Windows avec le libellé explicite *« 🎙️ Micro accordeur (Android uniquement) »*, tout en conservant le diapason de référence (`🔊`) pleinement fonctionnel.
+  - **Pédaliers Bluetooth HID / MIDI (`SettingsPage`) :** la ligne est grisée sous Windows avec un badge *« Android uniquement »* afin d'éviter toute confusion.
+  - Traduction complète de ces 2 nouveaux libellés dans les **8 langues** (`fr`, `en`, `de`, `es`, `it`, `nl`, `pl`, `pt`).
+- **1.2. Documentation Windows clarifiée :**
+  - Ajout d'un encadré transparent sur les capacités et spécificités Windows dans `docs/guide/installation.md` / `.en.md`, `README.md` / `README.fr.md` et `docs/guide/ROADMAP.md` / `.en.md`.
 
 ---
 

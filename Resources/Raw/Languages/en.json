@@ -1326,5 +1326,7 @@
   "Viewer_Audio_TrackList_Tooltip": "Choose an audio track",
   "Viewer_Audio_PrevTrack": "Previous track",
   "Viewer_Audio_NextTrack": "Next track",
-  "Viewer_Audio_Volume": "Audio volume"
+  "Viewer_Audio_Volume": "Audio volume",
+  "Viewer_Tuner_Mic_Windows_Unavailable": "🎙️ Tuner Mic (Android only)",
+  "Settings_Android_Only_Badge": "Android only"
 }

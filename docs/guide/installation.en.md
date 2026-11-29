@@ -85,6 +85,13 @@ For musicians without Google Play Services or those looking for an autonomous of
    *(Optional: right-click the executable to create a Desktop shortcut or pin it to your Taskbar).*
 4. **Windows SmartScreen Note**: If a blue screen appears stating "Windows protected your PC", click **"More info"** and then **"Run anyway"**.
 
+> **ℹ️ Windows Version Compatibility & Specifics:**  
+> The Windows edition provides the core Music Score Manager experience (library, folders, tags, 1 & 2-page PDF viewer, annotations, metronome, multi-track audio player, practice mic recorder, setlists, `.msmscore`/`.msmsetlist` packages, `.zip` backups, PDF assembler, and local Wi-Fi sharing when allowed through Windows Firewall).  
+> **Two hardware-specific features are currently Android-only** (and clearly marked as such in the Windows UI):
+> - **Live microphone pitch detection in the Tuner** *(the reference pitch tone generator `🔊` works normally on Windows)*.
+> - **Bluetooth HID page-turner pedals & MIDI controllers**.
+> *(For the Paper Scanner on PCs without a camera, use the "Pick Image" button.)*
+
 ---
 
 ### 🛠️ For Developers: Building from Source (.NET MAUI)

@@ -78,6 +78,7 @@ Pour les appareils sans Google Play ou pour une utilisation 100% autonome :
 2. Extrayez l'archive dans le répertoire de votre choix (ex. `C:\Programmes\MusicScoreManager`).
 3. Lancez `MusicScoreManager.exe` (vous pouvez créer un raccourci Bureau ou l'épingler à la Barre des tâches).
 4. *(Si Windows SmartScreen affiche un écran de protection au 1er lancement, cliquez sur « Informations complémentaires » puis « Exécuter quand même »).*
+5. *Spécificités Windows :* Toutes les fonctions principales (bibliothèque, visualiseur PDF 1/2 pages, annotations, métronome, lecteur audio multi-pistes, enregistreur de prises micro, setlists, exports `.msmscore`/`.msmsetlist`, sauvegardes `.zip`, partage Wi-Fi local) fonctionnent nativement. Deux fonctions matérielles restent **réservées à Android** (clairement grisées sous Windows) : l'écoute micro en direct de l'accordeur *(le diapason de référence fonctionne)* et les pédaliers Bluetooth HID / MIDI.
 
 ---
 

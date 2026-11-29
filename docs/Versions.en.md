@@ -6,6 +6,7 @@ This document contains the official changelog of all versions of **Music Score M
 
 ## Versions Index
 
+- [v3.4.7 — 29/11/2026](#v347-29112026)
 - [v3.4.6 — 29/11/2026](#v346-29112026)
 - [v3.4.5 — 29/11/2026](#v345-29112026)
 - [v3.4.4 — 29/11/2026](#v344-29112026)
@@ -74,6 +75,18 @@ This document contains the official changelog of all versions of **Music Score M
 - [v2.5.2 — 07/10/2026](#v252-07102026)
 - [v2.5.1 — 07/10/2026](#v251-07102026)
 - [v2.5.0 — 07/10/2026](#v250-07102026)
+
+---
+
+## v3.4.7 — 29/11/2026
+
+### 1. Windows UX Clarity & Documentation (0% Android Impact)
+- **1.1. Explicit UI Guards for the 2 Android-Only Hardware Features (`#if WINDOWS`):**
+  - **Tuner (`ViewerPage.Tuner.cs`):** disables and greys out the live mic button on Windows with a clear *"🎙️ Tuner Mic (Android only)"* label while keeping the reference pitch tone generator (`🔊`) fully functional.
+  - **Bluetooth HID / MIDI Pedals (`SettingsPage`):** greys out the menu row on Windows with an *"Android only"* badge to eliminate any ambiguity.
+  - Translated across all **8 languages** (`fr`, `en`, `de`, `es`, `it`, `nl`, `pl`, `pt`).
+- **1.2. Updated Windows Compatibility Documentation:**
+  - Added clear Windows compatibility notes in `docs/guide/installation.md` / `.en.md`, `README.md` / `README.fr.md`, and `docs/guide/ROADMAP.md` / `.en.md`.
 
 ---
 

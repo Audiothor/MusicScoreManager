@@ -1326,5 +1326,7 @@
   "Viewer_Audio_TrackList_Tooltip": "Choisir une piste audio",
   "Viewer_Audio_PrevTrack": "Piste précédente",
   "Viewer_Audio_NextTrack": "Piste suivante",
-  "Viewer_Audio_Volume": "Volume audio"
+  "Viewer_Audio_Volume": "Volume audio",
+  "Viewer_Tuner_Mic_Windows_Unavailable": "🎙️ Micro accordeur (Android uniquement)",
+  "Settings_Android_Only_Badge": "Android uniquement"
 }

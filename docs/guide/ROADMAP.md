@@ -28,8 +28,8 @@ Plus complexes (chantiers lourds ou bloquants) :
     Demi-tours de page (Half-page turns) : Refonte du lecteur pour afficher simultanément la moitié haute de la page suivante en haut et la moitié basse de la page actuelle en bas (séparées par une fine ligne bleue) et recalibrer le placement des annotations.
     -> A ETUDIER : si les utilisateurs sont fortement demandeurs
 
-    Portage Windows : Réécriture nécessaire de toutes les briques liées au matériel Android (Wi-Fi Direct P2P, scanner caméra, gestion des fichiers).
-    -> A ETUDIER : actuellement une partie de l'application fonctionne complètement sous Windows.
+    Portage complet Windows : L'application fonctionne déjà à ~95 % sous Windows (bibliothèque, visualiseur 1/2 pages, annotations, métronome, lecteur audio, enregistreur micro, setlists, exports/sauvegardes, Wi-Fi local). Reste à porter l'écoute micro de l'accordeur (WASAPI) et l'interception matérielle des pédaliers Bluetooth HID / MIDI.
+    -> A ETUDIER selon la demande des utilisateurs Windows.
 
     Synchronisation Cloud temps réel : Gestion complexe des conflits de fusion SQLite/PDF hors ligne et obligation de modifier la déclaration de confidentialité Google Play.
     -> NON RETENU POUR LE MOMENT : les utilisateurs préfèrent avoir une solution locale

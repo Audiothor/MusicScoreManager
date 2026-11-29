@@ -8,6 +8,11 @@ public partial class SettingsPage : ContentPage
     {
         InitializeComponent();
         VersionLabel.Text = $"v{AppInfo.VersionString}";
+#if WINDOWS
+        if (SettingsPedalsRow != null) SettingsPedalsRow.Opacity = 0.45;
+        if (SettingsPedalsAndroidBadge != null) SettingsPedalsAndroidBadge.IsVisible = true;
+        if (SettingsPedalsArrowLabel != null) SettingsPedalsArrowLabel.IsVisible = false;
+#endif
     }
 
     protected override void OnAppearing()
@@ -55,9 +60,13 @@ public partial class SettingsPage : ContentPage
 
     private async void OnSettingsPedalsTapped(object sender, TappedEventArgs e)
     {
+#if WINDOWS
+        return;
+#else
         if (_isNavigating) return;
         _isNavigating = true;
         await Navigation.PushAsync(new SettingsPedalsPage());
+#endif
     }
 
     private async void OnSettingsAppTapped(object sender, TappedEventArgs e)

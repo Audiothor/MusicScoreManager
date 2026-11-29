@@ -16,13 +16,13 @@
 		<ApplicationId>com.audiothor.musicscoremanager</ApplicationId>
 		<ApplicationIdGuid>3E6F90A1-B8D2-4E05-98E3-C9E2BCBE0F1F</ApplicationIdGuid>
 
-		<ApplicationDisplayVersion>3.4.6</ApplicationDisplayVersion>
-		<ApplicationVersion>34006</ApplicationVersion>
-		<Version>3.4.6</Version>
-		<AssemblyVersion>3.4.6.0</AssemblyVersion>
-		<FileVersion>3.4.6.0</FileVersion>
-		<InformationalVersion>3.4.6</InformationalVersion>
-		<!-- Version actuelle : v3.4.6 "Correction Windows Desktop : ajout de Desktop= sur 154 balises OnIdiom XAML (affichage des modales d'importation, export, menus et barres d'outils sous Windows, zéro impact Android)" -->
+		<ApplicationDisplayVersion>3.4.7</ApplicationDisplayVersion>
+		<ApplicationVersion>34007</ApplicationVersion>
+		<Version>3.4.7</Version>
+		<AssemblyVersion>3.4.7.0</AssemblyVersion>
+		<FileVersion>3.4.7.0</FileVersion>
+		<InformationalVersion>3.4.7</InformationalVersion>
+		<!-- Version actuelle : v3.4.7 "Clarté Windows : désactivation explicite avec badge 'Android uniquement' pour les 2 fonctions matérielles Android (micro accordeur et pédaliers HID/MIDI) et documentation Windows mise à jour (0% impact Android)" -->
 
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>

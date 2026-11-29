@@ -1326,5 +1326,7 @@
   "Viewer_Audio_TrackList_Tooltip": "Escolher uma faixa de áudio",
   "Viewer_Audio_PrevTrack": "Faixa anterior",
   "Viewer_Audio_NextTrack": "Próxima faixa",
-  "Viewer_Audio_Volume": "Volume do áudio"
+  "Viewer_Audio_Volume": "Volume do áudio",
+  "Viewer_Tuner_Mic_Windows_Unavailable": "🎙️ Microfone afinador (somente Android)",
+  "Settings_Android_Only_Badge": "Somente Android"
 }

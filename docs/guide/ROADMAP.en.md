@@ -28,8 +28,8 @@ None at the moment
 - **Half-page turns:** Overhaul of the reader to simultaneously display two different half-pages and recalibrate annotation placement.
   -> UNDER CONSIDERATION: if there is strong user demand
 
-- **Windows Port:** Necessary rewrite of all modules tied to Android hardware (Wi-Fi Direct P2P, camera scanner, file management).
-  -> UNDER CONSIDERATION: currently, part of the application already runs completely on Windows.
+- **Full Windows Hardware Parity:** ~95% of the application already runs natively on Windows (library, 1/2-page viewer, annotations, metronome, audio player, mic recorder, setlists, exports/backups, local Wi-Fi transfer). Remaining items: live tuner mic capture (WASAPI) and Bluetooth HID / MIDI pedal interception.
+  -> UNDER CONSIDERATION depending on Windows user demand.
 
 - **Real-time Cloud Sync:** Complex handling of offline SQLite/PDF merge conflicts and requirement to update the Google Play privacy policy.
   -> NOT APPROVED FOR NOW: users prefer a local solution
