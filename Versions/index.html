@@ -917,6 +917,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#v346-29112026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v3.4.6 — 29/11/2026
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="v3.4.6 — 29/11/2026">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-correction-critique-windows-desktop-zero-impact-android" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Correction Critique Windows Desktop (Zéro impact Android)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#v345-29112026" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4527,6 +4555,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#v346-29112026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v3.4.6 — 29/11/2026
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="v3.4.6 — 29/11/2026">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-correction-critique-windows-desktop-zero-impact-android" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Correction Critique Windows Desktop (Zéro impact Android)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#v345-29112026" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8116,6 +8172,7 @@
 <hr />
 <h2 id="sommaire-des-versions">Sommaire des Versions</h2>
 <ul>
+<li><a href="#v346-29112026">v3.4.6 — 29/11/2026</a></li>
 <li><a href="#v345-29112026">v3.4.5 — 29/11/2026</a></li>
 <li><a href="#v344-29112026">v3.4.4 — 29/11/2026</a></li>
 <li><a href="#v343-29112026">v3.4.3 — 29/11/2026</a></li>
@@ -8183,6 +8240,15 @@
 <li><a href="#v252-07102026">v2.5.2 — 07/10/2026</a></li>
 <li><a href="#v251-07102026">v2.5.1 — 07/10/2026</a></li>
 <li><a href="#v250-07102026">v2.5.0 — 07/10/2026</a></li>
+</ul>
+<hr />
+<h2 id="v346-29112026">v3.4.6 — 29/11/2026</h2>
+<h3 id="1-correction-critique-windows-desktop-zero-impact-android">1. Correction Critique Windows Desktop (Zéro impact Android)</h3>
+<ul>
+<li><strong>1.1. Affichage des modales d'importation, menus contextuels et barres d'outils sous Windows :</strong></li>
+<li>Ajout de la cible <code>Desktop=...</code> (identique à <code>Tablet=...</code>) sur les <strong>154 expressions XAML <code>{OnIdiom}</code></strong> dans <code>ScoresPage.xaml</code> (70), <code>SetlistsPage.xaml</code> (26), <code>SetlistEditPage.xaml</code> (14) et <code>ViewerPage.xaml</code> (44).</li>
+<li>Résout le bug où <code>WidthRequest</code> / <code>MaximumWidthRequest</code> s'évaluaient à <code>0 px</code> sous Windows (<code>DeviceIdiom.Desktop</code>), rendant invisible la boîte modale d'importation (<em>Copier / Lier le fichier</em>) ainsi que les menus contextuels et la barre d'annotations.</li>
+<li>Impact <strong>strictement nul</strong> sur Android Téléphone et Android Tablette.</li>
 </ul>
 <hr />
 <h2 id="v345-29112026">v3.4.5 — 29/11/2026</h2>
