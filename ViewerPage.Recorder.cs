@@ -34,6 +34,22 @@ public partial class ViewerPage
             }
 
             RecorderOverlay.IsVisible = true;
+            // Éviter la superposition directe si le lecteur audio est déjà affiché au même endroit
+            if (AudioPlayerOverlay != null && AudioPlayerOverlay.IsVisible
+                && Math.Abs(RecorderOverlay.TranslationX - AudioPlayerOverlay.TranslationX) < 35
+                && Math.Abs(RecorderOverlay.TranslationY - AudioPlayerOverlay.TranslationY) < 35)
+            {
+                double audioH = AudioPlayerOverlay.Height > 0 ? AudioPlayerOverlay.Height : 185;
+                double targetY = AudioPlayerOverlay.TranslationY + audioH + 12;
+                if (this.Height > 0)
+                {
+                    double recH = RecorderOverlay.Height > 0 ? RecorderOverlay.Height : 220;
+                    double maxY = Math.Max(0, this.Height - 52 - recH - 10);
+                    targetY = Math.Min(targetY, maxY);
+                }
+                RecorderOverlay.TranslationY = targetY;
+            }
+            BringOverlayToFront(RecorderOverlay);
             RefreshRecorderTakesUI();
             UpdateRecorderControlsUI(AudioRecorderService.Instance.IsRecording);
         }
@@ -68,6 +84,7 @@ public partial class ViewerPage
     private void OnRecorderBoxTapped(object? sender, EventArgs e)
     {
         // Absorbe les clics pour éviter de fermer ou tourner la page derrière l'overlay
+        BringOverlayToFront(RecorderOverlay);
     }
 
     private void OnRecorderPanUpdated(object? sender, PanUpdatedEventArgs e)
@@ -76,12 +93,28 @@ public partial class ViewerPage
         switch (e.StatusType)
         {
             case GestureStatus.Started:
+                BringOverlayToFront(RecorderOverlay);
                 _recorderXBase = RecorderOverlay.TranslationX;
                 _recorderYBase = RecorderOverlay.TranslationY;
                 break;
             case GestureStatus.Running:
-                RecorderOverlay.TranslationX = _recorderXBase + e.TotalX;
-                RecorderOverlay.TranslationY = _recorderYBase + e.TotalY;
+                double newX = _recorderXBase + e.TotalX;
+                double newY = _recorderYBase + e.TotalY;
+                if (this.Width > 0 && this.Height > 0)
+                {
+                    double w = RecorderOverlay.Width > 0 ? RecorderOverlay.Width : 330;
+                    double h = RecorderOverlay.Height > 0 ? RecorderOverlay.Height : 220;
+                    double halfSpaceX = Math.Max(0, (this.Width - w) / 2.0 - 6);
+                    double minX = -halfSpaceX;
+                    double maxX = halfSpaceX;
+                    double baseY = RecorderOverlay.Y > 0 ? RecorderOverlay.Y : 52;
+                    double minY = -(baseY - 6);
+                    double maxY = Math.Max(minY, this.Height - baseY - h - 6);
+                    newX = Math.Clamp(newX, minX, maxX);
+                    newY = Math.Clamp(newY, minY, maxY);
+                }
+                RecorderOverlay.TranslationX = newX;
+                RecorderOverlay.TranslationY = newY;
                 break;
         }
     }

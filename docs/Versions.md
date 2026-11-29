@@ -6,6 +6,7 @@ Ce document consigne l'historique officiel de toutes les versions de l'applicati
 
 ## Sommaire des Versions
 
+- [v3.4.3 — 29/11/2026](#v343-29112026)
 - [v3.4.2 — 27/11/2026](#v342-27112026)
 - [v3.4.1 — 27/11/2026](#v341-27112026)
 - [v3.4.0 — 27/11/2026](#v340-27112026)
@@ -70,6 +71,19 @@ Ce document consigne l'historique officiel de toutes les versions de l'applicati
 - [v2.5.2 — 07/10/2026](#v252-07102026)
 - [v2.5.1 — 07/10/2026](#v251-07102026)
 - [v2.5.0 — 07/10/2026](#v250-07102026)
+
+---
+
+## v3.4.3 — 29/11/2026
+
+### 1. Corrections de Bugs (`ViewerPage`)
+- **1.1. Suppression du fond gris derrière la Boîte à outils :**
+  - Remplacement du `BoxView Color="Transparent"` (`ToolsDrawerBackdrop`) par un `Grid BackgroundColor="#01000000"`, supprimant totalement le voile gris qui masquait la partition sous Windows/MAUI lorsque la Boîte à outils était ouverte.
+- **1.2. Déplacement simultané fluide Lecteur Audio + Enregistreur :**
+  - Ajout d'un décalage automatique à l'ouverture lorsque les deux fenêtres sont visibles afin qu'elles ne se superposent plus au même emplacement.
+  - Ajout d'une mise au premier plan dynamique (`BringOverlayToFront`), de poignées de déplacement dédiées sur les deux en-têtes (`PanGestureRecognizer`) et d'un bornage écran propre sur l'Enregistreur.
+- **1.3. Protection contre la fermeture accidentelle d'une partition en concert (`OnBackButtonPressed`) :**
+  - Interception du geste système **Retour Android** (balayage accidentel depuis le bord gauche/droit de la tablette en tournant une page) : ferme d'abord les tiroirs/modales ouverts, et en pleine lecture ouvre le Menu Central au lieu de quitter brutalement la partition/setlist.
 
 ---
 

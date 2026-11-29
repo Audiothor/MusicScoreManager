@@ -358,6 +358,7 @@ public partial class ViewerPage
     private void OnAudioBoxTapped(object? sender, EventArgs e)
     {
         // Absorbe les taps pour éviter de tourner la page ou d'ouvrir le menu central derrière le lecteur
+        BringOverlayToFront(AudioPlayerOverlay);
     }
 
     private void OnAudioPositionChanged(object? sender, MediaPositionChangedEventArgs e)
@@ -748,6 +749,7 @@ public partial class ViewerPage
         switch (e.StatusType)
         {
             case GestureStatus.Started:
+                BringOverlayToFront(AudioPlayerOverlay);
                 _audioPlayerXBase = AudioPlayerOverlay.TranslationX;
                 _audioPlayerYBase = AudioPlayerOverlay.TranslationY;
                 break;

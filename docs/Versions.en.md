@@ -6,6 +6,7 @@ This document contains the official changelog of all versions of **Music Score M
 
 ## Versions Index
 
+- [v3.4.3 — 29/11/2026](#v343-29112026)
 - [v3.4.2 — 27/11/2026](#v342-27112026)
 - [v3.4.1 — 27/11/2026](#v341-27112026)
 - [v3.4.0 — 27/11/2026](#v340-27112026)
@@ -70,6 +71,19 @@ This document contains the official changelog of all versions of **Music Score M
 - [v2.5.2 — 07/10/2026](#v252-07102026)
 - [v2.5.1 — 07/10/2026](#v251-07102026)
 - [v2.5.0 — 07/10/2026](#v250-07102026)
+
+---
+
+## v3.4.3 — 29/11/2026
+
+### 1. Bug Fixes (`ViewerPage`)
+- **1.1. Removed Grey Backdrop Behind Quick Tools Drawer:**
+  - Replaced `BoxView Color="Transparent"` (`ToolsDrawerBackdrop`) with `Grid BackgroundColor="#01000000"`, completely eliminating the grey veil that obscured the score when opening the Tools Drawer.
+- **1.2. Smooth Simultaneous Dragging of Audio Player & Recorder:**
+  - Auto-staggers initial vertical position when both overlays are open so they never stack directly on top of each other.
+  - Added dynamic bring-to-front (`BringOverlayToFront`), dedicated header `PanGestureRecognizer` handles on both overlays, and full-screen bounds clamping on the Recorder.
+- **1.3. Protection Against Accidental Score Exit in Setlists (`OnBackButtonPressed`):**
+  - Intercepts Android system Back / edge-swipe gestures during score reading: closes open modals/drawers first, and otherwise opens the Central Menu instead of abruptly closing the active score or setlist.
 
 ---
 

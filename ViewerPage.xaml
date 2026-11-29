@@ -151,16 +151,16 @@
             </Border.GestureRecognizers>
             <VerticalStackLayout Spacing="5">
                 <!-- Entête : Poignée de déplacement, Icône, Titre, Sélecteur liste (si > 1), Fermer -->
-                <Grid ColumnDefinitions="Auto, *, Auto, Auto" ColumnSpacing="4" VerticalOptions="Center">
-                    <HorizontalStackLayout Grid.Column="0" Spacing="4" VerticalOptions="Center">
+                <Grid ColumnDefinitions="Auto, *, Auto, Auto" ColumnSpacing="4" VerticalOptions="Center" Padding="0,2">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnAudioBoxTapped" />
+                        <PanGestureRecognizer PanUpdated="OnAudioPlayerPanUpdated" />
+                    </Grid.GestureRecognizers>
+                    <HorizontalStackLayout Grid.Column="0" Spacing="4" VerticalOptions="Center" InputTransparent="True">
                         <Label Text="⠿" TextColor="#8888AA" FontSize="15" VerticalOptions="Center" />
                         <Label x:Name="AudioTrackIconLabel" Text="🎵" FontSize="12" VerticalOptions="Center" />
                     </HorizontalStackLayout>
-                    <Label Grid.Column="1" x:Name="AudioTrackNameLabel" Text="Audio" TextColor="White" FontSize="12" FontAttributes="Bold" LineBreakMode="TailTruncation" VerticalOptions="Center" Margin="2,0">
-                        <Label.GestureRecognizers>
-                            <TapGestureRecognizer Tapped="OnAudioTrackListToggleClicked" />
-                        </Label.GestureRecognizers>
-                    </Label>
+                    <Label Grid.Column="1" x:Name="AudioTrackNameLabel" Text="Audio" TextColor="White" FontSize="12" FontAttributes="Bold" LineBreakMode="TailTruncation" VerticalOptions="Center" Margin="2,0" InputTransparent="True" />
                     <Button Grid.Column="2"
                             x:Name="AudioTrackListToggleBtn"
                             IsVisible="False"
@@ -1525,17 +1525,17 @@
             </ContentView.GestureRecognizers>
         </ContentView>
 
-        <!-- Arrière-plan transparent du tiroir pour fermer au clic en dehors -->
-        <BoxView x:Name="ToolsDrawerBackdrop"
-                 IsVisible="False"
-                 Color="Transparent"
-                 HorizontalOptions="Fill"
-                 VerticalOptions="Fill"
-                 ZIndex="998">
-            <BoxView.GestureRecognizers>
+        <!-- Arrière-plan 100 % transparent du tiroir pour fermer au clic en dehors sans masquer la partition -->
+        <Grid x:Name="ToolsDrawerBackdrop"
+              IsVisible="False"
+              BackgroundColor="#01000000"
+              HorizontalOptions="Fill"
+              VerticalOptions="Fill"
+              ZIndex="998">
+            <Grid.GestureRecognizers>
                 <TapGestureRecognizer Tapped="OnCloseToolsDrawerClicked" />
-            </BoxView.GestureRecognizers>
-        </BoxView>
+            </Grid.GestureRecognizers>
+        </Grid>
 
         <!-- TIROIR / BOÎTE À OUTILS (Popover Haut-Droite - au-dessus de tous les affichages) -->
         <Border x:Name="ToolsDrawerOverlay"
@@ -1771,14 +1771,19 @@
             </Border.GestureRecognizers>
             <VerticalStackLayout Spacing="10">
                 <!-- En-tête déplaçable -->
-                <Grid ColumnDefinitions="Auto, *, Auto">
-                    <Label Grid.Column="0" Text="⠿" TextColor="#888899" FontSize="18" VerticalOptions="Center" Margin="0,0,8,0" />
+                <Grid ColumnDefinitions="Auto, *, Auto" Padding="0,2">
+                    <Grid.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnRecorderBoxTapped" />
+                        <PanGestureRecognizer PanUpdated="OnRecorderPanUpdated" />
+                    </Grid.GestureRecognizers>
+                    <Label Grid.Column="0" Text="⠿" TextColor="#888899" FontSize="18" VerticalOptions="Center" Margin="0,0,8,0" InputTransparent="True" />
                     <Label Grid.Column="1"
                            Text="{Binding [Recorder_Overlay_Title], Source={x:Static services:LocalizationService.Instance}}"
                            TextColor="White"
                            FontSize="15"
                            FontAttributes="Bold"
-                           VerticalOptions="Center" />
+                           VerticalOptions="Center"
+                           InputTransparent="True" />
                     <Button Grid.Column="2"
                             Text="✕"
                             BackgroundColor="Transparent"

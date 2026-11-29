@@ -754,6 +754,59 @@ public partial class ViewerPage : ContentPage
     }
 
 
+    private int _topOverlayZIndex = 1210;
+
+    private void BringOverlayToFront(VisualElement? overlay)
+    {
+        if (overlay == null) return;
+        _topOverlayZIndex++;
+        if (_topOverlayZIndex > 1900)
+        {
+            // Réinitialisation propre sous ViewerLoadingOverlay (2000)
+            if (AudioPlayerOverlay != null) AudioPlayerOverlay.ZIndex = 1202;
+            if (RecorderOverlay != null) RecorderOverlay.ZIndex = 1205;
+            if (TunerOverlay != null) TunerOverlay.ZIndex = 1200;
+            _topOverlayZIndex = 1210;
+        }
+        overlay.ZIndex = _topOverlayZIndex;
+    }
+
+    protected override bool OnBackButtonPressed()
+    {
+        // 1. Fermer d'abord toute fenêtre modale ou tiroir ouvert
+        if (GoToPageModal != null && GoToPageModal.IsVisible)
+        {
+            OnGoToPageCancelClicked(this, EventArgs.Empty);
+            return true;
+        }
+        if (MetronomeSettingsModal != null && MetronomeSettingsModal.IsVisible)
+        {
+            OnCloseMetronomeSettingsModalClicked(this, EventArgs.Empty);
+            return true;
+        }
+        if (ToolsDrawerOverlay != null && ToolsDrawerOverlay.IsVisible)
+        {
+            SetToolsDrawerVisibility(false);
+            return true;
+        }
+        if (SetlistProgressOverlay != null && SetlistProgressOverlay.IsVisible)
+        {
+            SetlistProgressOverlay.IsVisible = false;
+            return true;
+        }
+        if (CentralMenuOverlay != null && CentralMenuOverlay.IsVisible)
+        {
+            OnCloseMenuClicked(this, EventArgs.Empty);
+            return true;
+        }
+
+        // 2. En pleine lecture de partition / setlist : empêcher la fermeture accidentelle
+        // (ex: geste Retour Android par balayage sur le bord gauche/droit de la tablette)
+        // et ouvrir le menu central (où le bouton Accueil permet de quitter volontairement).
+        ShowMenu();
+        return true;
+    }
+
     private void OnToggleToolsDrawerTapped(object sender, EventArgs e)
     {
         bool willBeVisible = !(ToolsDrawerOverlay?.IsVisible ?? false);
@@ -929,6 +982,20 @@ public partial class ViewerPage : ContentPage
             }
             AudioPlayerOverlay.IsVisible = (_selectedAudioFile != null);
             if (AudioTrackListContainer != null) AudioTrackListContainer.IsVisible = false;
+            if (AudioPlayerOverlay.IsVisible)
+            {
+                if (RecorderOverlay != null && RecorderOverlay.IsVisible
+                    && Math.Abs(AudioPlayerOverlay.TranslationX - RecorderOverlay.TranslationX) < 35
+                    && Math.Abs(AudioPlayerOverlay.TranslationY - RecorderOverlay.TranslationY) < 35)
+                {
+                    AudioPlayerOverlay.TranslationY = Math.Max(0, RecorderOverlay.TranslationY - 210);
+                    if (Math.Abs(AudioPlayerOverlay.TranslationY - RecorderOverlay.TranslationY) < 35)
+                    {
+                        AudioPlayerOverlay.TranslationY = RecorderOverlay.TranslationY + 230;
+                    }
+                }
+                BringOverlayToFront(AudioPlayerOverlay);
+            }
         }
         else
         {
