@@ -6,6 +6,7 @@ This document contains the official changelog of all versions of **Music Score M
 
 ## Versions Index
 
+- [v3.4.4 — 29/11/2026](#v344-29112026)
 - [v3.4.3 — 29/11/2026](#v343-29112026)
 - [v3.4.2 — 27/11/2026](#v342-27112026)
 - [v3.4.1 — 27/11/2026](#v341-27112026)
@@ -71,6 +72,15 @@ This document contains the official changelog of all versions of **Music Score M
 - [v2.5.2 — 07/10/2026](#v252-07102026)
 - [v2.5.1 — 07/10/2026](#v251-07102026)
 - [v2.5.0 — 07/10/2026](#v250-07102026)
+
+---
+
+## v3.4.4 — 29/11/2026
+
+### 1. Android Stage Stability (`MainActivity`)
+- **1.1. Prevent Unexpected Score/Setlist Closure When Bluetooth Pedals Sleep or Reconnect:**
+  - Added `ConfigChanges.Keyboard | ConfigChanges.KeyboardHidden | ConfigChanges.Navigation` to `[Activity]` in `Platforms/Android/MainActivity.cs`.
+  - Prevents Android from destroying and recreating the activity (which previously reset navigation back to Home) whenever a Bluetooth HID page-turner pedal or hardware keyboard enters sleep mode, disconnects, or reconnects during live performance.
 
 ---
 

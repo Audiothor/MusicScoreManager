@@ -6,6 +6,7 @@ Ce document consigne l'historique officiel de toutes les versions de l'applicati
 
 ## Sommaire des Versions
 
+- [v3.4.4 — 29/11/2026](#v344-29112026)
 - [v3.4.3 — 29/11/2026](#v343-29112026)
 - [v3.4.2 — 27/11/2026](#v342-27112026)
 - [v3.4.1 — 27/11/2026](#v341-27112026)
@@ -71,6 +72,15 @@ Ce document consigne l'historique officiel de toutes les versions de l'applicati
 - [v2.5.2 — 07/10/2026](#v252-07102026)
 - [v2.5.1 — 07/10/2026](#v251-07102026)
 - [v2.5.0 — 07/10/2026](#v250-07102026)
+
+---
+
+## v3.4.4 — 29/11/2026
+
+### 1. Stabilité Scénique Android (`MainActivity`)
+- **1.1. Prévention de la fermeture intempestive d'une partition / setlist lors de la mise en veille d'une pédale Bluetooth :**
+  - Ajout des drapeaux `ConfigChanges.Keyboard | ConfigChanges.KeyboardHidden | ConfigChanges.Navigation` dans `[Activity]` de `Platforms/Android/MainActivity.cs`.
+  - Empêche Android de détruire et recréer l'activité (et donc de réinitialiser la navigation sur l'accueil) lorsqu'une pédale Bluetooth HID ou un clavier matériel passe en veille, se déconnecte ou se reconnecte en plein concert.
 
 ---
 
