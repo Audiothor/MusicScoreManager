@@ -6,6 +6,7 @@ This document contains the official changelog of all versions of **Music Score M
 
 ## Versions Index
 
+- [v3.4.5 — 29/11/2026](#v345-29112026)
 - [v3.4.4 — 29/11/2026](#v344-29112026)
 - [v3.4.3 — 29/11/2026](#v343-29112026)
 - [v3.4.2 — 27/11/2026](#v342-27112026)
@@ -72,6 +73,16 @@ This document contains the official changelog of all versions of **Music Score M
 - [v2.5.2 — 07/10/2026](#v252-07102026)
 - [v2.5.1 — 07/10/2026](#v251-07102026)
 - [v2.5.0 — 07/10/2026](#v250-07102026)
+
+---
+
+## v3.4.5 — 29/11/2026
+
+### 1. Saved Page Rotations (`ViewerPage` & Export / Wi-Fi Direct)
+- **1.1. Immediate Application of Saved Per-Page Rotations on Open:**
+  - Fixed a startup race condition in `ViewerPage.LoadPageAndContentImmediatelyAsync()` (`await LoadPageRotationsAsync()` before `LoadContentAsync()`): pages with saved rotations (e.g. 180°) now render right-side up immediately on the very first frame in both portrait and 2-page landscape modes, without needing to turn away and back.
+- **1.2. Per-Page Rotation Preservation in Exports & Wi-Fi Direct Shares:**
+  - Added `PageRotations` to `ScoreTransferMetadata` (`IWifiDirectTransferService`) and wired export/import in `ExportImportService` (`.msmscore`, `.msmsetlist`, and Wi-Fi Direct) so recipients automatically receive pages already oriented properly.
 
 ---
 

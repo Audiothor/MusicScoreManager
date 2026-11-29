@@ -68,6 +68,7 @@ namespace MusicScoreManager.Services
         public async Task<ScoreTransferMetadata> BuildScoreMetadataAsync(Score score, ExportOptions options)
         {
             var tags = await _databaseService.GetTagsForScoreAsync(score.Id);
+            var pageRotations = await _databaseService.GetPageRotationsForScoreAsync(score.Id);
             var annotations = options.IncludeAnnotations 
                 ? await _databaseService.GetAnnotationsForScoreAsync(score.Id) 
                 : new List<Annotation>();
@@ -80,6 +81,7 @@ namespace MusicScoreManager.Services
                 Type = score.Type,
                 Rotation = score.Rotation,
                 IsRotationSaved = score.IsRotationSaved,
+                PageRotations = pageRotations.ToDictionary(r => r.PageNumber, r => r.Rotation),
                 ShowMetronome = score.ShowMetronome,
                 BPM = score.BPM,
                 HasMetronomeSound = score.HasMetronomeSound,
@@ -513,6 +515,15 @@ namespace MusicScoreManager.Services
 
                         await _databaseService.SaveScoreAsync(scoreToUse);
 
+                        // Rotations page par page
+                        if (scoreMeta.PageRotations != null && scoreMeta.PageRotations.Count > 0)
+                        {
+                            foreach (var kvp in scoreMeta.PageRotations)
+                            {
+                                await _databaseService.SavePageRotationAsync(scoreToUse.Id, kvp.Key, kvp.Value);
+                            }
+                        }
+
                         // Tags
                         for (int i = 0; i < scoreMeta.Tags.Count; i++)
                         {
@@ -654,6 +665,14 @@ namespace MusicScoreManager.Services
                     };
 
                     await _databaseService.SaveScoreAsync(newScore);
+
+                    if (scoreMeta.PageRotations != null && scoreMeta.PageRotations.Count > 0)
+                    {
+                        foreach (var kvp in scoreMeta.PageRotations)
+                        {
+                            await _databaseService.SavePageRotationAsync(newScore.Id, kvp.Key, kvp.Value);
+                        }
+                    }
 
                     for (int i = 0; i < scoreMeta.Tags.Count; i++)
                     {

@@ -117,7 +117,8 @@ public class MetadataAndDatabaseTests
             Title = "Nocturne Op.9 No.2",
             FileName = "nocturne.pdf",
             AudioFiles = ["backing_track.mp3", "take_01.wav"],
-            RecordingAudioFiles = ["take_01.wav"]
+            RecordingAudioFiles = ["take_01.wav"],
+            PageRotations = new Dictionary<int, int> { [1] = 180, [3] = 90 }
         };
 
         string json = JsonSerializer.Serialize(original);
@@ -127,6 +128,9 @@ public class MetadataAndDatabaseTests
         Assert.Equal(2, restored!.AudioFiles.Count);
         Assert.Single(restored.RecordingAudioFiles);
         Assert.Equal("take_01.wav", restored.RecordingAudioFiles[0]);
+        Assert.Equal(2, restored.PageRotations.Count);
+        Assert.Equal(180, restored.PageRotations[1]);
+        Assert.Equal(90, restored.PageRotations[3]);
     }
 
     [Fact]

@@ -384,12 +384,11 @@ public partial class ViewerPage : ContentPage
 
     private async Task LoadPageAndContentImmediatelyAsync()
     {
-        // 1. Lancement asynchrone des rotations de pages en arrière-plan sans bloquer
-        _ = LoadPageRotationsAsync();
+        // 1. Attendre le chargement des rotations mémorisées (< 2 ms) AVANT le 1er rendu PDF
+        await LoadPageRotationsAsync();
 
-        // 2. Rendu immédiat et direct de la partition
+        // 2. Rendu immédiat et direct de la partition avec les bonnes rotations dès la 1ère image
         LoadContentAsync();
-        await Task.CompletedTask;
     }
 
     private async Task LoadPageRotationsAsync()

@@ -6,6 +6,7 @@ Ce document consigne l'historique officiel de toutes les versions de l'applicati
 
 ## Sommaire des Versions
 
+- [v3.4.5 — 29/11/2026](#v345-29112026)
 - [v3.4.4 — 29/11/2026](#v344-29112026)
 - [v3.4.3 — 29/11/2026](#v343-29112026)
 - [v3.4.2 — 27/11/2026](#v342-27112026)
@@ -72,6 +73,16 @@ Ce document consigne l'historique officiel de toutes les versions de l'applicati
 - [v2.5.2 — 07/10/2026](#v252-07102026)
 - [v2.5.1 — 07/10/2026](#v251-07102026)
 - [v2.5.0 — 07/10/2026](#v250-07102026)
+
+---
+
+## v3.4.5 — 29/11/2026
+
+### 1. Rotations Mémorisées (`ViewerPage` & Export / Wi-Fi Direct)
+- **1.1. Application immédiate des rotations page par page dès l'ouverture :**
+  - Correction d'une condition de course dans `ViewerPage.LoadPageAndContentImmediatelyAsync()` (`await LoadPageRotationsAsync()` avant `LoadContentAsync()`) : une page mémorisée tournée (ex. 180°) s'affiche désormais immédiatement à l'endroit dès la première image, en portrait comme en paysage 2 pages, sans avoir besoin de changer de page puis de revenir.
+- **1.2. Transfert des rotations page par page dans les exports et partages Wi-Fi Direct :**
+  - Ajout de `PageRotations` dans `ScoreTransferMetadata` (`IWifiDirectTransferService`) et prise en charge complète dans `ExportImportService` (`.msmscore`, `.msmsetlist` et Wi-Fi Direct) afin que le destinataire reçoive les pages déjà dans le bon sens.
 
 ---
 

@@ -16,13 +16,13 @@
 		<ApplicationId>com.audiothor.musicscoremanager</ApplicationId>
 		<ApplicationIdGuid>3E6F90A1-B8D2-4E05-98E3-C9E2BCBE0F1F</ApplicationIdGuid>
 
-		<ApplicationDisplayVersion>3.4.4</ApplicationDisplayVersion>
-		<ApplicationVersion>34004</ApplicationVersion>
-		<Version>3.4.4</Version>
-		<AssemblyVersion>3.4.4.0</AssemblyVersion>
-		<FileVersion>3.4.4.0</FileVersion>
-		<InformationalVersion>3.4.4</InformationalVersion>
-		<!-- Version actuelle : v3.4.4 "Stabilité scénique Android : prévention du redémarrage d'activité lors de la mise en veille ou reconnexion d'une pédale Bluetooth HID / clavier" -->
+		<ApplicationDisplayVersion>3.4.5</ApplicationDisplayVersion>
+		<ApplicationVersion>34005</ApplicationVersion>
+		<Version>3.4.5</Version>
+		<AssemblyVersion>3.4.5.0</AssemblyVersion>
+		<FileVersion>3.4.5.0</FileVersion>
+		<InformationalVersion>3.4.5</InformationalVersion>
+		<!-- Version actuelle : v3.4.5 "Correction de l'application immédiate des rotations mémorisées dès l'ouverture (portrait et paysage 2 pages) et transfert des rotations page par page lors des exports .msmscore/.msmsetlist et partages Wi-Fi Direct" -->
 
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
