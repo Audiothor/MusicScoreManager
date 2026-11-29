@@ -917,6 +917,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#v345-29112026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v3.4.5 — 29/11/2026
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="v3.4.5 — 29/11/2026">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-rotations-memorisees-viewerpage-export-wi-fi-direct" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Rotations Mémorisées (ViewerPage &amp; Export / Wi-Fi Direct)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#v344-29112026" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4499,6 +4527,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#v345-29112026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v3.4.5 — 29/11/2026
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="v3.4.5 — 29/11/2026">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-rotations-memorisees-viewerpage-export-wi-fi-direct" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Rotations Mémorisées (ViewerPage &amp; Export / Wi-Fi Direct)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#v344-29112026" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8060,6 +8116,7 @@
 <hr />
 <h2 id="sommaire-des-versions">Sommaire des Versions</h2>
 <ul>
+<li><a href="#v345-29112026">v3.4.5 — 29/11/2026</a></li>
 <li><a href="#v344-29112026">v3.4.4 — 29/11/2026</a></li>
 <li><a href="#v343-29112026">v3.4.3 — 29/11/2026</a></li>
 <li><a href="#v342-27112026">v3.4.2 — 27/11/2026</a></li>
@@ -8126,6 +8183,15 @@
 <li><a href="#v252-07102026">v2.5.2 — 07/10/2026</a></li>
 <li><a href="#v251-07102026">v2.5.1 — 07/10/2026</a></li>
 <li><a href="#v250-07102026">v2.5.0 — 07/10/2026</a></li>
+</ul>
+<hr />
+<h2 id="v345-29112026">v3.4.5 — 29/11/2026</h2>
+<h3 id="1-rotations-memorisees-viewerpage-export-wi-fi-direct">1. Rotations Mémorisées (<code>ViewerPage</code> &amp; Export / Wi-Fi Direct)</h3>
+<ul>
+<li><strong>1.1. Application immédiate des rotations page par page dès l'ouverture :</strong></li>
+<li>Correction d'une condition de course dans <code>ViewerPage.LoadPageAndContentImmediatelyAsync()</code> (<code>await LoadPageRotationsAsync()</code> avant <code>LoadContentAsync()</code>) : une page mémorisée tournée (ex. 180°) s'affiche désormais immédiatement à l'endroit dès la première image, en portrait comme en paysage 2 pages, sans avoir besoin de changer de page puis de revenir.</li>
+<li><strong>1.2. Transfert des rotations page par page dans les exports et partages Wi-Fi Direct :</strong></li>
+<li>Ajout de <code>PageRotations</code> dans <code>ScoreTransferMetadata</code> (<code>IWifiDirectTransferService</code>) et prise en charge complète dans <code>ExportImportService</code> (<code>.msmscore</code>, <code>.msmsetlist</code> et Wi-Fi Direct) afin que le destinataire reçoive les pages déjà dans le bon sens.</li>
 </ul>
 <hr />
 <h2 id="v344-29112026">v3.4.4 — 29/11/2026</h2>

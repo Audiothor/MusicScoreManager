@@ -917,6 +917,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#v345-29112026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v3.4.5 — 29/11/2026
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="v3.4.5 — 29/11/2026">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-saved-page-rotations-viewerpage-export-wi-fi-direct" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Saved Page Rotations (ViewerPage &amp; Export / Wi-Fi Direct)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#v344-29112026" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4488,6 +4516,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#v345-29112026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v3.4.5 — 29/11/2026
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="v3.4.5 — 29/11/2026">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-saved-page-rotations-viewerpage-export-wi-fi-direct" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Saved Page Rotations (ViewerPage &amp; Export / Wi-Fi Direct)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#v344-29112026" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8038,6 +8094,7 @@
 <hr />
 <h2 id="versions-index">Versions Index</h2>
 <ul>
+<li><a href="#v345-29112026">v3.4.5 — 29/11/2026</a></li>
 <li><a href="#v344-29112026">v3.4.4 — 29/11/2026</a></li>
 <li><a href="#v343-29112026">v3.4.3 — 29/11/2026</a></li>
 <li><a href="#v342-27112026">v3.4.2 — 27/11/2026</a></li>
@@ -8104,6 +8161,15 @@
 <li><a href="#v252-07102026">v2.5.2 — 07/10/2026</a></li>
 <li><a href="#v251-07102026">v2.5.1 — 07/10/2026</a></li>
 <li><a href="#v250-07102026">v2.5.0 — 07/10/2026</a></li>
+</ul>
+<hr />
+<h2 id="v345-29112026">v3.4.5 — 29/11/2026</h2>
+<h3 id="1-saved-page-rotations-viewerpage-export-wi-fi-direct">1. Saved Page Rotations (<code>ViewerPage</code> &amp; Export / Wi-Fi Direct)</h3>
+<ul>
+<li><strong>1.1. Immediate Application of Saved Per-Page Rotations on Open:</strong></li>
+<li>Fixed a startup race condition in <code>ViewerPage.LoadPageAndContentImmediatelyAsync()</code> (<code>await LoadPageRotationsAsync()</code> before <code>LoadContentAsync()</code>): pages with saved rotations (e.g. 180°) now render right-side up immediately on the very first frame in both portrait and 2-page landscape modes, without needing to turn away and back.</li>
+<li><strong>1.2. Per-Page Rotation Preservation in Exports &amp; Wi-Fi Direct Shares:</strong></li>
+<li>Added <code>PageRotations</code> to <code>ScoreTransferMetadata</code> (<code>IWifiDirectTransferService</code>) and wired export/import in <code>ExportImportService</code> (<code>.msmscore</code>, <code>.msmsetlist</code>, and Wi-Fi Direct) so recipients automatically receive pages already oriented properly.</li>
 </ul>
 <hr />
 <h2 id="v344-29112026">v3.4.4 — 29/11/2026</h2>
