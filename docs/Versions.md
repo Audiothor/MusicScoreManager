@@ -6,6 +6,7 @@ Ce document consigne l'historique officiel de toutes les versions de l'applicati
 
 ## Sommaire des Versions
 
+- [v3.4.6 — 29/11/2026](#v346-29112026)
 - [v3.4.5 — 29/11/2026](#v345-29112026)
 - [v3.4.4 — 29/11/2026](#v344-29112026)
 - [v3.4.3 — 29/11/2026](#v343-29112026)
@@ -73,6 +74,16 @@ Ce document consigne l'historique officiel de toutes les versions de l'applicati
 - [v2.5.2 — 07/10/2026](#v252-07102026)
 - [v2.5.1 — 07/10/2026](#v251-07102026)
 - [v2.5.0 — 07/10/2026](#v250-07102026)
+
+---
+
+## v3.4.6 — 29/11/2026
+
+### 1. Correction Critique Windows Desktop (Zéro impact Android)
+- **1.1. Affichage des modales d'importation, menus contextuels et barres d'outils sous Windows :**
+  - Ajout de la cible `Desktop=...` (identique à `Tablet=...`) sur les **154 expressions XAML `{OnIdiom}`** dans `ScoresPage.xaml` (70), `SetlistsPage.xaml` (26), `SetlistEditPage.xaml` (14) et `ViewerPage.xaml` (44).
+  - Résout le bug où `WidthRequest` / `MaximumWidthRequest` s'évaluaient à `0 px` sous Windows (`DeviceIdiom.Desktop`), rendant invisible la boîte modale d'importation (*Copier / Lier le fichier*) ainsi que les menus contextuels et la barre d'annotations.
+  - Impact **strictement nul** sur Android Téléphone et Android Tablette.
 
 ---
 

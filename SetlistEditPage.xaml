@@ -8,14 +8,14 @@
              Title="{Binding [Setlist_Menu_Edit], Source={x:Static services:LocalizationService.Instance}}"
              BackgroundColor="#121212">
 
-    <Grid x:Name="MainLayoutGrid" RowDefinitions="Auto, *" Padding="{OnIdiom Phone='10,8', Tablet='15'}">
+    <Grid x:Name="MainLayoutGrid" RowDefinitions="Auto, *" Padding="{OnIdiom Phone='10,8', Tablet='15', Desktop='15'}">
         
         <!-- Barre supérieure : Titre et Boutons Annuler / Sauvegarder en haut à droite -->
         <Grid Grid.Row="0" ColumnDefinitions="*, Auto" Margin="0,0,0,10" VerticalOptions="Center">
             <Label Grid.Column="0" 
                    Text="{Binding [Setlist_Menu_Edit], Source={x:Static services:LocalizationService.Instance}}" 
                    TextColor="White" 
-                   FontSize="{OnIdiom Phone=18, Tablet=20}" 
+                   FontSize="{OnIdiom Phone=18, Tablet=20, Desktop=20}" 
                    FontAttributes="Bold" 
                    VerticalOptions="Center" 
                    LineBreakMode="TailTruncation" />
@@ -25,7 +25,7 @@
                         BackgroundColor="#333333" 
                         TextColor="White" 
                         CornerRadius="8"
-                        HeightRequest="{OnIdiom Phone=38, Tablet=42}"
+                        HeightRequest="{OnIdiom Phone=38, Tablet=42, Desktop=42}"
                         Padding="14,0"
                         FontSize="14"
                         Clicked="OnCancelClicked" />
@@ -34,7 +34,7 @@
                         TextColor="White" 
                         FontAttributes="Bold" 
                         CornerRadius="8"
-                        HeightRequest="{OnIdiom Phone=38, Tablet=42}"
+                        HeightRequest="{OnIdiom Phone=38, Tablet=42, Desktop=42}"
                         Padding="16,0"
                         FontSize="14"
                         Clicked="OnSaveClicked" />
@@ -45,28 +45,28 @@
         <Grid x:Name="ContentGrid" Grid.Row="1">
             <!-- Formulaire Détails Setlist -->
             <ScrollView x:Name="DetailsScrollView">
-                <Border Stroke="#333333" Padding="{OnIdiom Phone='10,8', Tablet='12'}" BackgroundColor="#1E1E1E">
+                <Border Stroke="#333333" Padding="{OnIdiom Phone='10,8', Tablet='12', Desktop='12'}" BackgroundColor="#1E1E1E">
                     <Border.StrokeShape>
                         <RoundRectangle CornerRadius="10" />
                     </Border.StrokeShape>
-                    <VerticalStackLayout Spacing="{OnIdiom Phone=6, Tablet=10}">
+                    <VerticalStackLayout Spacing="{OnIdiom Phone=6, Tablet=10, Desktop=10}">
                         <!-- Nom de la Setlist -->
                         <Label Text="{Binding [Setlist_Name], Source={x:Static services:LocalizationService.Instance}}" TextColor="#888888" FontSize="11" />
                         <Entry x:Name="NameEntry" 
                                Placeholder="{Binding [Setlist_Edit_Name_Placeholder], Source={x:Static services:LocalizationService.Instance}}" 
                                TextColor="White" 
-                               FontSize="{OnIdiom Phone=16, Tablet=18}" 
+                               FontSize="{OnIdiom Phone=16, Tablet=18, Desktop=18}" 
                                FontAttributes="Bold" />
                         
                         <!-- Date et Heure -->
                         <Grid ColumnDefinitions="*, *" ColumnSpacing="10">
                             <VerticalStackLayout Grid.Column="0">
                                 <Label Text="{Binding [Setlist_Concert_Date_Label], Source={x:Static services:LocalizationService.Instance}}" TextColor="#888888" FontSize="11" />
-                                <DatePicker x:Name="ConcertDatePicker" TextColor="White" MinimumDate="2020-01-01" FontSize="{OnIdiom Phone=13, Tablet=14}" />
+                                <DatePicker x:Name="ConcertDatePicker" TextColor="White" MinimumDate="2020-01-01" FontSize="{OnIdiom Phone=13, Tablet=14, Desktop=14}" />
                             </VerticalStackLayout>
                             <VerticalStackLayout Grid.Column="1">
                                 <Label Text="{Binding [Setlist_Concert_Time], Source={x:Static services:LocalizationService.Instance}}" TextColor="#888888" FontSize="11" />
-                                <TimePicker x:Name="ConcertTimePicker" TextColor="White" Format="HH:mm" FontSize="{OnIdiom Phone=13, Tablet=14}" />
+                                <TimePicker x:Name="ConcertTimePicker" TextColor="White" Format="HH:mm" FontSize="{OnIdiom Phone=13, Tablet=14, Desktop=14}" />
                             </VerticalStackLayout>
                         </Grid>
 
@@ -140,7 +140,7 @@
 
                         <!-- Zone Repliable des Options Avancées -->
                         <VerticalStackLayout x:Name="AdvancedOptionsLayout" 
-                                             IsVisible="{OnIdiom Phone=False, Tablet=True}" 
+                                             IsVisible="{OnIdiom Phone=False, Tablet=True, Desktop=True}" 
                                              Spacing="8" 
                                              Margin="0,2,0,0">
                             <!-- Mode continu -->
@@ -194,7 +194,7 @@
                     <Label Grid.Column="0" 
                            Text="{Binding [Setlist_Edit_Scores], Source={x:Static services:LocalizationService.Instance}}" 
                            TextColor="White" 
-                           FontSize="{OnIdiom Phone=17, Tablet=20}" 
+                           FontSize="{OnIdiom Phone=17, Tablet=20, Desktop=20}" 
                            FontAttributes="Bold" 
                            VerticalOptions="Center" />
                     <Button Grid.Column="1" 
@@ -202,8 +202,8 @@
                             Text="{Binding [Setlist_Edit_Add], Source={x:Static services:LocalizationService.Instance}}" 
                             BackgroundColor="#007ACC" 
                             TextColor="White" 
-                            FontSize="{OnIdiom Phone=12, Tablet=14}"
-                            HeightRequest="{OnIdiom Phone=34, Tablet=40}"
+                            FontSize="{OnIdiom Phone=12, Tablet=14, Desktop=14}"
+                            HeightRequest="{OnIdiom Phone=34, Tablet=40, Desktop=40}"
                             CornerRadius="6"
                             Clicked="OnAddScoreClicked" />
                 </Grid>
@@ -317,7 +317,7 @@
         <ContentView x:Name="ScoreLoadingOverlay" 
                      Grid.Row="0"
                      Grid.RowSpan="2"
-                     Margin="{OnIdiom Phone='-10,-8', Tablet='-15'}"
+                     Margin="{OnIdiom Phone='-10,-8', Tablet='-15', Desktop='-15'}"
                      HorizontalOptions="Fill"
                      VerticalOptions="Fill"
                      IsVisible="False" 

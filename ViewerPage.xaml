@@ -530,7 +530,7 @@
             <Border.StrokeShape>
                 <RoundRectangle CornerRadius="12" />
             </Border.StrokeShape>
-            <StackLayout x:Name="HighlightOptionsLayout" Orientation="{OnIdiom Phone=Vertical, Tablet=Horizontal}" Spacing="{OnIdiom Phone=4, Tablet=6}" VerticalOptions="Center" HorizontalOptions="Center">
+            <StackLayout x:Name="HighlightOptionsLayout" Orientation="{OnIdiom Phone=Vertical, Tablet=Horizontal, Desktop=Horizontal}" Spacing="{OnIdiom Phone=4, Tablet=6, Desktop=6}" VerticalOptions="Center" HorizontalOptions="Center">
                 <!-- Pastilles de couleurs (Jaune par défaut, Vert, Bleu, Rouge/Rose) -->
                 <HorizontalStackLayout Spacing="6" VerticalOptions="Center" HorizontalOptions="Center">
                     <!-- Jaune (défaut) -->
@@ -556,7 +556,7 @@
                 </HorizontalStackLayout>
 
                 <!-- Séparateur vertical (visible en paysage) -->
-                <BoxView x:Name="HighlightOptionsSeparator" IsVisible="{OnIdiom Phone=False, Tablet=True}" WidthRequest="1" HeightRequest="20" Color="#44FFFFFF" VerticalOptions="Center" />
+                <BoxView x:Name="HighlightOptionsSeparator" IsVisible="{OnIdiom Phone=False, Tablet=True, Desktop=True}" WidthRequest="1" HeightRequest="20" Color="#44FFFFFF" VerticalOptions="Center" />
 
                 <!-- Choix de largeur de stabilo -->
                 <HorizontalStackLayout Spacing="4" VerticalOptions="Center" HorizontalOptions="Center">
@@ -570,7 +570,7 @@
                 </HorizontalStackLayout>
 
                 <!-- Séparateur vertical opacité -->
-                <BoxView x:Name="HighlightOptionsOpacitySeparator" IsVisible="{OnIdiom Phone=False, Tablet=True}" WidthRequest="1" HeightRequest="20" Color="#44FFFFFF" VerticalOptions="Center" />
+                <BoxView x:Name="HighlightOptionsOpacitySeparator" IsVisible="{OnIdiom Phone=False, Tablet=True, Desktop=True}" WidthRequest="1" HeightRequest="20" Color="#44FFFFFF" VerticalOptions="Center" />
 
                 <!-- Choix d'opacité de stabilo (Clair 28%, Moyen 50%, Foncé 75%) + Bouton fermer -->
                 <HorizontalStackLayout Spacing="3" VerticalOptions="Center" HorizontalOptions="Center">
@@ -601,7 +601,7 @@
             <Border.StrokeShape>
                 <RoundRectangle CornerRadius="12" />
             </Border.StrokeShape>
-            <StackLayout x:Name="DrawOptionsLayout" Orientation="{OnIdiom Phone=Vertical, Tablet=Horizontal}" Spacing="{OnIdiom Phone=4, Tablet=6}" VerticalOptions="Center" HorizontalOptions="Center">
+            <StackLayout x:Name="DrawOptionsLayout" Orientation="{OnIdiom Phone=Vertical, Tablet=Horizontal, Desktop=Horizontal}" Spacing="{OnIdiom Phone=4, Tablet=6, Desktop=6}" VerticalOptions="Center" HorizontalOptions="Center">
                 <!-- Pastilles de couleurs (Noir par défaut, Rouge, Bleu, Vert, Jaune, Blanc) -->
                 <HorizontalStackLayout Spacing="5" VerticalOptions="Center" HorizontalOptions="Center">
                     <!-- Noir (défaut) -->
@@ -637,7 +637,7 @@
                 </HorizontalStackLayout>
 
                 <!-- Séparateur vertical (visible en paysage) -->
-                <BoxView x:Name="DrawOptionsSeparator" IsVisible="{OnIdiom Phone=False, Tablet=True}" WidthRequest="1" HeightRequest="20" Color="#44FFFFFF" VerticalOptions="Center" />
+                <BoxView x:Name="DrawOptionsSeparator" IsVisible="{OnIdiom Phone=False, Tablet=True, Desktop=True}" WidthRequest="1" HeightRequest="20" Color="#44FFFFFF" VerticalOptions="Center" />
 
                 <!-- Choix de largeur de crayon (1mm, 2mm, 3mm, 4mm, 5mm) -->
                 <HorizontalStackLayout Spacing="3" VerticalOptions="Center" HorizontalOptions="Center">
@@ -650,7 +650,7 @@
                 </HorizontalStackLayout>
 
                 <!-- Séparateur vertical opacité -->
-                <BoxView x:Name="DrawOptionsOpacitySeparator" IsVisible="{OnIdiom Phone=False, Tablet=True}" WidthRequest="1" HeightRequest="20" Color="#44FFFFFF" VerticalOptions="Center" />
+                <BoxView x:Name="DrawOptionsOpacitySeparator" IsVisible="{OnIdiom Phone=False, Tablet=True, Desktop=True}" WidthRequest="1" HeightRequest="20" Color="#44FFFFFF" VerticalOptions="Center" />
 
                 <!-- Choix d'opacité de crayon (Clair 40%, Moyen 70%, Opaque 100%) + Bouton fermer -->
                 <HorizontalStackLayout Spacing="3" VerticalOptions="Center" HorizontalOptions="Center">
@@ -820,7 +820,7 @@
                 VerticalOptions="End"
                 HorizontalOptions="Fill"
                 BackgroundColor="#80000000"
-                HeightRequest="{OnIdiom Phone=42, Tablet=45}"
+                HeightRequest="{OnIdiom Phone=42, Tablet=45, Desktop=45}"
                 StrokeThickness="0"
                 IsVisible="False"
                 ZIndex="1005">
@@ -830,8 +830,8 @@
             <Grid ColumnDefinitions="Auto, *, Auto" HorizontalOptions="Fill" VerticalOptions="Center">
                 <!-- Poignée de déplacement vertical de la barre (PanGestureRecognizer dédié insensible au ScrollView) -->
                 <Border Grid.Column="0"
-                        WidthRequest="{OnIdiom Phone=34, Tablet=38}"
-                        HeightRequest="{OnIdiom Phone=36, Tablet=40}"
+                        WidthRequest="{OnIdiom Phone=34, Tablet=38, Desktop=38}"
+                        HeightRequest="{OnIdiom Phone=36, Tablet=40, Desktop=40}"
                         BackgroundColor="Transparent"
                         StrokeThickness="0"
                         VerticalOptions="Center"
@@ -842,18 +842,18 @@
                     </Border.GestureRecognizers>
                     <Label Text="⠿" 
                            TextColor="#AAAAAA" 
-                           FontSize="{OnIdiom Phone=16, Tablet=18}" 
+                           FontSize="{OnIdiom Phone=16, Tablet=18, Desktop=18}" 
                            HorizontalOptions="Center" 
                            VerticalOptions="Center" />
                 </Border>
 
                 <!-- Zone d'outils défilable horizontalement sur petits écrans -->
                 <ScrollView Grid.Column="1" Orientation="Horizontal" HorizontalScrollBarVisibility="Never" HorizontalOptions="Fill">
-                    <Grid ColumnDefinitions="Auto, Auto, Auto, Auto, *, Auto, Auto, Auto, Auto" ColumnSpacing="{OnIdiom Phone=1, Tablet=2}" Padding="{OnIdiom Phone='2,0', Tablet='4,0'}" MinimumWidthRequest="{OnIdiom Phone=0, Tablet=300}">
-                        <Button Grid.Column="0" x:Name="HighlightBtn" Text="🖌" BackgroundColor="Transparent" TextColor="#FFD700" Clicked="OnAnnotationHighlightClicked" FontSize="{OnIdiom Phone=16, Tablet=18}" WidthRequest="{OnIdiom Phone=28, Tablet=34}" HeightRequest="{OnIdiom Phone=32, Tablet=36}" Padding="0" VerticalOptions="Center" HorizontalOptions="Center" ToolTipProperties.Text="{Binding [Annotation_Highlighter], Source={x:Static services:LocalizationService.Instance}}" />
-                        <Button Grid.Column="1" x:Name="TextAnnotationBtn" Text="T" BackgroundColor="Transparent" TextColor="White" Clicked="OnAnnotationTextClicked" FontSize="{OnIdiom Phone=14, Tablet=16}" FontAttributes="Bold" WidthRequest="{OnIdiom Phone=28, Tablet=34}" HeightRequest="{OnIdiom Phone=32, Tablet=36}" Padding="0" VerticalOptions="Center" HorizontalOptions="Center" ToolTipProperties.Text="{Binding [Annotation_Text], Source={x:Static services:LocalizationService.Instance}}" />
-                        <Button Grid.Column="2" x:Name="DrawBtn" Text="✎" BackgroundColor="Transparent" TextColor="White" Clicked="OnAnnotationDrawClicked" FontSize="{OnIdiom Phone=14, Tablet=16}" WidthRequest="{OnIdiom Phone=28, Tablet=34}" HeightRequest="{OnIdiom Phone=32, Tablet=36}" Padding="0" VerticalOptions="Center" HorizontalOptions="Center" ToolTipProperties.Text="{Binding [Annotation_Pencil], Source={x:Static services:LocalizationService.Instance}}" />
-                        <Button Grid.Column="3" x:Name="StickersBtn" Text="❏" BackgroundColor="Transparent" TextColor="White" Clicked="OnAnnotationStickersClicked" FontSize="{OnIdiom Phone=14, Tablet=16}" WidthRequest="{OnIdiom Phone=28, Tablet=34}" HeightRequest="{OnIdiom Phone=32, Tablet=36}" Padding="0" VerticalOptions="Center" HorizontalOptions="Center" ToolTipProperties.Text="{Binding [Annotation_Stickers], Source={x:Static services:LocalizationService.Instance}}" />
+                    <Grid ColumnDefinitions="Auto, Auto, Auto, Auto, *, Auto, Auto, Auto, Auto" ColumnSpacing="{OnIdiom Phone=1, Tablet=2, Desktop=2}" Padding="{OnIdiom Phone='2,0', Tablet='4,0', Desktop='4,0'}" MinimumWidthRequest="{OnIdiom Phone=0, Tablet=300, Desktop=300}">
+                        <Button Grid.Column="0" x:Name="HighlightBtn" Text="🖌" BackgroundColor="Transparent" TextColor="#FFD700" Clicked="OnAnnotationHighlightClicked" FontSize="{OnIdiom Phone=16, Tablet=18, Desktop=18}" WidthRequest="{OnIdiom Phone=28, Tablet=34, Desktop=34}" HeightRequest="{OnIdiom Phone=32, Tablet=36, Desktop=36}" Padding="0" VerticalOptions="Center" HorizontalOptions="Center" ToolTipProperties.Text="{Binding [Annotation_Highlighter], Source={x:Static services:LocalizationService.Instance}}" />
+                        <Button Grid.Column="1" x:Name="TextAnnotationBtn" Text="T" BackgroundColor="Transparent" TextColor="White" Clicked="OnAnnotationTextClicked" FontSize="{OnIdiom Phone=14, Tablet=16, Desktop=16}" FontAttributes="Bold" WidthRequest="{OnIdiom Phone=28, Tablet=34, Desktop=34}" HeightRequest="{OnIdiom Phone=32, Tablet=36, Desktop=36}" Padding="0" VerticalOptions="Center" HorizontalOptions="Center" ToolTipProperties.Text="{Binding [Annotation_Text], Source={x:Static services:LocalizationService.Instance}}" />
+                        <Button Grid.Column="2" x:Name="DrawBtn" Text="✎" BackgroundColor="Transparent" TextColor="White" Clicked="OnAnnotationDrawClicked" FontSize="{OnIdiom Phone=14, Tablet=16, Desktop=16}" WidthRequest="{OnIdiom Phone=28, Tablet=34, Desktop=34}" HeightRequest="{OnIdiom Phone=32, Tablet=36, Desktop=36}" Padding="0" VerticalOptions="Center" HorizontalOptions="Center" ToolTipProperties.Text="{Binding [Annotation_Pencil], Source={x:Static services:LocalizationService.Instance}}" />
+                        <Button Grid.Column="3" x:Name="StickersBtn" Text="❏" BackgroundColor="Transparent" TextColor="White" Clicked="OnAnnotationStickersClicked" FontSize="{OnIdiom Phone=14, Tablet=16, Desktop=16}" WidthRequest="{OnIdiom Phone=28, Tablet=34, Desktop=34}" HeightRequest="{OnIdiom Phone=32, Tablet=36, Desktop=36}" Padding="0" VerticalOptions="Center" HorizontalOptions="Center" ToolTipProperties.Text="{Binding [Annotation_Stickers], Source={x:Static services:LocalizationService.Instance}}" />
                         
                         <!-- Zone vide centrale permettant également de déplacer la barre -->
                         <BoxView Grid.Column="4" Color="Transparent">
@@ -863,12 +863,12 @@
                         </BoxView>
                         
                         <!-- Boutons Undo et Redo -->
-                        <Button Grid.Column="5" x:Name="UndoBtn" Text="↩" BackgroundColor="Transparent" TextColor="White" Clicked="OnUndoAnnotationClicked" FontSize="{OnIdiom Phone=16, Tablet=18}" WidthRequest="{OnIdiom Phone=28, Tablet=34}" HeightRequest="{OnIdiom Phone=32, Tablet=36}" Padding="0" VerticalOptions="Center" HorizontalOptions="Center" Opacity="0.4" ToolTipProperties.Text="{Binding [Annotation_Undo], Source={x:Static services:LocalizationService.Instance}}" />
-                        <Button Grid.Column="6" x:Name="RedoBtn" Text="↪" BackgroundColor="Transparent" TextColor="White" Clicked="OnRedoAnnotationClicked" FontSize="{OnIdiom Phone=16, Tablet=18}" WidthRequest="{OnIdiom Phone=28, Tablet=34}" HeightRequest="{OnIdiom Phone=32, Tablet=36}" Padding="0" VerticalOptions="Center" HorizontalOptions="Center" Opacity="0.4" ToolTipProperties.Text="{Binding [Annotation_Redo], Source={x:Static services:LocalizationService.Instance}}" />
+                        <Button Grid.Column="5" x:Name="UndoBtn" Text="↩" BackgroundColor="Transparent" TextColor="White" Clicked="OnUndoAnnotationClicked" FontSize="{OnIdiom Phone=16, Tablet=18, Desktop=18}" WidthRequest="{OnIdiom Phone=28, Tablet=34, Desktop=34}" HeightRequest="{OnIdiom Phone=32, Tablet=36, Desktop=36}" Padding="0" VerticalOptions="Center" HorizontalOptions="Center" Opacity="0.4" ToolTipProperties.Text="{Binding [Annotation_Undo], Source={x:Static services:LocalizationService.Instance}}" />
+                        <Button Grid.Column="6" x:Name="RedoBtn" Text="↪" BackgroundColor="Transparent" TextColor="White" Clicked="OnRedoAnnotationClicked" FontSize="{OnIdiom Phone=16, Tablet=18, Desktop=18}" WidthRequest="{OnIdiom Phone=28, Tablet=34, Desktop=34}" HeightRequest="{OnIdiom Phone=32, Tablet=36, Desktop=36}" Padding="0" VerticalOptions="Center" HorizontalOptions="Center" Opacity="0.4" ToolTipProperties.Text="{Binding [Annotation_Redo], Source={x:Static services:LocalizationService.Instance}}" />
 
                         <!-- Bouton Reset Nettoyage complet -->
-                        <Button Grid.Column="7" x:Name="ResetAnnotationsBtn" Text="✧" BackgroundColor="Transparent" TextColor="White" Clicked="OnResetAnnotationsClicked" FontSize="{OnIdiom Phone=16, Tablet=18}" WidthRequest="{OnIdiom Phone=28, Tablet=34}" HeightRequest="{OnIdiom Phone=32, Tablet=36}" Padding="0" VerticalOptions="Center" HorizontalOptions="Center" ToolTipProperties.Text="{Binding [Annotation_Clean], Source={x:Static services:LocalizationService.Instance}}" />
-                        <Border Grid.Column="8" x:Name="EraserBtn" BackgroundColor="Transparent" StrokeThickness="0" StrokeShape="RoundRectangle 6" WidthRequest="{OnIdiom Phone=28, Tablet=34}" HeightRequest="{OnIdiom Phone=32, Tablet=36}" Padding="0" VerticalOptions="Center" HorizontalOptions="Center" ToolTipProperties.Text="{Binding [Annotation_Eraser], Source={x:Static services:LocalizationService.Instance}}">
+                        <Button Grid.Column="7" x:Name="ResetAnnotationsBtn" Text="✧" BackgroundColor="Transparent" TextColor="White" Clicked="OnResetAnnotationsClicked" FontSize="{OnIdiom Phone=16, Tablet=18, Desktop=18}" WidthRequest="{OnIdiom Phone=28, Tablet=34, Desktop=34}" HeightRequest="{OnIdiom Phone=32, Tablet=36, Desktop=36}" Padding="0" VerticalOptions="Center" HorizontalOptions="Center" ToolTipProperties.Text="{Binding [Annotation_Clean], Source={x:Static services:LocalizationService.Instance}}" />
+                        <Border Grid.Column="8" x:Name="EraserBtn" BackgroundColor="Transparent" StrokeThickness="0" StrokeShape="RoundRectangle 6" WidthRequest="{OnIdiom Phone=28, Tablet=34, Desktop=34}" HeightRequest="{OnIdiom Phone=32, Tablet=36, Desktop=36}" Padding="0" VerticalOptions="Center" HorizontalOptions="Center" ToolTipProperties.Text="{Binding [Annotation_Eraser], Source={x:Static services:LocalizationService.Instance}}">
                             <Border.GestureRecognizers>
                                 <TapGestureRecognizer Tapped="OnAnnotationEraserClicked" />
                             </Border.GestureRecognizers>
@@ -881,7 +881,7 @@
                     </Grid>
                 </ScrollView>
                 <!-- Bouton Croix Fermer (toujours fixe et visible à droite sur Phone comme sur Tablette) -->
-                <Button Grid.Column="2" x:Name="CloseAnnotationBarBtn" Text="✕" BackgroundColor="Transparent" TextColor="White" Clicked="OnCloseAnnotationBarClicked" FontSize="{OnIdiom Phone=16, Tablet=18}" FontAttributes="Bold" WidthRequest="{OnIdiom Phone=32, Tablet=36}" HeightRequest="{OnIdiom Phone=32, Tablet=36}" Padding="0" Margin="{OnIdiom Phone='0,0,4,0', Tablet='0,0,6,0'}" VerticalOptions="Center" HorizontalOptions="Center" ToolTipProperties.Text="{Binding [Common_Close], Source={x:Static services:LocalizationService.Instance}}" />
+                <Button Grid.Column="2" x:Name="CloseAnnotationBarBtn" Text="✕" BackgroundColor="Transparent" TextColor="White" Clicked="OnCloseAnnotationBarClicked" FontSize="{OnIdiom Phone=16, Tablet=18, Desktop=18}" FontAttributes="Bold" WidthRequest="{OnIdiom Phone=32, Tablet=36, Desktop=36}" HeightRequest="{OnIdiom Phone=32, Tablet=36, Desktop=36}" Padding="0" Margin="{OnIdiom Phone='0,0,4,0', Tablet='0,0,6,0', Desktop='0,0,6,0'}" VerticalOptions="Center" HorizontalOptions="Center" ToolTipProperties.Text="{Binding [Common_Close], Source={x:Static services:LocalizationService.Instance}}" />
             </Grid>
         </Border>
 
@@ -948,8 +948,8 @@
                 VerticalOptions="Center" 
                 HorizontalOptions="Center" 
                 Padding="16,14,16,18"
-                WidthRequest="{OnIdiom Phone=340, Tablet=360}"
-                Margin="{OnIdiom Phone='12,0', Tablet='0'}"
+                WidthRequest="{OnIdiom Phone=340, Tablet=360, Desktop=360}"
+                Margin="{OnIdiom Phone='12,0', Tablet='0', Desktop='0'}"
                 StrokeThickness="1.5"
                 Stroke="#007ACC"
                 ZIndex="1000">

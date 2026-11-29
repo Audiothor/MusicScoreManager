@@ -6,6 +6,7 @@ This document contains the official changelog of all versions of **Music Score M
 
 ## Versions Index
 
+- [v3.4.6 — 29/11/2026](#v346-29112026)
 - [v3.4.5 — 29/11/2026](#v345-29112026)
 - [v3.4.4 — 29/11/2026](#v344-29112026)
 - [v3.4.3 — 29/11/2026](#v343-29112026)
@@ -73,6 +74,16 @@ This document contains the official changelog of all versions of **Music Score M
 - [v2.5.2 — 07/10/2026](#v252-07102026)
 - [v2.5.1 — 07/10/2026](#v251-07102026)
 - [v2.5.0 — 07/10/2026](#v250-07102026)
+
+---
+
+## v3.4.6 — 29/11/2026
+
+### 1. Critical Windows Desktop UI Fix (Zero Android Impact)
+- **1.1. Restored Import Modals, Context Menus & Toolbars on Windows:**
+  - Added `Desktop=...` (matching `Tablet=...`) to all **154 `{OnIdiom}` XAML expressions** across `ScoresPage.xaml` (70), `SetlistsPage.xaml` (26), `SetlistEditPage.xaml` (14), and `ViewerPage.xaml` (44).
+  - Fixes the issue where `WidthRequest` / `MaximumWidthRequest` evaluated to `0 px` on Windows (`DeviceIdiom.Desktop`), collapsing the import choice modal (*Copy / Link file*), context menus, and annotation bar to zero width.
+  - **Zero impact** on Android Phone and Android Tablet builds.
 
 ---
 
