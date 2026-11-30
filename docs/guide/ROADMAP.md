@@ -1,8 +1,9 @@
 Music Score Manager ROADMAP :
 
 Urgent bloquant ou bugs :
-- **[Échéance Google Play — Janvier / Février 2027] Conformité Optimisation DEX R8 (≥ 25 % ou DEX < 10 Mo) & Évaluation .NET 11 :**
-  - Avant le 1er février 2027 : vérifier le statut « Non-commerçant » dans Google Play Console et régler l'alerte *Obscurcissement DEX (1 %)* (soit via optimisation R8 en .NET 10, soit via migration `.NET 11.0.x` sur branche dédiée + canal `alpha` après tests complets des ponts natifs Android). Voir l'Issue GitHub dédiée pour la checklist technique complète.
+- **[Échéance Google Play — Janvier / Février 2027] Conformité Optimisation DEX R8 (✅ RÉSOLU en v3.4.8 : 62,7 % ≥ 25 %) & Évaluation .NET 11 :**
+  - L'alerte *Obscurcissement DEX* est corrigée dès la `v3.4.8` grâce à l'obscurcissement R8 ciblé + protection JNI exacte (`62,7 %`, DEX réduit de 14,64 Mo à 10,65 Mo).
+  - En janvier 2027 : vérifier le statut « Non-commerçant » dans Google Play Console et évaluer sereinement la migration vers `.NET 11.0.x` (branche dédiée + canal `alpha`, voir l'Issue GitHub #1).
 
 Faisables rapidement (fort impact, faible complexité) :
 

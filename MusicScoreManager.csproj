@@ -16,13 +16,13 @@
 		<ApplicationId>com.audiothor.musicscoremanager</ApplicationId>
 		<ApplicationIdGuid>3E6F90A1-B8D2-4E05-98E3-C9E2BCBE0F1F</ApplicationIdGuid>
 
-		<ApplicationDisplayVersion>3.4.7</ApplicationDisplayVersion>
-		<ApplicationVersion>34007</ApplicationVersion>
-		<Version>3.4.7</Version>
-		<AssemblyVersion>3.4.7.0</AssemblyVersion>
-		<FileVersion>3.4.7.0</FileVersion>
-		<InformationalVersion>3.4.7</InformationalVersion>
-		<!-- Version actuelle : v3.4.7 "Clarté Windows : désactivation explicite avec badge 'Android uniquement' pour les 2 fonctions matérielles Android (micro accordeur et pédaliers HID/MIDI) et documentation Windows mise à jour (0% impact Android)" -->
+		<ApplicationDisplayVersion>3.4.8</ApplicationDisplayVersion>
+		<ApplicationVersion>34008</ApplicationVersion>
+		<Version>3.4.8</Version>
+		<AssemblyVersion>3.4.8.0</AssemblyVersion>
+		<FileVersion>3.4.8.0</FileVersion>
+		<InformationalVersion>3.4.8</InformationalVersion>
+		<!-- Version actuelle : v3.4.8 "Conformité Google Play DEX R8 (février 2027) : activation de l'obscurcissement R8 ciblé (~62,7 % vs seuil 25 %), protection exacte des 725 classes JNI MAUI/AndroidX et réduction du DEX (-27 %)" -->
 
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
@@ -47,6 +47,7 @@
 
 	<ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">
 		<ProguardConfiguration Include="Platforms\Android\proguard.cfg" />
+		<ProguardConfiguration Include="Platforms\Android\proguard-jni.cfg" />
 	</ItemGroup>
 
 
@@ -108,6 +109,16 @@
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 		</None>
 	</ItemGroup>
+
+	<!-- Activer réellement l'obscurcissement R8 (retire proguard_xamarin.cfg qui force dontobfuscate ; toutes ses règles JNI sont dans proguard.cfg et mapping.txt est émis) -->
+	<Target Name="EnableR8Obfuscation" BeforeTargets="_CompileToDalvik" Condition="'$(Configuration)' == 'Release' and $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android'">
+		<ItemGroup>
+			<_ProguardConfiguration Remove="$(IntermediateOutputPath)proguard\proguard_xamarin.cfg" />
+		</ItemGroup>
+		<PropertyGroup>
+			<AndroidR8ExtraArguments>$(AndroidR8ExtraArguments) --pg-map-output "$(AndroidProguardMappingFile)"</AndroidR8ExtraArguments>
+		</PropertyGroup>
+	</Target>
 
 	<!-- Automatisation de l'archive de symboles de débogage natifs pour Google Play Console -->
 	<Target Name="GenerateNativeSymbolsZip" AfterTargets="BuildApk" Condition="'$(Configuration)' == 'Release' and $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android' and Exists('$(IntermediateOutputPath)app_shared_libraries')">

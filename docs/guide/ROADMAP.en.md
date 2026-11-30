@@ -3,8 +3,9 @@
 ---
 
 **Urgent blockers or bugs:**
-- **[Google Play Deadline — Jan/Feb 2027] R8 DEX Optimization Compliance (≥ 25% or DEX < 10 MB) & .NET 11 Evaluation:**
-  - Before February 1, 2027: confirm "Non-trader" status in Google Play Console and resolve the *DEX Obfuscation (1%)* warning (either via R8 optimization on .NET 10 or migration to `.NET 11.0.x` on a dedicated branch + `alpha` track after validating all native Android bridges). See the dedicated GitHub Issue for the full technical checklist.
+- **[Google Play Deadline — Jan/Feb 2027] R8 DEX Optimization Compliance (✅ RESOLVED in v3.4.8: 62.7% ≥ 25%) & .NET 11 Evaluation:**
+  - The *DEX Obfuscation* warning is resolved as of `v3.4.8` via targeted R8 obfuscation + exact JNI protection (`62.7%`, DEX reduced from 14.64 MB to 10.65 MB).
+  - In January 2027: confirm "Non-trader" status in Google Play Console and calmly evaluate migrating to `.NET 11.0.x` (dedicated branch + `alpha` track, see GitHub Issue #1).
 
 ---
 

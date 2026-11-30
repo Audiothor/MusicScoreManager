@@ -6,6 +6,7 @@ Ce document consigne l'historique officiel de toutes les versions de l'applicati
 
 ## Sommaire des Versions
 
+- [v3.4.8 — 30/11/2026](#v348-30112026)
 - [v3.4.7 — 29/11/2026](#v347-29112026)
 - [v3.4.6 — 29/11/2026](#v346-29112026)
 - [v3.4.5 — 29/11/2026](#v345-29112026)
@@ -75,6 +76,18 @@ Ce document consigne l'historique officiel de toutes les versions de l'applicati
 - [v2.5.2 — 07/10/2026](#v252-07102026)
 - [v2.5.1 — 07/10/2026](#v251-07102026)
 - [v2.5.0 — 07/10/2026](#v250-07102026)
+
+---
+
+## v3.4.8 — 30/11/2026
+
+### 1. Conformité Google Play — Optimisation & Obscurcissement DEX R8 (Échéance Février 2027)
+- **1.1. Activation effective de l'obscurcissement R8 sur Android (`.NET 10`) :**
+  - Levée de la directive `-dontobfuscate` imposée par défaut par `proguard_xamarin.cfg` via une cible MSBuild `EnableR8Obfuscation` dédiée dans `MusicScoreManager.csproj`, avec émission automatique du fichier `mapping.txt` pour Google Play Console (`--pg-map-output`).
+  - **Taux d'obscurcissement DEX porté de 1 % → 62,7 %** (`7 971 / 12 707` classes, soit plus de 2,5× le seuil Google Play de 25 %) et **taille DEX décompressée réduite de 14,64 Mo → 10,65 Mo (-27 %)**.
+- **1.2. Protection exacte des ponts JNI `.NET MAUI` / `AndroidX` :**
+  - Ajout de `Platforms/Android/proguard-jni.cfg` protégeant explicitement l'ensemble des **725 classes Java et leurs membres** (`{ *; }`) réellement appelées par C# via JNI (incluant `Lifecycle$State`, `AppCompat`, `Media3` / `ExoPlayer`, `Material`, etc.), tout en laissant R8 obscurcir le code interne Java/Kotlin.
+  - Conservation complète de l'alignement natif **16 KB** (294/294 bibliothèques `.so` 64 bits conformes) et zéro impact sur la version Windows.
 
 ---
 

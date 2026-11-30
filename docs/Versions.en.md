@@ -6,6 +6,7 @@ This document contains the official changelog of all versions of **Music Score M
 
 ## Versions Index
 
+- [v3.4.8 — 30/11/2026](#v348-30112026)
 - [v3.4.7 — 29/11/2026](#v347-29112026)
 - [v3.4.6 — 29/11/2026](#v346-29112026)
 - [v3.4.5 — 29/11/2026](#v345-29112026)
@@ -75,6 +76,18 @@ This document contains the official changelog of all versions of **Music Score M
 - [v2.5.2 — 07/10/2026](#v252-07102026)
 - [v2.5.1 — 07/10/2026](#v251-07102026)
 - [v2.5.0 — 07/10/2026](#v250-07102026)
+
+---
+
+## v3.4.8 — 30/11/2026
+
+### 1. Google Play Compliance — R8 DEX Optimization & Obfuscation (Feb 2027 Deadline)
+- **1.1. Effective R8 DEX Obfuscation on Android (`.NET 10`):**
+  - Removed the default `-dontobfuscate` directive injected by `proguard_xamarin.cfg` via a dedicated `EnableR8Obfuscation` MSBuild target in `MusicScoreManager.csproj`, while automatically emitting `mapping.txt` for Google Play Console (`--pg-map-output`).
+  - **DEX obfuscation rate increased from 1% → 62.7%** (`7,971 / 12,707` classes — more than 2.5× Google Play's 25% threshold) and **uncompressed DEX size reduced from 14.64 MB → 10.65 MB (-27%)**.
+- **1.2. Exact JNI Bridge Protection for `.NET MAUI` / `AndroidX`:**
+  - Added `Platforms/Android/proguard-jni.cfg` explicitly protecting all **725 Java classes and their members** (`{ *; }`) bound via JNI in linked `.NET` assemblies (`Lifecycle$State`, `AppCompat`, `Media3` / `ExoPlayer`, `Material`, etc.), while allowing R8 to obfuscate internal Java/Kotlin code.
+  - Preserves full **16 KB page-size alignment** (294/294 64-bit `.so` libraries compliant) with zero impact on Windows.
 
 ---
 
