@@ -898,8 +898,9 @@
 <p><strong>Music Score Manager ROADMAP</strong> :</p>
 <hr />
 <p><strong>Urgent blockers or bugs:</strong>
-- <strong>[Google Play Deadline — Jan/Feb 2027] R8 DEX Optimization Compliance (≥ 25% or DEX &lt; 10 MB) &amp; .NET 11 Evaluation:</strong>
-  - Before February 1, 2027: confirm "Non-trader" status in Google Play Console and resolve the <em>DEX Obfuscation (1%)</em> warning (either via R8 optimization on .NET 10 or migration to <code>.NET 11.0.x</code> on a dedicated branch + <code>alpha</code> track after validating all native Android bridges). See the dedicated GitHub Issue for the full technical checklist.</p>
+- <strong>[Google Play Deadline — Jan/Feb 2027] R8 DEX Optimization Compliance (✅ RESOLVED in v3.4.8: 62.7% ≥ 25%) &amp; .NET 11 Evaluation:</strong>
+  - The <em>DEX Obfuscation</em> warning is resolved as of <code>v3.4.8</code> via targeted R8 obfuscation + exact JNI protection (<code>62.7%</code>, DEX reduced from 14.64 MB to 10.65 MB).
+  - In January 2027: confirm "Non-trader" status in Google Play Console and calmly evaluate migrating to <code>.NET 11.0.x</code> (dedicated branch + <code>alpha</code> track, see GitHub Issue #1).</p>
 <hr />
 <p><strong>Quick wins (high impact, low complexity):</strong></p>
 <ul>

@@ -917,6 +917,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#v348-30112026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v3.4.8 — 30/11/2026
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="v3.4.8 — 30/11/2026">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-google-play-compliance-r8-dex-optimization-obfuscation-feb-2027-deadline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Google Play Compliance — R8 DEX Optimization &amp; Obfuscation (Feb 2027 Deadline)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#v347-29112026" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4572,6 +4600,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#v348-30112026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v3.4.8 — 30/11/2026
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="v3.4.8 — 30/11/2026">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-google-play-compliance-r8-dex-optimization-obfuscation-feb-2027-deadline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Google Play Compliance — R8 DEX Optimization &amp; Obfuscation (Feb 2027 Deadline)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#v347-29112026" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8206,6 +8262,7 @@
 <hr />
 <h2 id="versions-index">Versions Index</h2>
 <ul>
+<li><a href="#v348-30112026">v3.4.8 — 30/11/2026</a></li>
 <li><a href="#v347-29112026">v3.4.7 — 29/11/2026</a></li>
 <li><a href="#v346-29112026">v3.4.6 — 29/11/2026</a></li>
 <li><a href="#v345-29112026">v3.4.5 — 29/11/2026</a></li>
@@ -8275,6 +8332,17 @@
 <li><a href="#v252-07102026">v2.5.2 — 07/10/2026</a></li>
 <li><a href="#v251-07102026">v2.5.1 — 07/10/2026</a></li>
 <li><a href="#v250-07102026">v2.5.0 — 07/10/2026</a></li>
+</ul>
+<hr />
+<h2 id="v348-30112026">v3.4.8 — 30/11/2026</h2>
+<h3 id="1-google-play-compliance-r8-dex-optimization-obfuscation-feb-2027-deadline">1. Google Play Compliance — R8 DEX Optimization &amp; Obfuscation (Feb 2027 Deadline)</h3>
+<ul>
+<li><strong>1.1. Effective R8 DEX Obfuscation on Android (<code>.NET 10</code>):</strong></li>
+<li>Removed the default <code>-dontobfuscate</code> directive injected by <code>proguard_xamarin.cfg</code> via a dedicated <code>EnableR8Obfuscation</code> MSBuild target in <code>MusicScoreManager.csproj</code>, while automatically emitting <code>mapping.txt</code> for Google Play Console (<code>--pg-map-output</code>).</li>
+<li><strong>DEX obfuscation rate increased from 1% → 62.7%</strong> (<code>7,971 / 12,707</code> classes — more than 2.5× Google Play's 25% threshold) and <strong>uncompressed DEX size reduced from 14.64 MB → 10.65 MB (-27%)</strong>.</li>
+<li><strong>1.2. Exact JNI Bridge Protection for <code>.NET MAUI</code> / <code>AndroidX</code>:</strong></li>
+<li>Added <code>Platforms/Android/proguard-jni.cfg</code> explicitly protecting all <strong>725 Java classes and their members</strong> (<code>{ *; }</code>) bound via JNI in linked <code>.NET</code> assemblies (<code>Lifecycle$State</code>, <code>AppCompat</code>, <code>Media3</code> / <code>ExoPlayer</code>, <code>Material</code>, etc.), while allowing R8 to obfuscate internal Java/Kotlin code.</li>
+<li>Preserves full <strong>16 KB page-size alignment</strong> (294/294 64-bit <code>.so</code> libraries compliant) with zero impact on Windows.</li>
 </ul>
 <hr />
 <h2 id="v347-29112026">v3.4.7 — 29/11/2026</h2>
