@@ -718,7 +718,10 @@ public partial class PdfAssemblerPage : ContentPage
         if (!confirm) return;
 
         PdfAssemblerOverwriteButton.IsEnabled = false;
-        PdfAssemblerOverwriteButton.Text = "⏳...";
+        PdfAssemblerSaveNewButton.IsEnabled = false;
+        PdfLoadingLabel.Text = loc.GetString("PdfAssembler_Saving_Progress", "Génération et enregistrement du PDF en cours...");
+        PdfLoadingOverlay.IsVisible = true;
+        await Task.Delay(30);
 
         try
         {
@@ -736,8 +739,15 @@ public partial class PdfAssemblerPage : ContentPage
             }
             File.Move(tempOutPath, targetPath);
 
+            // Vider le cache PDF mémoire pour ce fichier + réinitialiser les rotations en base
+            // (les rotations choisies dans l'atelier sont désormais gravées directement dans le PDF)
+            PdfService.InvalidateCacheForFile(targetPath);
+            await _databaseService.DeletePageRotationsForScoreAsync(_editingScore.Id);
+
             _editingScore.Title = title;
             _editingScore.PageCount = _pdfPages.Count;
+            _editingScore.Rotation = 0;
+            _editingScore.IsRotationSaved = false;
             _editingScore.DateModified = DateTime.Now;
             await _databaseService.SaveScoreAsync(_editingScore);
 
@@ -745,6 +755,7 @@ public partial class PdfAssemblerPage : ContentPage
             int pageCount = _pdfPages.Count;
 
             ClearPdfAssemblerData();
+            PdfLoadingOverlay.IsVisible = false;
 
             bool openNow = await DisplayAlertAsync(
                 loc.GetString("PdfAssembler_Success_Title", "Partition modifiée !"),
@@ -754,16 +765,25 @@ public partial class PdfAssemblerPage : ContentPage
 
             if (openNow)
             {
+                // Si on venait d'un ViewerPage ouvert sur l'ancienne version, le retirer pour repartir sur un rendu neuf
+                var existingViewer = Navigation.NavigationStack.LastOrDefault(p => p is ViewerPage);
+                if (existingViewer != null)
+                {
+                    Navigation.RemovePage(existingViewer);
+                }
                 await Navigation.PushAsync(new ViewerPage(savedScore));
             }
         }
         catch (Exception ex)
         {
+            PdfLoadingOverlay.IsVisible = false;
             await DisplayAlertAsync(loc.GetString("Common_Error", "Erreur"), $"{loc.GetString("Common_Error", "Erreur")} : {ex.Message}", loc.GetString("Common_OK", "OK"));
         }
         finally
         {
+            PdfLoadingOverlay.IsVisible = false;
             PdfAssemblerOverwriteButton.IsEnabled = true;
+            PdfAssemblerSaveNewButton.IsEnabled = true;
             PdfAssemblerOverwriteButton.Text = loc.GetString("PdfAssembler_Btn_Save_Overwrite", "💾 Enregistrer et remplacer la partition existante");
         }
     }
@@ -800,7 +820,11 @@ public partial class PdfAssemblerPage : ContentPage
         }
 
         PdfAssemblerGenerateButton.IsEnabled = false;
-        PdfAssemblerGenerateButton.Text = "⏳...";
+        PdfAssemblerSaveNewButton.IsEnabled = false;
+        PdfAssemblerOverwriteButton.IsEnabled = false;
+        PdfLoadingLabel.Text = loc.GetString("PdfAssembler_Saving_Progress", "Génération et enregistrement du PDF en cours...");
+        PdfLoadingOverlay.IsVisible = true;
+        await Task.Delay(30);
 
         try
         {
@@ -841,6 +865,7 @@ public partial class PdfAssemblerPage : ContentPage
             int pageCount = _pdfPages.Count;
 
             ClearPdfAssemblerData();
+            PdfLoadingOverlay.IsVisible = false;
 
             bool openNow = await DisplayAlertAsync(
                 loc.GetString("PdfAssembler_Created_Title", "Partition créée !"),
@@ -855,11 +880,15 @@ public partial class PdfAssemblerPage : ContentPage
         }
         catch (Exception ex)
         {
+            PdfLoadingOverlay.IsVisible = false;
             await DisplayAlertAsync(loc.GetString("Common_Error", "Erreur"), $"{loc.GetString("Common_Error", "Erreur")} : {ex.Message}", loc.GetString("Common_OK", "OK"));
         }
         finally
         {
+            PdfLoadingOverlay.IsVisible = false;
             PdfAssemblerGenerateButton.IsEnabled = true;
+            PdfAssemblerSaveNewButton.IsEnabled = true;
+            PdfAssemblerOverwriteButton.IsEnabled = true;
             PdfAssemblerGenerateButton.Text = loc.GetString("PdfAssembler_Btn_Generate", "✅ Générer la partition PDF et l'ajouter");
         }
     }

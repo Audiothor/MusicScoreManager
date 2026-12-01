@@ -46,11 +46,57 @@ public partial class AppShell : Shell
     {
         base.OnNavigating(args);
 
-        if (args.Target?.Location?.OriginalString?.Contains("QuitPage") == true)
+        string target = args.Target?.Location?.OriginalString ?? string.Empty;
+        if (target.Contains("QuitPage", StringComparison.OrdinalIgnoreCase))
         {
             args.Cancel();
             _ = HandleQuitAsync();
+            return;
         }
+
+        // Si l'utilisateur clique sur Outils ou Paramètres alors qu'un sous-menu est ouvert, revenir à la racine
+        if ((target.Contains("ToolsPage", StringComparison.OrdinalIgnoreCase) && CurrentItem?.CurrentItem == TabTools) ||
+            (target.Contains("SettingsPage", StringComparison.OrdinalIgnoreCase) && CurrentItem?.CurrentItem == TabSettings))
+        {
+            _ = ResetCurrentToolsOrSettingsToRootAsync();
+        }
+    }
+
+    protected override void OnNavigated(ShellNavigatedEventArgs args)
+    {
+        base.OnNavigated(args);
+
+        // En revenant sur l'onglet Outils ou Paramètres depuis un autre onglet, fermer tout sous-menu resté ouvert
+        if (args.Source == ShellNavigationSource.ShellSectionChanged ||
+            args.Source == ShellNavigationSource.ShellItemChanged)
+        {
+            if (CurrentItem?.CurrentItem == TabTools || CurrentItem?.CurrentItem == TabSettings)
+            {
+                _ = ResetCurrentToolsOrSettingsToRootAsync();
+            }
+        }
+    }
+
+    private async Task ResetCurrentToolsOrSettingsToRootAsync()
+    {
+        try
+        {
+            var currentTab = CurrentItem?.CurrentItem;
+            if (currentTab != TabTools && currentTab != TabSettings) return;
+
+            var nav = currentTab?.Navigation;
+            if (nav != null && nav.NavigationStack.Count > 1)
+            {
+                await MainThread.InvokeOnMainThreadAsync(async () =>
+                {
+                    if (nav.NavigationStack.Count > 1)
+                    {
+                        await nav.PopToRootAsync(animated: false);
+                    }
+                });
+            }
+        }
+        catch { }
     }
 
     private async Task HandleQuitAsync()

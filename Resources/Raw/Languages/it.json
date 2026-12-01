@@ -1328,5 +1328,6 @@
   "Viewer_Audio_NextTrack": "Traccia successiva",
   "Viewer_Audio_Volume": "Volume audio",
   "Viewer_Tuner_Mic_Windows_Unavailable": "🎙️ Microfono accordatore (solo Android)",
-  "Settings_Android_Only_Badge": "Solo Android"
+  "Settings_Android_Only_Badge": "Solo Android",
+  "PdfAssembler_Saving_Progress": "Generazione e salvataggio del PDF in corso..."
 }

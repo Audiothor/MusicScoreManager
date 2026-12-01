@@ -16,13 +16,13 @@
 		<ApplicationId>com.audiothor.musicscoremanager</ApplicationId>
 		<ApplicationIdGuid>3E6F90A1-B8D2-4E05-98E3-C9E2BCBE0F1F</ApplicationIdGuid>
 
-		<ApplicationDisplayVersion>3.4.8</ApplicationDisplayVersion>
-		<ApplicationVersion>34008</ApplicationVersion>
-		<Version>3.4.8</Version>
-		<AssemblyVersion>3.4.8.0</AssemblyVersion>
-		<FileVersion>3.4.8.0</FileVersion>
-		<InformationalVersion>3.4.8</InformationalVersion>
-		<!-- Version actuelle : v3.4.8 "Conformité Google Play DEX R8 (février 2027) : activation de l'obscurcissement R8 ciblé (~62,7 % vs seuil 25 %), protection exacte des 725 classes JNI MAUI/AndroidX et réduction du DEX (-27 %)" -->
+		<ApplicationDisplayVersion>3.4.9</ApplicationDisplayVersion>
+		<ApplicationVersion>34009</ApplicationVersion>
+		<Version>3.4.9</Version>
+		<AssemblyVersion>3.4.9.0</AssemblyVersion>
+		<FileVersion>3.4.9.0</FileVersion>
+		<InformationalVersion>3.4.9</InformationalVersion>
+		<!-- Version actuelle : v3.4.9 "Fluidité & Correctifs critiques : scroll fluide liste partitions sans fausses sélections, zoom 2 doigts 60 FPS sans clignotement, accès direct atelier PDF + boîte de progression + purge cache/rotations à l'écrasement, navigation Aller à la page, retour racine Outils/Paramètres et accélération globale DB/tri" -->
 
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>

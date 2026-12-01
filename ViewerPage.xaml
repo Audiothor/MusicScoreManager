@@ -921,7 +921,7 @@
                     <Label Text="{Binding [Viewer_GoToPage_Title], Source={x:Static services:LocalizationService.Instance}}" 
                            FontSize="16" FontAttributes="Bold" TextColor="White" HorizontalTextAlignment="Center" />
                     <Label x:Name="GoToPageSubtitleLabel" Text="Page (1-1) :" TextColor="#AAAAAA" FontSize="13" />
-                    <Entry x:Name="GoToPageEntry" Keyboard="Numeric" TextColor="White" BackgroundColor="#2D2D35" FontSize="15" HeightRequest="40" HorizontalTextAlignment="Center" />
+                    <Entry x:Name="GoToPageEntry" Keyboard="Numeric" TextColor="White" BackgroundColor="#2D2D35" FontSize="15" HeightRequest="40" HorizontalTextAlignment="Center" ReturnType="Go" Completed="OnGoToPageOkClicked" />
                     
                     <BoxView HeightRequest="1" Color="#444444" Margin="0,2" />
                     

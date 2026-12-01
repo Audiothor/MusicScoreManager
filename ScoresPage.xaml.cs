@@ -1345,65 +1345,33 @@ public partial class ScoresPage : ContentPage
         {
             nativeView.Clickable = true;
             nativeView.LongClickable = true;
-            nativeView.SetOnTouchListener(new ScoreCardTouchListener(this, border, nativeView.Context));
+            // Utiliser OnClickListener natif (jamais OnTouchListener qui intercepte le scroll/fling du RecyclerView !)
+            nativeView.SetOnTouchListener(null);
+            nativeView.SetOnClickListener(new ScoreCardClickListener(this, border));
             nativeView.SetOnLongClickListener(new ScoreCardLongClickListener(this, border));
         }
 #endif
     }
 
 #if ANDROID
-    private sealed class ScoreCardTouchListener : Java.Lang.Object, Android.Views.View.IOnTouchListener
-    {
-        private readonly Android.Views.GestureDetector _gestureDetector;
-
-        public ScoreCardTouchListener(ScoresPage page, Border border, Android.Content.Context? context)
-        {
-            var ctx = context ?? Android.App.Application.Context;
-            _gestureDetector = new Android.Views.GestureDetector(ctx, new ScoreCardGestureListener(page, border));
-        }
-
-        public bool OnTouch(Android.Views.View? v, Android.Views.MotionEvent? e)
-        {
-            if (e != null)
-            {
-                _gestureDetector.OnTouchEvent(e);
-            }
-            return true;
-        }
-    }
-
-    private sealed class ScoreCardGestureListener : Android.Views.GestureDetector.SimpleOnGestureListener
+    private sealed class ScoreCardClickListener : Java.Lang.Object, Android.Views.View.IOnClickListener
     {
         private readonly WeakReference<ScoresPage> _pageRef;
         private readonly WeakReference<Border> _borderRef;
 
-        public ScoreCardGestureListener(ScoresPage page, Border border)
+        public ScoreCardClickListener(ScoresPage page, Border border)
         {
             _pageRef = new WeakReference<ScoresPage>(page);
             _borderRef = new WeakReference<Border>(border);
         }
 
-        public override bool OnDown(Android.Views.MotionEvent e) => true;
-
-        public override bool OnSingleTapUp(Android.Views.MotionEvent e)
+        public void OnClick(Android.Views.View? v)
         {
             if (_pageRef.TryGetTarget(out var page) &&
                 _borderRef.TryGetTarget(out var border) &&
                 border.BindingContext is Models.Score score)
             {
                 MainThread.BeginInvokeOnMainThread(() => _ = page.HandleScoreTappedAsync(score));
-                return true;
-            }
-            return false;
-        }
-
-        public override void OnLongPress(Android.Views.MotionEvent e)
-        {
-            if (_pageRef.TryGetTarget(out var page) &&
-                _borderRef.TryGetTarget(out var border) &&
-                border.BindingContext is Models.Score score)
-            {
-                MainThread.BeginInvokeOnMainThread(() => page.OnScoreLongPressed(score));
             }
         }
     }
@@ -1453,11 +1421,16 @@ public partial class ScoresPage : ContentPage
     }
 
     private DateTime _lastScoreTapTime = DateTime.MinValue;
+    private DateTime _lastScrollTimeUtc = DateTime.MinValue;
     private bool _isOpeningScore = false;
 
     public async Task HandleScoreTappedAsync(Models.Score selectedScore)
     {
         if (selectedScore == null || _isOpeningScore) return;
+
+        // Éviter toute sélection accidentelle pendant ou juste après l'inertie de défilement
+        if ((DateTime.UtcNow - _lastScrollTimeUtc).TotalMilliseconds < 220)
+            return;
 
         if ((DateTime.UtcNow - _lastScoreTapTime).TotalMilliseconds < 350)
             return;
@@ -1963,12 +1936,18 @@ public partial class ScoresPage : ContentPage
 
     private async void OnScoreCardTapped(object? sender, TappedEventArgs e)
     {
+#if ANDROID
+        // Sur Android, le clic natif ScoreCardClickListener gère déjà l'ouverture sans bloquer le scroll RecyclerView
+        await Task.CompletedTask;
+        return;
+#else
         var score = e.Parameter as Models.Score 
                  ?? (sender as Element)?.BindingContext as Models.Score;
         if (score != null)
         {
             await HandleScoreTappedAsync(score);
         }
+#endif
     }
 
 
@@ -2371,6 +2350,11 @@ public partial class ScoresPage : ContentPage
 
     private void OnScoresScrolled(object? sender, ItemsViewScrolledEventArgs e)
     {
+        if (Math.Abs(e.VerticalDelta) > 0.5)
+        {
+            _lastScrollTimeUtc = DateTime.UtcNow;
+        }
+
         if (ScrollToTopButton == null || !_cachedShowScrollTop)
         {
             if (ScrollToTopButton != null && ScrollToTopButton.IsVisible)

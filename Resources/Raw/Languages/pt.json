@@ -1328,5 +1328,6 @@
   "Viewer_Audio_NextTrack": "Próxima faixa",
   "Viewer_Audio_Volume": "Volume do áudio",
   "Viewer_Tuner_Mic_Windows_Unavailable": "🎙️ Microfone afinador (somente Android)",
-  "Settings_Android_Only_Badge": "Somente Android"
+  "Settings_Android_Only_Badge": "Somente Android",
+  "PdfAssembler_Saving_Progress": "Gerando e salvando o PDF, aguarde..."
 }

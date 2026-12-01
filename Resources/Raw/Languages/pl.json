@@ -1328,5 +1328,6 @@
   "Viewer_Audio_NextTrack": "Następna ścieżka",
   "Viewer_Audio_Volume": "Głośność audio",
   "Viewer_Tuner_Mic_Windows_Unavailable": "🎙️ Mikrofon stroika (tylko Android)",
-  "Settings_Android_Only_Badge": "Tylko Android"
+  "Settings_Android_Only_Badge": "Tylko Android",
+  "PdfAssembler_Saving_Progress": "Generowanie i zapisywanie pliku PDF, proszę czekać..."
 }

@@ -1328,5 +1328,6 @@
   "Viewer_Audio_NextTrack": "Nächste Spur",
   "Viewer_Audio_Volume": "Audiolautstärke",
   "Viewer_Tuner_Mic_Windows_Unavailable": "🎙️ Stimmgerät-Mikrofon (nur Android)",
-  "Settings_Android_Only_Badge": "Nur Android"
+  "Settings_Android_Only_Badge": "Nur Android",
+  "PdfAssembler_Saving_Progress": "PDF wird erstellt und gespeichert, bitte warten..."
 }

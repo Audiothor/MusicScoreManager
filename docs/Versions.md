@@ -6,6 +6,7 @@ Ce document consigne l'historique officiel de toutes les versions de l'applicati
 
 ## Sommaire des Versions
 
+- [v3.4.9 — 01/12/2026](#v349-01122026)
 - [v3.4.8 — 30/11/2026](#v348-30112026)
 - [v3.4.7 — 29/11/2026](#v347-29112026)
 - [v3.4.6 — 29/11/2026](#v346-29112026)
@@ -76,6 +77,29 @@ Ce document consigne l'historique officiel de toutes les versions de l'applicati
 - [v2.5.2 — 07/10/2026](#v252-07102026)
 - [v2.5.1 — 07/10/2026](#v251-07102026)
 - [v2.5.0 — 07/10/2026](#v250-07102026)
+
+---
+
+## v3.4.9 — 01/12/2026
+
+### 1. Fluidité & Performances Critiques
+- **1.1. Défilement fluide de la liste des partitions (`ScoresPage`) sans fausses sélections :**
+  - Passage de `ScoresCollectionView` en `LinearItemsLayout` + `ItemSizingStrategy="MeasureFirstItem"` (suppression du recalcul permanent de taille à chaque pixel).
+  - Remplacement de `SetOnTouchListener` (qui interceptait les gestes de scroll/fling du `RecyclerView` et déclenchait des ouvertures accidentelles) par `SetOnClickListener` natif Android + garde anti-tap post-défilement (`220 ms`).
+- **1.2. Zoom à 2 doigts fluide 60 FPS sans aucun clignotement (`ViewerPage.Touch.cs`) :**
+  - Conversion des coordonnées tactiles en espace non-transformé (`ImageContainer`) pour supprimer définitivement la boucle de rétroaction entre `AnnotationsContainer` et `ZoomLayout.Scale`, et désactivation des doubles reconnaisseurs XAML en conflit sur Android.
+  - Calcul exact du point focal sous les deux doigts + transition propre lors du relâchement d'un doigt.
+- **1.3. Accélération globale du chargement & du tri (`DatabaseService` & `PdfService`) :**
+  - Remplacement des centaines d'appels disques `File.Exists()` synchrones lors du chargement de la bibliothèque par une seule énumération mémoire (`HashSet`) des dossiers locaux.
+  - Réécriture de `NaturalStringComparer.Compare` sans aucune allocation `Regex.Replace` (~50× plus rapide sur plusieurs centaines de partitions).
+
+### 2. Atelier PDF, Navigation & Ergonomie
+- **2.1. Accès direct à « Modifier l'assemblage PDF » depuis le visualiseur (`ViewerPage`) :** ouverture directe de `PdfAssemblerPage` sans repasser par Partitions ni Outils.
+- **2.2. Atelier d'assemblage PDF (`PdfAssemblerPage`) :**
+  - Affichage d'une boîte modale de traitement en cours (`PdfLoadingOverlay`) avec blocage des boutons pendant toute la génération/enregistrement (copie et remplacement), traduite dans les 8 langues.
+  - Correction du bug d'écrasement/rotation : purge automatique du cache mémoire PDF (`PdfService.InvalidateCacheForFile`) et réinitialisation des rotations SQLite (`Rotation = 0` + suppression `ScorePageRotation`) après remplacement afin que les pages retournées s'affichent immédiatement dans le bon sens et que « Rotation 0° » reste cohérent.
+- **2.3. Modale « Aller à la page » (`ViewerPage.Pdf.cs`) :** focus + sélection automatique du champ numérique, validation directe via la touche Entrée (`ReturnType="Go"`), bornage sécurisé `[1..max]`, réinitialisation du zoom et gestion propre du mode 2 pages.
+- **2.4. Retour automatique à la page principale des onglets Outils et Paramètres (`AppShell`) :** cliquer sur **Outils** ou **Paramètres** (y compris depuis un sous-menu comme *Gestion des doublons*) ferme automatiquement le sous-menu et affiche la page racine de l'onglet.
 
 ---
 

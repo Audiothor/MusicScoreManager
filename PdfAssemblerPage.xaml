@@ -520,10 +520,11 @@
                 </Border>
             </Grid>
 
-            <!-- Overlay : Indicateur de chargement / extraction PDF -->
+            <!-- Overlay : Indicateur de chargement / extraction / génération PDF -->
             <Grid x:Name="PdfLoadingOverlay"
-                  BackgroundColor="#B3000000"
+                  BackgroundColor="#CC000000"
                   IsVisible="False"
+                  ZIndex="999"
                   HorizontalOptions="Fill"
                   VerticalOptions="Fill">
                 <Border BackgroundColor="#1E1E1E"

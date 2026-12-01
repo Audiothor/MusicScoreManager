@@ -1328,5 +1328,6 @@
   "Viewer_Audio_NextTrack": "Volgende track",
   "Viewer_Audio_Volume": "Audiovolume",
   "Viewer_Tuner_Mic_Windows_Unavailable": "🎙️ Stemmer-microfoon (alleen Android)",
-  "Settings_Android_Only_Badge": "Alleen Android"
+  "Settings_Android_Only_Badge": "Alleen Android",
+  "PdfAssembler_Saving_Progress": "PDF wordt gegenereerd en opgeslagen, even geduld..."
 }

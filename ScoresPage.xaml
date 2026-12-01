@@ -140,12 +140,12 @@
 
             <CollectionView x:Name="ScoresCollectionView"
                             Grid.Row="1"
-                            ItemSizingStrategy="MeasureAllItems"
+                            ItemSizingStrategy="MeasureFirstItem"
                             SelectionMode="None"
                             Scrolled="OnScoresScrolled"
                             Margin="{OnIdiom Phone='0,0,24,0', Tablet='0,0,28,0', Desktop='0,0,28,0'}">
             <CollectionView.ItemsLayout>
-                <GridItemsLayout Orientation="Vertical" Span="1" VerticalItemSpacing="10" />
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
             </CollectionView.ItemsLayout>
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:Score">

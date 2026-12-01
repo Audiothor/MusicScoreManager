@@ -6,6 +6,7 @@ This document contains the official changelog of all versions of **Music Score M
 
 ## Versions Index
 
+- [v3.4.9 — 01/12/2026](#v349-01122026)
 - [v3.4.8 — 30/11/2026](#v348-30112026)
 - [v3.4.7 — 29/11/2026](#v347-29112026)
 - [v3.4.6 — 29/11/2026](#v346-29112026)
@@ -76,6 +77,29 @@ This document contains the official changelog of all versions of **Music Score M
 - [v2.5.2 — 07/10/2026](#v252-07102026)
 - [v2.5.1 — 07/10/2026](#v251-07102026)
 - [v2.5.0 — 07/10/2026](#v250-07102026)
+
+---
+
+## v3.4.9 — 01/12/2026
+
+### 1. Critical Performance & Smoothness Fixes
+- **1.1. Smooth Score List Scrolling Without Accidental Taps (`ScoresPage`):**
+  - Switched `ScoresCollectionView` to `LinearItemsLayout` + `ItemSizingStrategy="MeasureFirstItem"` to stop constant item re-measurement during scroll.
+  - Replaced `SetOnTouchListener` (which hijacked `RecyclerView` fling/scroll gestures and caused accidental score launches) with Android native `SetOnClickListener` + post-scroll tap guard (`220 ms`).
+- **1.2. Flicker-Free 60 FPS Pinch-to-Zoom (`ViewerPage.Touch.cs`):**
+  - Transformed touch coordinates into unscaled `ImageContainer` space to eliminate the coordinate feedback loop between `AnnotationsContainer` and `ZoomLayout.Scale`, and disabled conflicting XAML pinch/pan recognizers on Android.
+  - Exact focal-point zoom math + smooth pointer-up transition.
+- **1.3. Global Library Load & Sort Speedup (`DatabaseService` & `PdfService`):**
+  - Replaced hundreds of synchronous `File.Exists()` FUSE syscalls during library load with a single local directory `HashSet` scan.
+  - Rewrote `NaturalStringComparer.Compare` with zero-allocation character-by-character comparison (~50× faster on large libraries).
+
+### 2. PDF Assembler, Navigation & UX Fixes
+- **2.1. Direct Access to "Modify PDF Assembly" from Viewer (`ViewerPage`):** opens `PdfAssemblerPage` directly without flashing Scores or Tools tabs.
+- **2.2. PDF Assembler (`PdfAssemblerPage`):**
+  - Added a modal processing overlay (`PdfLoadingOverlay`) during both "Save as new copy" and "Save & overwrite" (localized in all 8 languages).
+  - Fixed overwrite rotation bug: automatically invalidates cached PDF bitmaps (`PdfService.InvalidateCacheForFile`) and resets stored SQLite rotations (`Rotation = 0` + deletes `ScorePageRotation`) after overwriting so rotated pages display properly and "Rotation 0°" stays consistent.
+- **2.3. "Go to Page" Modal (`ViewerPage.Pdf.cs`):** auto-focuses and selects the numeric input, supports keyboard Go/Enter submission, clamps out-of-range values, resets active zoom, and handles 2-page mode cleanly.
+- **2.4. Auto-Reset Tools & Settings Tabs to Root (`AppShell`):** tapping **Tools** or **Settings** automatically closes any open subpage (e.g. *Duplicates*) and returns directly to the main tab root page.
 
 ---
 

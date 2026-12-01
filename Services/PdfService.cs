@@ -93,12 +93,56 @@ namespace MusicScoreManager.Services
     {
         public static int Compare(string? x, string? y)
         {
-            if (x == y) return 0;
+            if (ReferenceEquals(x, y)) return 0;
             if (x == null) return -1;
             if (y == null) return 1;
 
-            return Regex.Replace(x, @"\d+", m => m.Value.PadLeft(10, '0'))
-                .CompareTo(Regex.Replace(y, @"\d+", m => m.Value.PadLeft(10, '0')));
+            int ix = 0, iy = 0;
+            int lx = x.Length, ly = y.Length;
+
+            while (ix < lx && iy < ly)
+            {
+                char cx = x[ix];
+                char cy = y[iy];
+
+                if (char.IsDigit(cx) && char.IsDigit(cy))
+                {
+                    // Ignorer les zéros en tête pour comparer la valeur numérique
+                    int sx = ix;
+                    while (ix < lx && x[ix] == '0') ix++;
+                    int numStartX = ix;
+                    while (ix < lx && char.IsDigit(x[ix])) ix++;
+                    int lenX = ix - numStartX;
+
+                    int sy = iy;
+                    while (iy < ly && y[iy] == '0') iy++;
+                    int numStartY = iy;
+                    while (iy < ly && char.IsDigit(y[iy])) iy++;
+                    int lenY = iy - numStartY;
+
+                    if (lenX != lenY) return lenX.CompareTo(lenY);
+
+                    for (int k = 0; k < lenX; k++)
+                    {
+                        int cmp = x[numStartX + k].CompareTo(y[numStartY + k]);
+                        if (cmp != 0) return cmp;
+                    }
+
+                    // Si mêmes valeurs numériques, départager par longueur brute (zéros en tête)
+                    int rawLenX = ix - sx;
+                    int rawLenY = iy - sy;
+                    if (rawLenX != rawLenY) return rawLenX.CompareTo(rawLenY);
+                }
+                else
+                {
+                    int cmp = char.ToUpperInvariant(cx).CompareTo(char.ToUpperInvariant(cy));
+                    if (cmp != 0) return cmp;
+                    ix++;
+                    iy++;
+                }
+            }
+
+            return (lx - ix).CompareTo(ly - iy);
         }
     }
 
@@ -140,6 +184,31 @@ namespace MusicScoreManager.Services
                 _pageMemoryCache.Clear();
                 _pageCountCache.Clear();
                 _inFlightTasks.Clear();
+            }
+        }
+
+        public static void InvalidateCacheForFile(string? pdfPath)
+        {
+            if (string.IsNullOrWhiteSpace(pdfPath)) return;
+            lock (_cacheLock)
+            {
+                _pageCountCache.Remove(pdfPath);
+
+                var keysToRemove = _pageMemoryCache.Keys
+                    .Where(k => k.StartsWith(pdfPath, StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+                foreach (var key in keysToRemove)
+                {
+                    _pageMemoryCache.Remove(key);
+                }
+
+                var inFlightToRemove = _inFlightTasks.Keys
+                    .Where(k => k.StartsWith(pdfPath, StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+                foreach (var key in inFlightToRemove)
+                {
+                    _inFlightTasks.Remove(key);
+                }
             }
         }
 

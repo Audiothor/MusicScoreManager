@@ -1328,5 +1328,6 @@
   "Viewer_Audio_NextTrack": "Next track",
   "Viewer_Audio_Volume": "Audio volume",
   "Viewer_Tuner_Mic_Windows_Unavailable": "🎙️ Tuner Mic (Android only)",
-  "Settings_Android_Only_Badge": "Android only"
+  "Settings_Android_Only_Badge": "Android only",
+  "PdfAssembler_Saving_Progress": "Generating and saving PDF, please wait..."
 }

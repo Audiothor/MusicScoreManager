@@ -664,10 +664,17 @@ public partial class ViewerPage
         GoToPageSubtitleLabel.Text = $"Page (1-{_maxPages}) :";
         GoToPageShowNumberSwitch.IsToggled = _score.ShowPageNumber;
         GoToPageModal.IsVisible = true;
+        Dispatcher.Dispatch(() =>
+        {
+            GoToPageEntry.Focus();
+            GoToPageEntry.CursorPosition = 0;
+            GoToPageEntry.SelectionLength = GoToPageEntry.Text?.Length ?? 0;
+        });
     }
 
     private void OnGoToPageCancelClicked(object sender, EventArgs e)
     {
+        GoToPageEntry.Unfocus();
         GoToPageModal.IsVisible = false;
         ImageContainer.InputTransparent = false;
         ZoomLayout.InputTransparent = false;
@@ -676,6 +683,7 @@ public partial class ViewerPage
 
     private async void OnGoToPageOkClicked(object sender, EventArgs e)
     {
+        GoToPageEntry.Unfocus();
         GoToPageModal.IsVisible = false;
         ImageContainer.InputTransparent = false;
         ZoomLayout.InputTransparent = false;
@@ -684,8 +692,9 @@ public partial class ViewerPage
         bool showNumberChanged = _score.ShowPageNumber != GoToPageShowNumberSwitch.IsToggled;
         _score.ShowPageNumber = GoToPageShowNumberSwitch.IsToggled;
 
-        if (int.TryParse(GoToPageEntry.Text, out int pageNum))
+        if (int.TryParse(GoToPageEntry.Text?.Trim(), out int pageNum))
         {
+            pageNum = Math.Clamp(pageNum, 1, Math.Max(1, _maxPages));
             await GoToPage(pageNum);
         }
 
@@ -701,12 +710,23 @@ public partial class ViewerPage
     {
         if (pageNum >= 1 && pageNum <= _maxPages)
         {
+            if (ZoomLayout.Scale > 1.01)
+            {
+                ZoomLayout.Scale = 1;
+                ZoomLayout.TranslationX = 0;
+                ZoomLayout.TranslationY = 0;
+                currentScale = 1;
+            }
+
             _currentPage = pageNum;
             if (_score.Type == ScoreType.PDF)
             {
                 if (PdfService.IsNativePdfSupported)
                 {
-                    await RenderPdfCurrentAsync(pageNum);
+                    int targetRenderPage = _isTwoPagesMode
+                        ? Math.Max(1, (pageNum % 2 == 0) ? pageNum - 1 : pageNum)
+                        : pageNum;
+                    await RenderPdfCurrentAsync(targetRenderPage);
                 }
                 else
                 {

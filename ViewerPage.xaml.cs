@@ -1362,8 +1362,8 @@ public partial class ViewerPage : ContentPage
         ZoomLayout.InputTransparent = false;
         BottomTouchBar.IsVisible = !AnnotationBar.IsVisible;
 
-        var score = _score;
-        await ToolsPage.NavigateAndOpenScoreAsync(score, Navigation);
+        // Accès direct à l'atelier d'assemblage PDF sans repasser par Partitions ni Outils
+        await Navigation.PushAsync(new PdfAssemblerPage(_databaseService, _pdfService, _score));
     }
 
     private async void OnEditScoreClicked(object sender, EventArgs e)

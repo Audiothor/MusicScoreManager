@@ -20,6 +20,10 @@ public partial class ViewerPage
 
     private void OnPinchUpdated(object sender, PinchGestureUpdatedEventArgs e)
     {
+#if ANDROID
+        // Sur Android, le pincement natif dans OnNativeAnnotationsContainerTouch gère le zoom à 60 FPS sans conflit
+        return;
+#else
         if (e.Status == GestureStatus.Started)
         {
             _isPinching = true;
@@ -84,6 +88,7 @@ public partial class ViewerPage
                 ZoomLayout.TranslationY = Math.Max(-maxTy, Math.Min(maxTy, ZoomLayout.TranslationY));
             }
         }
+#endif
     }
 
     private double _panLastTotalX = 0;
@@ -119,6 +124,10 @@ public partial class ViewerPage
 
     private void OnPanUpdated(object sender, PanUpdatedEventArgs e)
     {
+#if ANDROID
+        // Sur Android, le pan/swipe natif dans OnNativeAnnotationsContainerTouch gère déjà le déplacement sans conflit
+        return;
+#else
         if (AnnotationBar.IsVisible || _isHighlightMode || _isDrawMode || _isEraserMode) return;
 
         if (e.StatusType == GestureStatus.Started)
@@ -170,6 +179,7 @@ public partial class ViewerPage
             _panStartX = ZoomLayout.TranslationX;
             _panStartY = ZoomLayout.TranslationY;
         }
+#endif
     }
 
 
@@ -582,13 +592,55 @@ public partial class ViewerPage
             }
         }
 
-        // 2. GESTION DU PINCH / ZOOM À 2 DOIGTS (Multi-touch)
+        // Convertit des coordonnées locales de AnnotationsContainer (qui est DANS ZoomLayout)
+        // vers l'espace non-transformé d'ImageContainer afin d'éliminer toute boucle de rétroaction / clignotement !
+        double containerW = ZoomLayout.Width > 0 ? ZoomLayout.Width : (this.Width > 0 ? this.Width : 1.0);
+        double containerH = ZoomLayout.Height > 0 ? ZoomLayout.Height : (this.Height > 0 ? this.Height : 1.0);
+        bool isFromScaledChild = ReferenceEquals(sender, AnnotationsContainer?.Handler?.PlatformView);
+        double curScaleSnapshot = ZoomLayout.Scale;
+        double curTxSnapshot = ZoomLayout.TranslationX;
+        double curTySnapshot = ZoomLayout.TranslationY;
+
+        void ToUnscaled(float localX, float localY, out float ux, out float uy)
+        {
+            if (isFromScaledChild)
+            {
+                double cx = containerW / 2.0;
+                double cy = containerH / 2.0;
+                ux = (float)((localX - cx) * curScaleSnapshot + cx + curTxSnapshot);
+                uy = (float)((localY - cy) * curScaleSnapshot + cy + curTySnapshot);
+            }
+            else
+            {
+                ux = localX;
+                uy = localY;
+            }
+        }
+
+        // 2. GESTION DU PINCH / ZOOM À 2 DOIGTS (Multi-touch fluide 60 FPS sans rétroaction)
         if (pointerCount >= 2)
         {
-            float x0 = motionEvent.GetX(0) / density;
-            float y0 = motionEvent.GetY(0) / density;
-            float x1 = motionEvent.GetX(1) / density;
-            float y1 = motionEvent.GetY(1) / density;
+            (sender as Android.Views.View)?.Parent?.RequestDisallowInterceptTouchEvent(true);
+
+            if (motionEvent.ActionMasked == Android.Views.MotionEventActions.PointerUp)
+            {
+                // Un des deux doigts se lève : terminer proprement le pincement sans saut de pan
+                _isNativePinching = false;
+                _isNativePanning = false;
+                _pinchStartDist = 0;
+                if (ZoomLayout.Scale <= 1.05)
+                {
+                    ZoomLayout.Scale = 1.0;
+                    ZoomLayout.TranslationX = 0;
+                    ZoomLayout.TranslationY = 0;
+                    currentScale = 1.0;
+                }
+                args.Handled = true;
+                return;
+            }
+
+            ToUnscaled(motionEvent.GetX(0) / density, motionEvent.GetY(0) / density, out float x0, out float y0);
+            ToUnscaled(motionEvent.GetX(1) / density, motionEvent.GetY(1) / density, out float x1, out float y1);
 
             float dist = (float)Math.Sqrt((x0 - x1) * (x0 - x1) + (y0 - y1) * (y0 - y1));
             float midX = (x0 + x1) / 2.0f;
@@ -597,36 +649,40 @@ public partial class ViewerPage
             if (motionEvent.ActionMasked == Android.Views.MotionEventActions.PointerDown || !_isNativePinching)
             {
                 _isNativePinching = true;
-                _pinchStartDist = Math.Max(dist, 10f);
+                _isNativePanning = false;
+                _pinchStartDist = Math.Max(dist, 20f);
                 _pinchStartScale = ZoomLayout.Scale;
                 _pinchStartTx = ZoomLayout.TranslationX;
                 _pinchStartTy = ZoomLayout.TranslationY;
                 _pinchStartMidX = midX;
                 _pinchStartMidY = midY;
+                ZoomLayout.AnchorX = 0.5;
+                ZoomLayout.AnchorY = 0.5;
             }
-            else if (motionEvent.ActionMasked == Android.Views.MotionEventActions.Move && _pinchStartDist > 10f)
+            else if (motionEvent.ActionMasked == Android.Views.MotionEventActions.Move && _pinchStartDist >= 20f && dist >= 10f)
             {
-                float scaleRatio = dist / _pinchStartDist;
+                double scaleRatio = dist / _pinchStartDist;
                 double newScale = Math.Clamp(_pinchStartScale * scaleRatio, 1.0, 5.0);
                 ZoomLayout.Scale = newScale;
                 currentScale = newScale;
 
-                if (newScale <= 1.05)
+                if (newScale <= 1.02)
                 {
                     ZoomLayout.TranslationX = 0;
                     ZoomLayout.TranslationY = 0;
                 }
                 else
                 {
-                    double deltaScale = newScale - _pinchStartScale;
-                    double w = ZoomLayout.Width > 0 ? ZoomLayout.Width : this.Width;
-                    double h = ZoomLayout.Height > 0 ? ZoomLayout.Height : this.Height;
+                    double scaleFactor = newScale / Math.Max(0.01, _pinchStartScale);
+                    double cx = containerW / 2.0;
+                    double cy = containerH / 2.0;
 
-                    double maxTx = Math.Max(0, (w * (newScale - 1)) / 2.0);
-                    double maxTy = Math.Max(0, (h * (newScale - 1)) / 2.0);
+                    double maxTx = Math.Max(0, (containerW * (newScale - 1.0)) / 2.0);
+                    double maxTy = Math.Max(0, (containerH * (newScale - 1.0)) / 2.0);
 
-                    double tx = _pinchStartTx + (midX - _pinchStartMidX) - (deltaScale * (midX / w - 0.5) * w);
-                    double ty = _pinchStartTy + (midY - _pinchStartMidY) - (deltaScale * (midY / h - 0.5) * h);
+                    // Maintien exact du point focal sous les 2 doigts pendant le zoom et le déplacement
+                    double tx = (midX - cx) - ((_pinchStartMidX - cx) - _pinchStartTx) * scaleFactor;
+                    double ty = (midY - cy) - ((_pinchStartMidY - cy) - _pinchStartTy) * scaleFactor;
 
                     ZoomLayout.TranslationX = Math.Clamp(tx, -maxTx, maxTx);
                     ZoomLayout.TranslationY = Math.Clamp(ty, -maxTy, maxTy);
@@ -640,6 +696,7 @@ public partial class ViewerPage
         if (_isNativePinching && pointerCount < 2)
         {
             _isNativePinching = false;
+            _isNativePanning = false;
             _pinchStartDist = 0;
             if (ZoomLayout.Scale <= 1.05)
             {
@@ -648,11 +705,12 @@ public partial class ViewerPage
                 ZoomLayout.TranslationY = 0;
                 currentScale = 1.0;
             }
+            args.Handled = true;
+            return;
         }
 
-        // 3. GESTION DES GESTES À 1 DOIGT (Pan, Taps, Double-Tap, Swipes)
-        float curX = motionEvent.GetX() / density;
-        float curY = motionEvent.GetY() / density;
+        // 3. GESTION DES GESTES À 1 DOIGT (Pan, Taps, Double-Tap, Swipes) en coordonnées non-transformées
+        ToUnscaled(motionEvent.GetX() / density, motionEvent.GetY() / density, out float curX, out float curY);
 
         switch (motionEvent.ActionMasked)
         {

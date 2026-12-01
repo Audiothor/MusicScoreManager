@@ -192,6 +192,35 @@ namespace MusicScoreManager.Services
                 .GroupBy(af => af.ScoreId)
                 .ToDictionary(g => g.Key, g => g.OrderBy(af => af.SortOrder).ThenBy(af => af.Id).ToList());
 
+            // Optimisation critique (Android FUSE / centaines de partitions) :
+            // Une seule énumération des dossiers locaux au lieu de centaines d'appels File.Exists() synchrones !
+            HashSet<string>? existingScoreFiles = null;
+            HashSet<string>? existingAudioFiles = null;
+            string scoresRoot = _settingsService.ScoresRootDirectory;
+            string audioRoot = _settingsService.AudioRootDirectory;
+
+            try
+            {
+                if (!string.IsNullOrEmpty(scoresRoot) && Directory.Exists(scoresRoot))
+                {
+                    existingScoreFiles = new HashSet<string>(
+                        Directory.EnumerateFiles(scoresRoot, "*", SearchOption.AllDirectories),
+                        StringComparer.OrdinalIgnoreCase);
+                }
+            }
+            catch { existingScoreFiles = null; }
+
+            try
+            {
+                if (!string.IsNullOrEmpty(audioRoot) && Directory.Exists(audioRoot))
+                {
+                    existingAudioFiles = new HashSet<string>(
+                        Directory.EnumerateFiles(audioRoot, "*", SearchOption.AllDirectories),
+                        StringComparer.OrdinalIgnoreCase);
+                }
+            }
+            catch { existingAudioFiles = null; }
+
             foreach (var score in scores)
             {
                 if (scoreTagsGrouped.TryGetValue(score.Id, out var sTags))
@@ -205,13 +234,36 @@ namespace MusicScoreManager.Services
                 
                 foreach (var af in score.AudioFiles)
                 {
-                    var afPath = _settingsService.GetAbsolutePath(af.FilePath, isAudio: true);
-                    af.IsFileMissing = string.IsNullOrWhiteSpace(af.FilePath) || !File.Exists(afPath);
-                    af.IsExternal = Path.IsPathRooted(af.FilePath);
+                    if (string.IsNullOrWhiteSpace(af.FilePath))
+                    {
+                        af.IsFileMissing = true;
+                        af.IsExternal = false;
+                    }
+                    else
+                    {
+                        bool isExt = Path.IsPathRooted(af.FilePath);
+                        af.IsExternal = isExt;
+                        var afPath = _settingsService.GetAbsolutePath(af.FilePath, isAudio: true);
+                        af.IsFileMissing = (!isExt && existingAudioFiles != null)
+                            ? !existingAudioFiles.Contains(afPath)
+                            : !File.Exists(afPath);
+                    }
                 }
-                var sPath = _settingsService.GetAbsolutePath(score.FilePath);
-                score.IsFileMissing = string.IsNullOrWhiteSpace(score.FilePath) || !File.Exists(sPath);
-                score.IsExternal = Path.IsPathRooted(score.FilePath);
+
+                if (string.IsNullOrWhiteSpace(score.FilePath))
+                {
+                    score.IsFileMissing = true;
+                    score.IsExternal = false;
+                }
+                else
+                {
+                    bool isExt = Path.IsPathRooted(score.FilePath);
+                    score.IsExternal = isExt;
+                    var sPath = _settingsService.GetAbsolutePath(score.FilePath);
+                    score.IsFileMissing = (!isExt && existingScoreFiles != null)
+                        ? !existingScoreFiles.Contains(sPath)
+                        : !File.Exists(sPath);
+                }
             }
         }
 
