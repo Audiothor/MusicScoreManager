@@ -16,13 +16,13 @@
 		<ApplicationId>com.audiothor.musicscoremanager</ApplicationId>
 		<ApplicationIdGuid>3E6F90A1-B8D2-4E05-98E3-C9E2BCBE0F1F</ApplicationIdGuid>
 
-		<ApplicationDisplayVersion>3.4.9</ApplicationDisplayVersion>
-		<ApplicationVersion>34009</ApplicationVersion>
-		<Version>3.4.9</Version>
-		<AssemblyVersion>3.4.9.0</AssemblyVersion>
-		<FileVersion>3.4.9.0</FileVersion>
-		<InformationalVersion>3.4.9</InformationalVersion>
-		<!-- Version actuelle : v3.4.9 "Fluidité & Correctifs critiques : scroll fluide liste partitions sans fausses sélections, zoom 2 doigts 60 FPS sans clignotement, accès direct atelier PDF + boîte de progression + purge cache/rotations à l'écrasement, navigation Aller à la page, retour racine Outils/Paramètres et accélération globale DB/tri" -->
+		<ApplicationDisplayVersion>3.4.10</ApplicationDisplayVersion>
+		<ApplicationVersion>34010</ApplicationVersion>
+		<Version>3.4.10</Version>
+		<AssemblyVersion>3.4.10.0</AssemblyVersion>
+		<FileVersion>3.4.10.0</FileVersion>
+		<InformationalVersion>3.4.10</InformationalVersion>
+		<!-- Version actuelle : v3.4.10 "Correctifs critiques : crash retour racine Outils/Paramètres Android, restauration étiquettes liste partitions, accès direct Modifier les pages depuis l'édition et logique inversée de rotation par page" -->
 
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>

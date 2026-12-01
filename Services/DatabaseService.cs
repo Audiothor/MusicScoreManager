@@ -1,3 +1,5 @@
+using System.Globalization;
+using System.Text;
 using SQLite;
 using MusicScoreManager.Models;
 
@@ -308,16 +310,48 @@ namespace MusicScoreManager.Services
             await _database!.InsertAllAsync(newMappings);
         }
 
+        private static string NormalizeForSearch(string? text)
+        {
+            if (string.IsNullOrWhiteSpace(text)) return string.Empty;
+            string formD = text.Trim().Normalize(NormalizationForm.FormD);
+            var sb = new StringBuilder(formD.Length);
+            foreach (char c in formD)
+            {
+                if (CharUnicodeInfo.GetUnicodeCategory(c) != UnicodeCategory.NonSpacingMark)
+                {
+                    sb.Append(char.ToLowerInvariant(c));
+                }
+            }
+            return sb.ToString().Normalize(NormalizationForm.FormC);
+        }
+
         public async Task<List<Score>> SearchScoresAsync(string query, List<int>? tagIds)
         {
             await Init();
             
-            var queryable = _database!.Table<Score>();
+            // Charger les partitions puis filtrer en mémoire : SQLite INSTR/Contains est sensible à la casse et aux accents
+            var scores = await _database!.Table<Score>().ToListAsync();
             
             if (!string.IsNullOrWhiteSpace(query))
-                queryable = queryable.Where(s => s.Title.Contains(query) || s.Composer.Contains(query));
+            {
+                var terms = NormalizeForSearch(query)
+                    .Split(' ', StringSplitOptions.RemoveEmptyEntries);
 
-            var scores = await queryable.ToListAsync();
+                if (terms.Length > 0)
+                {
+                    scores = scores.Where(s =>
+                    {
+                        string haystack = NormalizeForSearch($"{s.Title} {s.Composer} {s.Category}");
+                        foreach (var term in terms)
+                        {
+                            if (!haystack.Contains(term, StringComparison.Ordinal))
+                                return false;
+                        }
+                        return true;
+                    }).ToList();
+                }
+            }
+
             await LoadDetailsForScoresAsync(scores);
 
             if (tagIds != null && tagIds.Any())

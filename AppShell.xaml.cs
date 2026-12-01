@@ -42,6 +42,8 @@ public partial class AppShell : Shell
         if (TabQuit != null) TabQuit.Title = loc.GetString("Nav_Quit", "Quitter");
     }
 
+    private bool _isResettingTabToRoot = false;
+
     protected override void OnNavigating(ShellNavigatingEventArgs args)
     {
         base.OnNavigating(args);
@@ -53,13 +55,8 @@ public partial class AppShell : Shell
             _ = HandleQuitAsync();
             return;
         }
-
-        // Si l'utilisateur clique sur Outils ou Paramètres alors qu'un sous-menu est ouvert, revenir à la racine
-        if ((target.Contains("ToolsPage", StringComparison.OrdinalIgnoreCase) && CurrentItem?.CurrentItem == TabTools) ||
-            (target.Contains("SettingsPage", StringComparison.OrdinalIgnoreCase) && CurrentItem?.CurrentItem == TabSettings))
-        {
-            _ = ResetCurrentToolsOrSettingsToRootAsync();
-        }
+        // IMPORTANT : Ne JAMAIS appeler PopToRootAsync() dans OnNavigating !
+        // Sur Android, le FragmentManager de Shell est en cours de transaction et cela provoque un crash natif.
     }
 
     protected override void OnNavigated(ShellNavigatedEventArgs args)
@@ -67,36 +64,49 @@ public partial class AppShell : Shell
         base.OnNavigated(args);
 
         // En revenant sur l'onglet Outils ou Paramètres depuis un autre onglet, fermer tout sous-menu resté ouvert
+        // uniquement APRÈS la fin complète de la transaction FragmentManager Android (jamais synchronement dans OnNavigated).
         if (args.Source == ShellNavigationSource.ShellSectionChanged ||
             args.Source == ShellNavigationSource.ShellItemChanged)
         {
-            if (CurrentItem?.CurrentItem == TabTools || CurrentItem?.CurrentItem == TabSettings)
+            var currentTab = CurrentItem?.CurrentItem;
+            if ((currentTab == TabTools || currentTab == TabSettings) &&
+                currentTab?.Navigation?.NavigationStack?.Count > 1)
             {
-                _ = ResetCurrentToolsOrSettingsToRootAsync();
+                ScheduleTabResetToRoot(currentTab);
             }
         }
     }
 
-    private async Task ResetCurrentToolsOrSettingsToRootAsync()
+    private void ScheduleTabResetToRoot(ShellSection targetTab)
     {
-        try
-        {
-            var currentTab = CurrentItem?.CurrentItem;
-            if (currentTab != TabTools && currentTab != TabSettings) return;
+        if (_isResettingTabToRoot) return;
+        _isResettingTabToRoot = true;
 
-            var nav = currentTab?.Navigation;
-            if (nav != null && nav.NavigationStack.Count > 1)
+        Dispatcher.Dispatch(async () =>
+        {
+            try
             {
-                await MainThread.InvokeOnMainThreadAsync(async () =>
+                // Laisser Android terminer complètement sa transaction FragmentManager de changement d'onglet
+                await Task.Delay(80);
+
+                // Vérifier que l'utilisateur est toujours sur cet onglet et qu'un sous-menu est encore ouvert
+                if (CurrentItem?.CurrentItem != targetTab) return;
+
+                var nav = targetTab.Navigation;
+                if (nav != null && nav.NavigationStack != null && nav.NavigationStack.Count > 1)
                 {
-                    if (nav.NavigationStack.Count > 1)
-                    {
-                        await nav.PopToRootAsync(animated: false);
-                    }
-                });
+                    await nav.PopToRootAsync(animated: false);
+                }
             }
-        }
-        catch { }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"[AppShell] Erreur reset tab vers racine : {ex.Message}");
+            }
+            finally
+            {
+                _isResettingTabToRoot = false;
+            }
+        });
     }
 
     private async Task HandleQuitAsync()

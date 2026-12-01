@@ -6,6 +6,7 @@ This document contains the official changelog of all versions of **Music Score M
 
 ## Versions Index
 
+- [v3.4.10 — 01/12/2026](#v3410-01122026)
 - [v3.4.9 — 01/12/2026](#v349-01122026)
 - [v3.4.8 — 30/11/2026](#v348-30112026)
 - [v3.4.7 — 29/11/2026](#v347-29112026)
@@ -80,11 +81,32 @@ This document contains the official changelog of all versions of **Music Score M
 
 ---
 
+## v3.4.10 — 01/12/2026
+
+### 1. Critical Stability & Bug Fixes
+- **1.1. Fixed Android Crash When Switching Between Tools / Settings Tabs (`AppShell.xaml.cs`):**
+  - Removed synchronous `PopToRootAsync()` calls inside `OnNavigating` and `OnNavigated`, which collided with Android's active `FragmentManager` tab-switch transaction (e.g., Tools → Duplicates → Settings → Tools).
+  - Replaced with a deferred, re-entrancy-guarded root reset (`ScheduleTabResetToRoot` using `Dispatcher.Dispatch` + stabilization delay) so clicking Tools or Settings always returns cleanly to the tab root without crashing.
+  - Guarded lifecycle `async void` overrides (`WifiTransferPage.OnDisappearing`, `WifiTransferPage.OnBackClicked`, `ScoreScannerPage.OnAppearing`) with `try/catch`.
+- **1.2. Restored Tag Display in the Scores List (`ScoresPage.xaml`):**
+  - Restored `ItemSizingStrategy="MeasureAllItems"` on `ScoresCollectionView` (while keeping `LinearItemsLayout` and Android native click handling for smooth scrolling), preventing tag rows from being clipped when the first score has no tags.
+
+### 2. UX & Direct Navigation
+- **2.1. Direct PDF Assembler Launch from Score Edit & Score Menu (`ScoreEditPage.xaml.cs` & `ScoresPage.xaml.cs`):**
+  - Clicking "Modify pages" from score editing (or the list `⋮` menu) now opens `PdfAssemblerPage` directly without routing through the Tools tab, and Back returns directly to the previous page.
+- **2.2. Clearer Rotation Scope Toggle in Viewer Central Menu (`ViewerPage`):**
+  - Inverted the rotation scope switch: OFF (default) rotates the **entire score**, ON rotates **only the current page**.
+  - Fixed, unambiguous label *"Rotate this page only"* localized in all 8 languages.
+- **2.3. More Flexible Score Search (`DatabaseService.SearchScoresAsync`):**
+  - Search is now **case-insensitive**, **accent-insensitive**, trims extra spaces, and supports **multi-word** partial matching across title, composer, and folder (e.g., typing `noc` reliably finds `Nocturne`).
+
+---
+
 ## v3.4.9 — 01/12/2026
 
 ### 1. Critical Performance & Smoothness Fixes
 - **1.1. Smooth Score List Scrolling Without Accidental Taps (`ScoresPage`):**
-  - Switched `ScoresCollectionView` to `LinearItemsLayout` + `ItemSizingStrategy="MeasureFirstItem"` to stop constant item re-measurement during scroll.
+  - Switched `ScoresCollectionView` to `LinearItemsLayout` (keeping `ItemSizingStrategy="MeasureAllItems"` so variable-height cards with tags are never clipped).
   - Replaced `SetOnTouchListener` (which hijacked `RecyclerView` fling/scroll gestures and caused accidental score launches) with Android native `SetOnClickListener` + post-scroll tap guard (`220 ms`).
 - **1.2. Flicker-Free 60 FPS Pinch-to-Zoom (`ViewerPage.Touch.cs`):**
   - Transformed touch coordinates into unscaled `ImageContainer` space to eliminate the coordinate feedback loop between `AnnotationsContainer` and `ZoomLayout.Scale`, and disabled conflicting XAML pinch/pan recognizers on Android.

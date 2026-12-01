@@ -138,9 +138,12 @@
                 </Grid>
             </Border>
 
+            <!-- IMPORTANT : NE JAMAIS passer ItemSizingStrategy en MeasureFirstItem ici !
+                 Si la 1ère partition n'a pas d'étiquettes, MeasureFirstItem verrouille toutes les cartes
+                 à une hauteur compacte et tronque/masque la ligne d'étiquettes (Grid.Row="2") des autres partitions. -->
             <CollectionView x:Name="ScoresCollectionView"
                             Grid.Row="1"
-                            ItemSizingStrategy="MeasureFirstItem"
+                            ItemSizingStrategy="MeasureAllItems"
                             SelectionMode="None"
                             Scrolled="OnScoresScrolled"
                             Margin="{OnIdiom Phone='0,0,24,0', Tablet='0,0,28,0', Desktop='0,0,28,0'}">

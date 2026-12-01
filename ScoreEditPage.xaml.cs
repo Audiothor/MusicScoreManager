@@ -966,8 +966,15 @@ public partial class ScoreEditPage : ContentPage
 
     private async void OnModifyAssemblyClicked(object? sender, EventArgs e)
     {
-        var score = _score;
-        await ToolsPage.NavigateAndOpenScoreAsync(score, Navigation);
+        try
+        {
+            var pdfService = Handler?.MauiContext?.Services?.GetService<PdfService>() ?? new PdfService();
+            await Navigation.PushAsync(new PdfAssemblerPage(_databaseService, pdfService, _score));
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"[ScoreEdit] Erreur ouverture PdfAssemblerPage : {ex.Message}");
+        }
     }
 
     private string? FindFileRecursively(string dir, string fileName, long size)

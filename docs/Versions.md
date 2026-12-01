@@ -6,6 +6,7 @@ Ce document consigne l'historique officiel de toutes les versions de l'applicati
 
 ## Sommaire des Versions
 
+- [v3.4.10 — 01/12/2026](#v3410-01122026)
 - [v3.4.9 — 01/12/2026](#v349-01122026)
 - [v3.4.8 — 30/11/2026](#v348-30112026)
 - [v3.4.7 — 29/11/2026](#v347-29112026)
@@ -80,11 +81,32 @@ Ce document consigne l'historique officiel de toutes les versions de l'applicati
 
 ---
 
+## v3.4.10 — 01/12/2026
+
+### 1. Correctifs Critiques & Stabilité
+- **1.1. Correction du crash lors du changement d'onglet Outils / Paramètres (`AppShell.xaml.cs`) :**
+  - Suppression de l'appel synchrone à `PopToRootAsync()` dans `OnNavigating` et `OnNavigated`, qui entrait en conflit avec la transaction `FragmentManager` Android lors du retour sur l'onglet Outils ou Paramètres depuis un autre onglet (ex : Outils → Recherche de doublons → Paramètres → Outils).
+  - Mise en place d'un retour à la racine différé et protégé (`ScheduleTabResetToRoot` avec verrou anti-réentrance et `Dispatcher.Dispatch` + délai de stabilisation) pour revenir systématiquement à la racine des onglets Outils et Paramètres sans jamais provoquer de crash.
+  - Sécurisation des méthodes `async void` de cycle de vie (`WifiTransferPage.OnDisappearing`, `WifiTransferPage.OnBackClicked`, `ScoreScannerPage.OnAppearing`) avec blocs `try/catch`.
+- **1.2. Restauration de l'affichage des étiquettes dans la liste des partitions (`ScoresPage.xaml`) :**
+  - Remise en place de `ItemSizingStrategy="MeasureAllItems"` sur `ScoresCollectionView` (tout en conservant `LinearItemsLayout` et le clic natif Android pour la fluidité), corrigeant la troncature des pastilles d'étiquettes lorsque la première partition de la liste n'en comportait pas.
+
+### 2. Ergonomie & Navigation Directe
+- **2.1. Accès direct à l'outil « Créateur et assemblage PDF » depuis l'édition et le menu de partition (`ScoreEditPage.xaml.cs` & `ScoresPage.xaml.cs`) :**
+  - Cliquer sur « Modifier les pages » dans l'édition d'une partition (ou depuis le menu `⋮` de la liste) ouvre désormais directement `PdfAssemblerPage` sans passer par l'onglet Outils, et le bouton Retour ramène exactement à la page précédente.
+- **2.2. Clarification de la rotation dans le menu central du visualiseur (`ViewerPage`) :**
+  - Inversion de la logique du switch de portée : par défaut (éteint), la rotation s'applique à **toute la partition** ; activé, elle s'applique **uniquement à la page courante**.
+  - Libellé fixe et explicite *« Rotation sur cette page uniquement »* traduit dans les 8 langues.
+- **2.3. Recherche de partitions plus souple (`DatabaseService.SearchScoresAsync`) :**
+  - Recherche désormais **insensible à la casse** (majuscules/minuscules), **insensible aux accents** (`é`/`e`, `ç`/`c`…), tolérante aux espaces superflus et **multi-mots** sur le titre, le compositeur et le dossier (ex : taper `noc` trouve immédiatement `Nocturne`).
+
+---
+
 ## v3.4.9 — 01/12/2026
 
 ### 1. Fluidité & Performances Critiques
 - **1.1. Défilement fluide de la liste des partitions (`ScoresPage`) sans fausses sélections :**
-  - Passage de `ScoresCollectionView` en `LinearItemsLayout` + `ItemSizingStrategy="MeasureFirstItem"` (suppression du recalcul permanent de taille à chaque pixel).
+  - Passage de `ScoresCollectionView` en `LinearItemsLayout` (en conservant `ItemSizingStrategy="MeasureAllItems"` afin de préserver l'affichage des étiquettes sur les cartes de hauteur variable).
   - Remplacement de `SetOnTouchListener` (qui interceptait les gestes de scroll/fling du `RecyclerView` et déclenchait des ouvertures accidentelles) par `SetOnClickListener` natif Android + garde anti-tap post-défilement (`220 ms`).
 - **1.2. Zoom à 2 doigts fluide 60 FPS sans aucun clignotement (`ViewerPage.Touch.cs`) :**
   - Conversion des coordonnées tactiles en espace non-transformé (`ImageContainer`) pour supprimer définitivement la boucle de rétroaction entre `AnnotationsContainer` et `ZoomLayout.Scale`, et désactivation des doubles reconnaisseurs XAML en conflit sur Android.

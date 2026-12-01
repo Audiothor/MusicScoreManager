@@ -47,22 +47,30 @@ namespace MusicScoreManager
         protected override async void OnDisappearing()
         {
             base.OnDisappearing();
-            _wifiService.TransferProgressChanged -= OnTransferProgressChanged;
-            if (_isListening)
+            try
             {
-                await _wifiService.StopListeningAsync();
-                _isListening = false;
+                _wifiService.TransferProgressChanged -= OnTransferProgressChanged;
+                if (_isListening)
+                {
+                    _isListening = false;
+                    await _wifiService.StopListeningAsync();
+                }
             }
+            catch { }
         }
 
         private async void OnBackClicked(object? sender, EventArgs e)
         {
-            if (_isListening)
+            try
             {
-                await _wifiService.StopListeningAsync();
-                _isListening = false;
+                if (_isListening)
+                {
+                    _isListening = false;
+                    await _wifiService.StopListeningAsync();
+                }
+                await Navigation.PopAsync();
             }
-            await Navigation.PopAsync();
+            catch { }
         }
 
         private async void OnToggleReceiveClicked(object? sender, EventArgs e)

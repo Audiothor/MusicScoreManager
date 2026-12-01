@@ -478,12 +478,17 @@ public partial class ViewerPage : ContentPage
     {
         UpdateToolsDrawerUI();
         SaveRotationSwitch.IsToggled = _score.IsRotationSaved;
+        if (RotatePageOnlySwitch != null)
+        {
+            RotatePageOnlySwitch.IsToggled = _pageRotations.ContainsKey(_currentPage);
+        }
         UpdateRotateButtonText();
     }
 
     private void UpdateRotateButtonText()
     {
-        bool applyToAll = RotateAllPagesSwitch != null && RotateAllPagesSwitch.IsToggled;
+        bool pageOnly = RotatePageOnlySwitch != null && RotatePageOnlySwitch.IsToggled;
+        bool applyToAll = !pageOnly;
         if (applyToAll)
         {
             _currentRotation = _score.Rotation;
@@ -1246,20 +1251,17 @@ public partial class ViewerPage : ContentPage
         }
     }
 
-    private void OnRotateAllPagesToggled(object sender, ToggledEventArgs e)
+    private void OnRotatePageOnlyToggled(object sender, ToggledEventArgs e)
     {
-        if (RotationScopeLabel != null)
-        {
-            RotationScopeLabel.Text = e.Value 
-                ? Services.LocalizationService.Instance.GetString("Viewer_Rotate_All_Pages", "Appliquer à TOUTE la partition") 
-                : Services.LocalizationService.Instance.GetString("Viewer_Rotate_Page_Only", "Appliquer à cette page uniquement");
-        }
+        // Le libellé reste fixe ("Rotation sur cette page uniquement") :
+        // OFF = toute la partition (comportement par défaut), ON = cette page uniquement.
         UpdateRotateButtonText();
     }
 
     private async void OnRotateClicked(object sender, EventArgs e)
     {
-        bool applyToAll = RotateAllPagesSwitch != null && RotateAllPagesSwitch.IsToggled;
+        bool pageOnly = RotatePageOnlySwitch != null && RotatePageOnlySwitch.IsToggled;
+        bool applyToAll = !pageOnly;
 
         // Récupérer la rotation actuelle en fonction du mode (global ou page spécifique)
         int currentRot = 0;
@@ -1329,7 +1331,8 @@ public partial class ViewerPage : ContentPage
 
     private async Task SaveRotationToDbAsync()
     {
-        bool applyToAll = RotateAllPagesSwitch != null && RotateAllPagesSwitch.IsToggled;
+        bool pageOnly = RotatePageOnlySwitch != null && RotatePageOnlySwitch.IsToggled;
+        bool applyToAll = !pageOnly;
         
         _score.IsRotationSaved = true;
 

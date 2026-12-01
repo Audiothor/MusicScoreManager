@@ -1566,7 +1566,7 @@ public partial class ScoresPage : ContentPage
             var score = _selectedScoreForMenu;
             _selectedScoreForMenu = null;
 
-            await ToolsPage.NavigateAndOpenScoreAsync(score);
+            await Navigation.PushAsync(new PdfAssemblerPage(_databaseService, _pdfService, score));
         }
     }
 

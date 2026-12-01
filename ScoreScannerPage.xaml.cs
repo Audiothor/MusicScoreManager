@@ -36,7 +36,11 @@ public partial class ScoreScannerPage : ContentPage
     protected override async void OnAppearing()
     {
         base.OnAppearing();
-        await LoadCategoriesAsync();
+        try
+        {
+            await LoadCategoriesAsync();
+        }
+        catch { }
     }
 
     private async Task LoadCategoriesAsync(string? preSelectCategory = null)
