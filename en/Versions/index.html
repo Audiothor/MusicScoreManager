@@ -917,6 +917,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#v3411-02122026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v3.4.11 — 02/12/2026
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="v3.4.11 — 02/12/2026">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-google-play-policy-compliance-android" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Google Play Policy Compliance (Android)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#v3410-01122026" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4678,6 +4706,34 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#v3411-02122026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v3.4.11 — 02/12/2026
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="v3.4.11 — 02/12/2026">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-google-play-policy-compliance-android" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Google Play Policy Compliance (Android)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#v3410-01122026" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8418,6 +8474,7 @@
 <hr />
 <h2 id="versions-index">Versions Index</h2>
 <ul>
+<li><a href="#v3411-02122026">v3.4.11 — 02/12/2026</a></li>
 <li><a href="#v3410-01122026">v3.4.10 — 01/12/2026</a></li>
 <li><a href="#v349-01122026">v3.4.9 — 01/12/2026</a></li>
 <li><a href="#v348-30112026">v3.4.8 — 30/11/2026</a></li>
@@ -8490,6 +8547,15 @@
 <li><a href="#v252-07102026">v2.5.2 — 07/10/2026</a></li>
 <li><a href="#v251-07102026">v2.5.1 — 07/10/2026</a></li>
 <li><a href="#v250-07102026">v2.5.0 — 07/10/2026</a></li>
+</ul>
+<hr />
+<h2 id="v3411-02122026">v3.4.11 — 02/12/2026</h2>
+<h3 id="1-google-play-policy-compliance-android">1. Google Play Policy Compliance (Android)</h3>
+<ul>
+<li><strong>1.1. Complete Removal of <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code> Permissions &amp; Service (<code>MauiProgram.cs</code> &amp; <code>AndroidManifest.xml</code>):</strong></li>
+<li>Switched to <code>.UseMauiCommunityToolkitMediaElement(false)</code> to disable the unnecessary Android background media foreground service (backing tracks are played in the foreground while viewing the score).</li>
+<li>Explicitly stripped <code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>, <code>MEDIA_CONTENT_CONTROL</code>, <code>POST_NOTIFICATIONS</code>, and <code>communityToolkit.maui.media.services</code> from the merged Android manifest via <code>tools:node="remove"</code>.</li>
+<li>Resolves Google Play's Foreground Service policy rejection with zero impact on foreground audio playback.</li>
 </ul>
 <hr />
 <h2 id="v3410-01122026">v3.4.10 — 01/12/2026</h2>
