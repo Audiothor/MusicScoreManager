@@ -6,6 +6,7 @@ Ce document consigne l'historique officiel de toutes les versions de l'applicati
 
 ## Sommaire des Versions
 
+- [v3.4.11 — 02/12/2026](#v3411-02122026)
 - [v3.4.10 — 01/12/2026](#v3410-01122026)
 - [v3.4.9 — 01/12/2026](#v349-01122026)
 - [v3.4.8 — 30/11/2026](#v348-30112026)
@@ -78,6 +79,16 @@ Ce document consigne l'historique officiel de toutes les versions de l'applicati
 - [v2.5.2 — 07/10/2026](#v252-07102026)
 - [v2.5.1 — 07/10/2026](#v251-07102026)
 - [v2.5.0 — 07/10/2026](#v250-07102026)
+
+---
+
+## v3.4.11 — 02/12/2026
+
+### 1. Conformité Google Play (Android)
+- **1.1. Suppression complète des permissions et du service `FOREGROUND_SERVICE_MEDIA_PLAYBACK` (`MauiProgram.cs` & `AndroidManifest.xml`) :**
+  - Passage de `.UseMauiCommunityToolkitMediaElement(false)` pour désactiver le service de premier plan Android inutile (la lecture audio d'accompagnement s'effectue au premier plan pendant l'affichage de la partition).
+  - Retrait explicite via `tools:node="remove"` des permissions `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK`, `MEDIA_CONTENT_CONTROL`, `POST_NOTIFICATIONS` ainsi que du service `communityToolkit.maui.media.services` dans le manifeste Android fusionné.
+  - Résout définitivement le refus Google Play sur les autorisations de services de premier plan, sans aucun impact sur la lecture audio au premier plan.
 
 ---
 

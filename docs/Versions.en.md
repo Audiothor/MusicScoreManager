@@ -6,6 +6,7 @@ This document contains the official changelog of all versions of **Music Score M
 
 ## Versions Index
 
+- [v3.4.11 — 02/12/2026](#v3411-02122026)
 - [v3.4.10 — 01/12/2026](#v3410-01122026)
 - [v3.4.9 — 01/12/2026](#v349-01122026)
 - [v3.4.8 — 30/11/2026](#v348-30112026)
@@ -78,6 +79,16 @@ This document contains the official changelog of all versions of **Music Score M
 - [v2.5.2 — 07/10/2026](#v252-07102026)
 - [v2.5.1 — 07/10/2026](#v251-07102026)
 - [v2.5.0 — 07/10/2026](#v250-07102026)
+
+---
+
+## v3.4.11 — 02/12/2026
+
+### 1. Google Play Policy Compliance (Android)
+- **1.1. Complete Removal of `FOREGROUND_SERVICE_MEDIA_PLAYBACK` Permissions & Service (`MauiProgram.cs` & `AndroidManifest.xml`):**
+  - Switched to `.UseMauiCommunityToolkitMediaElement(false)` to disable the unnecessary Android background media foreground service (backing tracks are played in the foreground while viewing the score).
+  - Explicitly stripped `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK`, `MEDIA_CONTENT_CONTROL`, `POST_NOTIFICATIONS`, and `communityToolkit.maui.media.services` from the merged Android manifest via `tools:node="remove"`.
+  - Resolves Google Play's Foreground Service policy rejection with zero impact on foreground audio playback.
 
 ---
 
