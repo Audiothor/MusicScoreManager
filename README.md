@@ -673,7 +673,7 @@ See the full [LICENSE](LICENSE) file for exhaustive legal terms.
 
 - 🌐 **Official GitHub Repository**: [https://github.com/Audiothor/MusicScoreManager](https://github.com/Audiothor/MusicScoreManager)
 - 📖 **Online Documentation (MkDocs / GitHub Pages)**: [https://audiothor.github.io/MusicScoreManager/](https://audiothor.github.io/MusicScoreManager/)
-- 💬 **Discord Community (Support, Bugs & Ideas)**: [https://discord.gg/EtZf8VyMz](https://discord.gg/EtZf8VyMz)
+- 💬 **Discord Community (Support, Bugs & Ideas)**: [https://discord.gg/v7UqH9CnYd](https://discord.gg/v7UqH9CnYd)
 - 🐞 **Bug Reports & Feature Requests**: [GitHub Issues](https://github.com/Audiothor/MusicScoreManager/issues)
 - 📦 **Download Official Releases**: [GitHub Releases](https://github.com/Audiothor/MusicScoreManager/releases)
 

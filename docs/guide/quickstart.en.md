@@ -133,7 +133,7 @@ In the **Settings** tab you will find plenty of customization options for the ap
 ## Community & Support
 
 Have a question, an idea, or an issue with your equipment?  
-Join our **[Audiothor Discord Server](https://discord.gg/EtZf8VyMz)** to chat with the developer and other musicians!
+Join our **[Audiothor Discord Server](https://discord.gg/v7UqH9CnYd)** to chat with the developer and other musicians!
 
 ---
 

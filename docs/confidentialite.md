@@ -19,7 +19,7 @@ La présente politique de confidentialité décrit en toute transparence les pri
 - **Code source officiel :** [https://github.com/Audiothor/MusicScoreManager](https://github.com/Audiothor/MusicScoreManager)
 - **Contact & Support :**
   - Fil d'assistance GitHub : [https://github.com/Audiothor/MusicScoreManager/issues](https://github.com/Audiothor/MusicScoreManager/issues)
-  - Communauté Discord : [https://discord.gg/EtZf8VyMz](https://discord.gg/EtZf8VyMz)
+  - Communauté Discord : [https://discord.gg/fcwanX4RYg](https://discord.gg/fcwanX4RYg)
 
 ---
 
@@ -103,4 +103,4 @@ Pour toute demande, remarque ou question relative à la confidentialité de l'ap
 
 - **Dépôt officiel GitHub :** [https://github.com/Audiothor/MusicScoreManager](https://github.com/Audiothor/MusicScoreManager)
 - **Signalement d'une issue :** [https://github.com/Audiothor/MusicScoreManager/issues](https://github.com/Audiothor/MusicScoreManager/issues)
-- **Serveur Discord officiel :** [https://discord.gg/EtZf8VyMz](https://discord.gg/EtZf8VyMz)
+- **Serveur Discord officiel :** [https://discord.gg/fcwanX4RYg](https://discord.gg/fcwanX4RYg)

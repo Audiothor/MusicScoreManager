@@ -39,4 +39,4 @@ It is cross-platform (**Android / Windows**).
 
 ## 💬 Community & Support
 
-Join the **[Audiothor Discord Server](https://discord.gg/EtZf8VyMz)** to get help, report issues, discuss hardware foot pedals, and request new features!
+Join the **[Audiothor Discord Server](https://discord.gg/v7UqH9CnYd)** to get help, report issues, discuss hardware foot pedals, and request new features!

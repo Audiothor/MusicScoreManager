@@ -143,7 +143,7 @@ Dans l'onglet Paramètres vous trouverez plein d'options de personnalisation de 
 ## Communauté & Entraide
 
 Une question, une idée ou un problème avec votre matériel ?  
-Rejoignez notre **[Serveur Discord Audiothor](https://discord.gg/EtZf8VyMz)** pour échanger avec le développeur et d'autres musiciens !
+Rejoignez notre **[Serveur Discord Audiothor](https://discord.gg/fcwanX4RYg)** pour échanger avec le développeur et d'autres musiciens !
 
 ---
 

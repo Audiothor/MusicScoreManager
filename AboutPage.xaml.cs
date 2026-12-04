@@ -88,7 +88,10 @@ public partial class AboutPage : ContentPage
     {
         try
         {
-            Uri uri = new Uri("https://discord.gg/EtZf8VyMz");
+            string url = LocalizationService.Instance.CurrentLanguage == "fr"
+                ? "https://discord.gg/fcwanX4RYg"
+                : "https://discord.gg/v7UqH9CnYd";
+            Uri uri = new Uri(url);
             await Launcher.Default.OpenAsync(uri);
         }
         catch (Exception ex)

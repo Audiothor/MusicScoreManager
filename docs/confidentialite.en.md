@@ -19,7 +19,7 @@ This Privacy Policy explains in complete transparency our principles regarding y
 - **Official Source Code:** [https://github.com/Audiothor/MusicScoreManager](https://github.com/Audiothor/MusicScoreManager)
 - **Contact & Support:**
   - GitHub Issue Tracker: [https://github.com/Audiothor/MusicScoreManager/issues](https://github.com/Audiothor/MusicScoreManager/issues)
-  - Discord Community: [https://discord.gg/EtZf8VyMz](https://discord.gg/EtZf8VyMz)
+  - Discord Community: [https://discord.gg/v7UqH9CnYd](https://discord.gg/v7UqH9CnYd)
 
 ---
 
@@ -95,4 +95,4 @@ Should technical or regulatory requirements necessitate changes to this policy, 
 For any privacy-related inquiries, questions, or feedback:
 - **Official GitHub Repository:** [https://github.com/Audiothor/MusicScoreManager](https://github.com/Audiothor/MusicScoreManager)
 - **Submit an Issue:** [https://github.com/Audiothor/MusicScoreManager/issues](https://github.com/Audiothor/MusicScoreManager/issues)
-- **Official Discord Community:** [https://discord.gg/EtZf8VyMz](https://discord.gg/EtZf8VyMz)
+- **Official Discord Community:** [https://discord.gg/v7UqH9CnYd](https://discord.gg/v7UqH9CnYd)

@@ -37,14 +37,14 @@ Si vous souhaitez ajouter d'autres langues, merci de me contacter.(ci dessous)
 - *J'ai des bugs dans le logiciel et j'aimerais les faire partager pour que cela soit corrigé. Comment faire ?*
 
 Tout d'abord je m'en excuse ; il est possible qu'il y ait des bugs malgré les tests...
-L'idéal est de mettre un message sur le **[Serveur Discord Audiothor](https://discord.gg/EtZf8VyMz)** (salons `#bugs-et-problèmes` en français ou `#bugs-and-issues` en anglais),
+L'idéal est de mettre un message sur le **[Serveur Discord Audiothor](https://discord.gg/fcwanX4RYg)** (salons `#bugs-et-problèmes` en français ou `#bugs-and-issues` en anglais),
 
 ou sur GitHub :
 [https://github.com/Audiothor/MusicScoreManager/issues](https://github.com/Audiothor/MusicScoreManager/issues)
 
 - *J'ai des propositions d'améliorations. Comment les partager ?*
 
-L'idéal est de mettre un message sur le **[Serveur Discord Audiothor](https://discord.gg/EtZf8VyMz)** (salons `#suggestions` en français ou `#feature-requests` en anglais),
+L'idéal est de mettre un message sur le **[Serveur Discord Audiothor](https://discord.gg/fcwanX4RYg)** (salons `#suggestions` en français ou `#feature-requests` en anglais),
 
 ou sur GitHub :
 [https://github.com/Audiothor/MusicScoreManager/issues](https://github.com/Audiothor/MusicScoreManager/issues) (*feature request*)

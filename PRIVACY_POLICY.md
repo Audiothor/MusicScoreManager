@@ -12,7 +12,7 @@ L'application **Music Score Manager** (identifiant de package : `com.audiothor.m
 - **Éditeur / Développeur :** Audiothor
 - **Licence :** GNU General Public License v3.0 (GPLv3)
 - **Code source officiel :** [https://github.com/Audiothor/MusicScoreManager](https://github.com/Audiothor/MusicScoreManager)
-- **Contact & Support :** [https://github.com/Audiothor/MusicScoreManager/issues](https://github.com/Audiothor/MusicScoreManager/issues) ou sur Discord : [https://discord.gg/EtZf8VyMz](https://discord.gg/EtZf8VyMz)
+- **Contact & Support :** [https://github.com/Audiothor/MusicScoreManager/issues](https://github.com/Audiothor/MusicScoreManager/issues) ou sur Discord : [https://discord.gg/fcwanX4RYg](https://discord.gg/fcwanX4RYg)
 
 ### 2. Collecte et Traitement des Données Personnelles
 - **Aucune collecte de données personnelles :** Music Score Manager ne collecte, n'enregistre, ne transmet, ne vend ni ne monétise aucune donnée personnelle ou d'identification (aucun nom, adresse e-mail, numéro de téléphone, localisation GPS, adresse IP, identifiant publicitaire Google AAID/GAID ni empreinte matérielle).
@@ -51,7 +51,7 @@ Toutes les données étant conservées localement sur votre terminal, vous dispo
 - **Developer / Publisher:** Audiothor
 - **License:** GNU General Public License v3.0 (GPLv3)
 - **Official Repository:** [https://github.com/Audiothor/MusicScoreManager](https://github.com/Audiothor/MusicScoreManager)
-- **Contact & Support:** [https://github.com/Audiothor/MusicScoreManager/issues](https://github.com/Audiothor/MusicScoreManager/issues) or Discord: [https://discord.gg/EtZf8VyMz](https://discord.gg/EtZf8VyMz)
+- **Contact & Support:** [https://github.com/Audiothor/MusicScoreManager/issues](https://github.com/Audiothor/MusicScoreManager/issues) or Discord: [https://discord.gg/v7UqH9CnYd](https://discord.gg/v7UqH9CnYd)
 
 ### 2. Collection and Use of Personal Information
 - **Zero Personal Data Collection:** Music Score Manager does NOT collect, record, transmit, store, sell, or monetize any personal information or device identifiers (no name, email address, phone number, GPS coordinates, IP address, Google Advertising ID [AAID/GAID], or hardware fingerprints).

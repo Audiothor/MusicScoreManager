@@ -40,4 +40,4 @@ Son code source est totalement transparent sous **GitHub**
 
 ## 💬 Communauté & Support
 
-Rejoignez le **[Serveur Discord Audiothor](https://discord.gg/EtZf8VyMz)** pour échanger, poser vos questions, signaler des améliorations, discuter des pédaliers et suggérer de nouvelles fonctionnalités !
+Rejoignez le **[Serveur Discord Audiothor](https://discord.gg/fcwanX4RYg)** pour échanger, poser vos questions, signaler des améliorations, discuter des pédaliers et suggérer de nouvelles fonctionnalités !
