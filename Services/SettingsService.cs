@@ -60,6 +60,17 @@ namespace MusicScoreManager.Services
             }
         }
 
+        private const string ScoreDisplayModeKey = "ScoreDisplayMode";
+
+        /// <summary>
+        /// Mode d'affichage visuel par défaut des partitions dans le visualiseur.
+        /// </summary>
+        public Models.ScoreDisplayMode ScoreDisplayMode
+        {
+            get => Models.ScoreDisplayModeHelper.ParseOrDefault(Preferences.Get(ScoreDisplayModeKey, nameof(Models.ScoreDisplayMode.Normal)));
+            set => Preferences.Set(ScoreDisplayModeKey, value.ToString());
+        }
+
         private const string ActiveStickerCategoriesKey = "ActiveStickerCategories";
 
         public static readonly List<string> AllStickerCategories = new()

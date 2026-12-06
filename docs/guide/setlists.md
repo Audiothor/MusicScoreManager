@@ -98,6 +98,7 @@ Ouvre la fenêtre d'édition :
 * **Volet repliable « Options avancées »** :
   . activez le mode enchaînement continu de lecture des partitions dans l'ordre spécifié plus bas
   . assignez un **profil de pédalier Bluetooth dédié** (prioritaire pendant cette setlist puis restauré automatiquement à la sortie)
+  . choisissez un **mode d'affichage des partitions** spécifique pour ce concert (ex. *Nuit Ambre* ou *Papier doux*, ou *Par défaut* pour suivre les paramètres généraux)
   . supprimez la setlist en toute sécurité.
 
 * **Ajout de partitions ultra-fluide** : fenêtre de sélection avec recherche instantanée, tri et **bouton de filtre par dossier / catégorie `[📁]`** pour cibler rapidement un répertoire.

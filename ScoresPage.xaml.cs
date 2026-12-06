@@ -15,6 +15,28 @@ public partial class ScoresPage : ContentPage
     private readonly ExportImportService _exportImportService;
     private readonly SettingsService _settingsService = new();
     private readonly PdfService _pdfService = new();
+    private bool _isLibraryCompletelyEmpty = false;
+
+    private void UpdateEmptyScoresPlaceholder(bool isUnfilteredEmpty)
+    {
+        _isLibraryCompletelyEmpty = isUnfilteredEmpty;
+        if (EmptyScoresIconLabel != null)
+        {
+            EmptyScoresIconLabel.IsVisible = isUnfilteredEmpty;
+        }
+        if (EmptyScoresLabel != null)
+        {
+            EmptyScoresLabel.Text = isUnfilteredEmpty
+                ? LocalizationService.Instance.GetString(
+                    "Scores_Empty_FirstImport_Hint",
+                    "Aucune partition dans votre bibliothèque.\nVeuillez importer vos premières partitions PDF avec le bouton « + » en haut à droite.")
+                : LocalizationService.Instance.GetString("Scores_Empty", "Aucune partition trouvée.");
+        }
+        if (EmptyLibraryFoldersHint != null)
+        {
+            EmptyLibraryFoldersHint.IsVisible = isUnfilteredEmpty;
+        }
+    }
     private string _currentSort = "DateDesc";
     private bool _hasUserCustomSort = false;
     private readonly List<int> _selectedTagIds = new();
@@ -143,12 +165,10 @@ public partial class ScoresPage : ContentPage
 
                 _lastLoadedScores = scores;
 
+                bool isUnfiltered = string.IsNullOrWhiteSpace(query) && (_selectedTagIds == null || _selectedTagIds.Count == 0);
                 MainThread.BeginInvokeOnMainThread(() =>
                 {
-                    if (EmptyScoresLabel != null)
-                    {
-                        EmptyScoresLabel.Text = LocalizationService.Instance.GetString("Scores_Empty", "Aucune partition trouvée.");
-                    }
+                    UpdateEmptyScoresPlaceholder(isUnfiltered && scores.Count == 0);
                     ApplyCurrentViewModeData(scores);
                 });
 
@@ -304,11 +324,9 @@ public partial class ScoresPage : ContentPage
 
         _lastLoadedScores = scores;
 
+        bool isUnfiltered = string.IsNullOrWhiteSpace(query) && (_selectedTagIds == null || _selectedTagIds.Count == 0);
         MainThread.BeginInvokeOnMainThread(() => {
-            if (EmptyScoresLabel != null)
-            {
-                EmptyScoresLabel.Text = LocalizationService.Instance.GetString("Scores_Empty", "Aucune partition trouvée.");
-            }
+            UpdateEmptyScoresPlaceholder(isUnfiltered && scores.Count == 0);
             ApplyCurrentViewModeData(scores);
         });
 

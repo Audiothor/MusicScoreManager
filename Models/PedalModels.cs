@@ -155,7 +155,7 @@ namespace MusicScoreManager.Models
                 PedalAction.PreviousScore => loc.GetString("Pedal_Action_PreviousScore", "Aller au début du morceau précédent du setlist"),
                 PedalAction.NextScore => loc.GetString("Pedal_Action_NextScore", "Aller au début du morceau suivant du setlist"),
                 PedalAction.OpenSetlistDrawer => loc.GetString("Pedal_Action_OpenSetlistDrawer", "Ouvrir le menu de liste de morceaux de la setlist"),
-                PedalAction.ToggleNightMode => loc.GetString("Pedal_Action_ToggleNightMode", "Activer le mode nuit (Implémentation future)"),
+                PedalAction.ToggleNightMode => loc.GetString("Pedal_Action_ToggleNightMode", "Activer / désactiver le mode nuit"),
                 PedalAction.ZoomIn => loc.GetString("Pedal_Action_ZoomIn", "Zoom +"),
                 PedalAction.ZoomOut => loc.GetString("Pedal_Action_ZoomOut", "Zoom -"),
                 PedalAction.ToggleAnnotationsVisibility => loc.GetString("Pedal_Action_ToggleAnnotationsVisibility", "Afficher / retirer les annotations"),

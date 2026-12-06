@@ -360,6 +360,27 @@
                        HorizontalOptions="End" />
             </VerticalStackLayout>
 
+            <BoxView HeightRequest="1" Color="#333333" />
+
+            <!-- Option : Mode d'affichage des partitions -->
+            <VerticalStackLayout Spacing="8">
+                <Label Text="{Binding [Settings_Scores_Display_Mode], Source={x:Static services:LocalizationService.Instance}}" 
+                       TextColor="White" 
+                       FontSize="16" />
+                <Label Text="{Binding [Settings_Scores_Display_Mode_Desc], Source={x:Static services:LocalizationService.Instance}}" 
+                       TextColor="#888888" 
+                       FontSize="12" />
+                <Border BackgroundColor="#1E1E1E" Stroke="#333333" StrokeThickness="1" Padding="10,2">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="8" />
+                    </Border.StrokeShape>
+                    <Picker x:Name="ScoreDisplayModePicker"
+                            TextColor="White"
+                            TitleColor="#888888"
+                            SelectedIndexChanged="OnScoreDisplayModeChanged" />
+                </Border>
+            </VerticalStackLayout>
+
             <BoxView HeightRequest="1" Color="#333333" Margin="0,5" />
 
             <!-- Section Ergonomie -->

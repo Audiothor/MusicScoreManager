@@ -83,6 +83,11 @@ public partial class SettingsScoresPage : ContentPage
         ImmersiveModeSwitch.IsToggled = Preferences.Default.Get("ImmersiveMode", true);
         PageNumberSizeSlider.Value = Preferences.Default.Get("PageNumberSize", 14.0);
 
+        ScoreDisplayModePicker.ItemsSource = Models.ScoreDisplayModeHelper.AllModes
+            .Select(Models.ScoreDisplayModeHelper.GetDisplayName)
+            .ToList();
+        ScoreDisplayModePicker.SelectedIndex = Array.IndexOf(Models.ScoreDisplayModeHelper.AllModes, _settingsService.ScoreDisplayMode);
+
         NextPageGesturePicker.ItemsSource = new List<string>
         {
             loc.GetString("Gesture_SwipeLeft", "Glisser vers la gauche"),
@@ -487,6 +492,15 @@ public partial class SettingsScoresPage : ContentPage
     private void OnPageNumberSizeChanged(object sender, ValueChangedEventArgs e)
     {
         Preferences.Default.Set("PageNumberSize", e.NewValue);
+    }
+
+    private void OnScoreDisplayModeChanged(object? sender, EventArgs e)
+    {
+        int idx = ScoreDisplayModePicker.SelectedIndex;
+        if (idx >= 0 && idx < Models.ScoreDisplayModeHelper.AllModes.Length)
+        {
+            _settingsService.ScoreDisplayMode = Models.ScoreDisplayModeHelper.AllModes[idx];
+        }
     }
 
     private void OnNextPageGestureChanged(object sender, EventArgs e)

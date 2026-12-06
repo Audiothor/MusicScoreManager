@@ -80,12 +80,14 @@ Music Score Manager includes a professional stage tuner directly accessible duri
   - Features a dedicated `⠿ Move` touch handle and smooth gesture detection: drag the tuner anywhere on screen so it never hides any important measure.
   - Fast close button `✕` in the top right corner.
 - **Precision DSP Engine (YIN Algorithm)**:
-  - **YIN Pitch Detection ($\theta = 0.15$)**: Cumulative normalized difference calculation $d'(\tau)$ for surgical precision with zero octave jumps or false harmonics.
-  - **2-Pole Low-Pass Filter (1200 Hz)**: Eliminates breath noise, reed rattle, and guitar pick transients.
-  - **Sub-Harmonic & Octave Correction**: Locks onto the real fundamental pitch even on instruments where the fundamental is masked by the 2nd or 3rd harmonic (saxophones, French horn, bassoon, oboe, cello, double bass).
+  - **YIN Pitch Detection ($\theta = 0.15$)**: Cumulative normalized difference calculation $d'(\tau)$ over a continuous `4096`-sample sliding window (up to `2400 Hz` covering the flute 3rd octave) with unbiased parabolic interpolation on $d(\tau)$ for surgical pitch accuracy without octave errors.
+  - **Optimized Audio Capture**: Uses actual hardware sample rate (`AudioSource.VoiceRecognition`) to prevent Android speech noise-gating from cutting sustained notes.
   - **Median Filtering & Exponential Moving Average (EMA)**: Smooth, rock-solid cent needle without visual jitter ($\alpha = 0.45$).
-- **Reference Pitch Calibration (A4 Frequency)**:
-  - Finely adjustable base pitch: Baroque (415 Hz), Natural pitch (432 Hz), International Standard (440 Hz), Symphony Orchestra (442 Hz), and up to 444 Hz.
+- **Reference Pitch Calibration & Streamlined Selector**:
+  - Finely adjustable base pitch: Baroque (415 Hz), Natural pitch (432 Hz), International Standard (440 Hz), Symphony Orchestra (442 Hz).
+  - **Universal Chromatic Mode**: Auto-detection by default (the *Octave* selector only appears when manually picking a specific note).
+  - **Dedicated Instruments**: Quick single-select **pill buttons** (`Auto` by default + instrument notes).
+  - **Reference Tone Button**: Dynamically shows the exact reference note played (e.g., *"Listen to reference note A4 (442 Hz)"*).
 - **Extensive Instrument Library & Dedicated Presets**:
   - **Universal Chromatic Tuner**: Detects all notes in the equal-tempered scale with exact Hz frequency readout.
   - **Guitars & Basses**: Standard Guitar (E A D G B E), 4-String Bass (E A D G), 5-String Bass (B E A D G).
@@ -138,9 +140,11 @@ The piece title is clearly displayed underneath the header buttons.
 1. **Page Bookmark**:
    Toggling this switch places a handy bookmark flag on the current page, which can be triggered via Bluetooth pedals or direct touch. Tapping a bookmark allows giving it a short 3-letter name, jumping to next/previous bookmarks, or removing it.
 2. **↻ Rotate (+90°)**:
-   - Rotates the score 90° clockwise.
-   - **« Apply to this page only » toggle**: Rotates only an individual page scanned in landscape mode.
+   - Rotates the entire score 90° clockwise by default.
+   - **« Rotate this page only » toggle**: When enabled, rotates only the current page (useful for a single page scanned in landscape).
    - **« Remember rotations » toggle**: Saves the rotation permanently in the local database.
+3. **🎨 Score Display Mode (live switching)**:
+   - Quick picker to switch instantly between **Normal**, **Soft paper (Anti-glare)**, **Sepia / Cream paper**, **Night (Inverted B&W)**, and **Night Amber (Orchestra pit)** (also triggerable via a Bluetooth pedal mapped to *Toggle night mode*).
 3. **🔍 Restore original size (100%)**:
    - Instantly resets zoom and perfectly reframes the page to fit the screen.
 4. **✏️ Edit score**: Direct access to edit score metadata.

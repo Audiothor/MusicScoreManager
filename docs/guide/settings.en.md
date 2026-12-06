@@ -64,6 +64,9 @@ This page configures the global behavior of your sheet music library:
 - **Page number font size**:  
   Adjustable slider from **10 px to 40 px** with live size preview to calibrate readability to your music stand distance. Default is 14 px.
 
+- **Score display mode**:  
+  Choose the default visual paper/stage rendering in the viewer across **5 zero-latency modes**: **Normal (Original white)**, **Soft paper (Anti-glare)**, **Sepia / Cream paper**, **Night (Inverted B&W)**, and **Night Amber (Orchestra pit)**.
+
 **ERGONOMICS**
 
 - **Ergonomic page turn gestures**:  

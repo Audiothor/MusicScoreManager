@@ -16,13 +16,13 @@
 		<ApplicationId>com.audiothor.musicscoremanager</ApplicationId>
 		<ApplicationIdGuid>3E6F90A1-B8D2-4E05-98E3-C9E2BCBE0F1F</ApplicationIdGuid>
 
-		<ApplicationDisplayVersion>3.4.11</ApplicationDisplayVersion>
-		<ApplicationVersion>34011</ApplicationVersion>
-		<Version>3.4.11</Version>
-		<AssemblyVersion>3.4.11.0</AssemblyVersion>
-		<FileVersion>3.4.11.0</FileVersion>
-		<InformationalVersion>3.4.11</InformationalVersion>
-		<!-- Version actuelle : v3.4.11 "Conformité Google Play : suppression complète des permissions/services FOREGROUND_SERVICE_MEDIA_PLAYBACK inutiles (lecture audio au premier plan uniquement)" -->
+		<ApplicationDisplayVersion>3.5.0</ApplicationDisplayVersion>
+		<ApplicationVersion>35000</ApplicationVersion>
+		<Version>3.5.0</Version>
+		<AssemblyVersion>3.5.0.0</AssemblyVersion>
+		<FileVersion>3.5.0.0</FileVersion>
+		<InformationalVersion>3.5.0</InformationalVersion>
+		<!-- Version actuelle : v3.5.0 "Scanner de partitions avec recadrage 4 coins/bords & éditeur plein écran, 5 modes d'affichage des partitions (Normal, Papier doux, Sépia, Nuit inversé, Nuit Ambre) dans Paramètres, Setlists, Visualiseur & Pédale Mode Nuit" -->
 
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>

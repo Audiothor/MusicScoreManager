@@ -25,6 +25,11 @@ public class Setlist
     /// </summary>
     public string? PedalProfileId { get; set; }
 
+    /// <summary>
+    /// Mode d'affichage des partitions spécifique à cette setlist (null/vide = utilise le mode par défaut des paramètres).
+    /// </summary>
+    public string? DisplayMode { get; set; }
+
     [Ignore]
     public string StatusText => Status switch
     {

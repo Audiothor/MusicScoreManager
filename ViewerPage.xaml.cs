@@ -95,6 +95,10 @@ public partial class ViewerPage : ContentPage
     private double _lastAllocatedWidth = -1;
     private double _lastAllocatedHeight = -1;
     private DateTime _lastSwipeTurnUtc = DateTime.MinValue;
+    private ScoreDisplayMode _currentDisplayMode = ScoreDisplayMode.Normal;
+    private ScoreDisplayMode _lastNonNightMode = ScoreDisplayMode.Normal;
+    private bool _isUpdatingDisplayModePicker = false;
+    private string? _loadedImageFullPath = null;
 
     private void HideViewerLoadingOverlay()
     {
@@ -138,6 +142,22 @@ public partial class ViewerPage : ContentPage
         _databaseService = new DatabaseService();
         _settingsService = new SettingsService();
         _annotationService = new AnnotationService();
+
+        var defaultMode = _settingsService.ScoreDisplayMode;
+        if (_setlist != null && !string.IsNullOrWhiteSpace(_setlist.DisplayMode))
+        {
+            _currentDisplayMode = ScoreDisplayModeHelper.ParseOrDefault(_setlist.DisplayMode, defaultMode);
+        }
+        else
+        {
+            _currentDisplayMode = defaultMode;
+        }
+        if (!ScoreDisplayModeHelper.IsNightMode(_currentDisplayMode))
+        {
+            _lastNonNightMode = _currentDisplayMode;
+        }
+        ApplyScoreDisplayMode(refreshContent: false);
+        SetupViewerDisplayModePicker();
 
         if (ViewerLoadingBorder != null)
         {
@@ -474,6 +494,23 @@ public partial class ViewerPage : ContentPage
         }
     }
 
+    private void SetupViewerDisplayModePicker()
+    {
+        if (ViewerDisplayModePicker == null) return;
+        _isUpdatingDisplayModePicker = true;
+        try
+        {
+            ViewerDisplayModePicker.ItemsSource = ScoreDisplayModeHelper.AllModes
+                .Select(ScoreDisplayModeHelper.GetDisplayName)
+                .ToList();
+            ViewerDisplayModePicker.SelectedIndex = Array.IndexOf(ScoreDisplayModeHelper.AllModes, _currentDisplayMode);
+        }
+        finally
+        {
+            _isUpdatingDisplayModePicker = false;
+        }
+    }
+
     private void SetupMenuUI()
     {
         UpdateToolsDrawerUI();
@@ -482,8 +519,212 @@ public partial class ViewerPage : ContentPage
         {
             RotatePageOnlySwitch.IsToggled = _pageRotations.ContainsKey(_currentPage);
         }
+        SetupViewerDisplayModePicker();
         UpdateRotateButtonText();
     }
+
+    private void OnScoreImageHandlerChanged(object? sender, EventArgs e)
+    {
+        ApplyScoreDisplayMode(refreshContent: false);
+    }
+
+    private void OnViewerDisplayModeChanged(object? sender, EventArgs e)
+    {
+        if (_isUpdatingDisplayModePicker || ViewerDisplayModePicker == null) return;
+        int idx = ViewerDisplayModePicker.SelectedIndex;
+        if (idx >= 0 && idx < ScoreDisplayModeHelper.AllModes.Length)
+        {
+            var newMode = ScoreDisplayModeHelper.AllModes[idx];
+            if (!ScoreDisplayModeHelper.IsNightMode(newMode))
+            {
+                _lastNonNightMode = newMode;
+            }
+            _currentDisplayMode = newMode;
+            ApplyScoreDisplayMode(refreshContent: true);
+        }
+    }
+
+    private async Task ToggleNightModeAsync()
+    {
+        if (ScoreDisplayModeHelper.IsNightMode(_currentDisplayMode))
+        {
+            _currentDisplayMode = _lastNonNightMode;
+        }
+        else
+        {
+            _lastNonNightMode = _currentDisplayMode;
+            var configured = _settingsService.ScoreDisplayMode;
+            _currentDisplayMode = ScoreDisplayModeHelper.IsNightMode(configured)
+                ? configured
+                : ScoreDisplayMode.NightInverted;
+        }
+
+        if (ViewerDisplayModePicker != null)
+        {
+            _isUpdatingDisplayModePicker = true;
+            try
+            {
+                ViewerDisplayModePicker.SelectedIndex = Array.IndexOf(ScoreDisplayModeHelper.AllModes, _currentDisplayMode);
+            }
+            finally
+            {
+                _isUpdatingDisplayModePicker = false;
+            }
+        }
+
+        ApplyScoreDisplayMode(refreshContent: true);
+        await Task.CompletedTask;
+    }
+
+    private void ApplyScoreDisplayMode(bool refreshContent)
+    {
+        Color pageBg = _currentDisplayMode switch
+        {
+            ScoreDisplayMode.SoftPaper => Color.FromArgb("#DCDCDC"),
+            ScoreDisplayMode.Sepia => Color.FromArgb("#F4ECD8"),
+            ScoreDisplayMode.NightInverted => Colors.Black,
+            ScoreDisplayMode.NightAmber => Colors.Black,
+            _ => Colors.White
+        };
+
+        if (ScoreImage != null)
+        {
+            ScoreImage.BackgroundColor = pageBg;
+        }
+
+#if ANDROID
+        if (ScoreImage?.Handler?.PlatformView is Android.Widget.ImageView nativeImageView)
+        {
+            float[]? matrix = _currentDisplayMode switch
+            {
+                ScoreDisplayMode.SoftPaper => new float[]
+                {
+                    0.86f, 0, 0, 0, 0,
+                    0, 0.86f, 0, 0, 0,
+                    0, 0, 0.86f, 0, 0,
+                    0, 0, 0, 1, 0
+                },
+                ScoreDisplayMode.Sepia => new float[]
+                {
+                    0.96f, 0, 0, 0, 0,
+                    0, 0.91f, 0, 0, 0,
+                    0, 0, 0.80f, 0, 0,
+                    0, 0, 0, 1, 0
+                },
+                ScoreDisplayMode.NightInverted => new float[]
+                {
+                    -1, 0, 0, 0, 255,
+                    0, -1, 0, 0, 255,
+                    0, 0, -1, 0, 255,
+                    0, 0, 0, 1, 0
+                },
+                ScoreDisplayMode.NightAmber => new float[]
+                {
+                    -0.95f, 0, 0, 0, 242,
+                    0, -0.84f, 0, 0, 214,
+                    0, 0, -0.62f, 0, 158,
+                    0, 0, 0, 1, 0
+                },
+                _ => null
+            };
+
+            if (matrix != null)
+            {
+                var cm = new Android.Graphics.ColorMatrix(matrix);
+                nativeImageView.SetColorFilter(new Android.Graphics.ColorMatrixColorFilter(cm));
+            }
+            else
+            {
+                nativeImageView.ClearColorFilter();
+            }
+            nativeImageView.Invalidate();
+        }
+#else
+        if (refreshContent && _isScoreReady)
+        {
+            if (_score.Type == ScoreType.Image && !string.IsNullOrEmpty(_loadedImageFullPath) && File.Exists(_loadedImageFullPath))
+            {
+                SetImageScoreSource(_loadedImageFullPath);
+            }
+            else if (_score.Type == ScoreType.PDF && PdfService.IsNativePdfSupported)
+            {
+                _ = RenderPdfCurrentAsync(_currentPage);
+            }
+        }
+#endif
+    }
+
+#if !ANDROID
+    private void SetImageScoreSource(string fullPath)
+    {
+        if (_currentDisplayMode == ScoreDisplayMode.Normal)
+        {
+            ScoreImage.Source = ImageSource.FromFile(fullPath);
+            return;
+        }
+        try
+        {
+            byte[] raw = File.ReadAllBytes(fullPath);
+            byte[] filtered = ApplyDisplayModeToBytes(raw, _currentDisplayMode);
+            ScoreImage.Source = ImageSource.FromStream(() => new MemoryStream(filtered));
+        }
+        catch
+        {
+            ScoreImage.Source = ImageSource.FromFile(fullPath);
+        }
+    }
+
+    private static byte[] ApplyDisplayModeToBytes(byte[] rawBytes, ScoreDisplayMode mode)
+    {
+        if (mode == ScoreDisplayMode.Normal || rawBytes.Length == 0) return rawBytes;
+
+        try
+        {
+            using var img = SixLabors.ImageSharp.Image.Load<SixLabors.ImageSharp.PixelFormats.Rgba32>(rawBytes);
+            img.ProcessPixelRows(accessor =>
+            {
+                for (int y = 0; y < accessor.Height; y++)
+                {
+                    var row = accessor.GetRowSpan(y);
+                    for (int x = 0; x < row.Length; x++)
+                    {
+                        ref var p = ref row[x];
+                        switch (mode)
+                        {
+                            case ScoreDisplayMode.SoftPaper:
+                                p.R = (byte)(p.R * 0.86f);
+                                p.G = (byte)(p.G * 0.86f);
+                                p.B = (byte)(p.B * 0.86f);
+                                break;
+                            case ScoreDisplayMode.Sepia:
+                                p.R = (byte)(p.R * 0.96f);
+                                p.G = (byte)(p.G * 0.91f);
+                                p.B = (byte)(p.B * 0.80f);
+                                break;
+                            case ScoreDisplayMode.NightInverted:
+                                p.R = (byte)(255 - p.R);
+                                p.G = (byte)(255 - p.G);
+                                p.B = (byte)(255 - p.B);
+                                break;
+                            case ScoreDisplayMode.NightAmber:
+                                p.R = (byte)Math.Clamp(242 - p.R * 0.95f, 0, 255);
+                                p.G = (byte)Math.Clamp(214 - p.G * 0.84f, 0, 255);
+                                p.B = (byte)Math.Clamp(158 - p.B * 0.62f, 0, 255);
+                                break;
+                        }
+                    }
+                }
+            });
+            using var ms = new MemoryStream();
+            SixLabors.ImageSharp.ImageExtensions.SaveAsPng(img, ms);
+            return ms.ToArray();
+        }
+        catch
+        {
+            return rawBytes;
+        }
+    }
+#endif
 
     private void UpdateRotateButtonText()
     {
@@ -611,7 +852,14 @@ public partial class ViewerPage : ContentPage
                 System.Diagnostics.Debug.WriteLine("[Viewer] Mode IMAGE");
                 try
                 {
+                    _loadedImageFullPath = fullPath;
+#if ANDROID
                     ScoreImage.Source = ImageSource.FromFile(fullPath);
+#else
+                    SetImageScoreSource(fullPath);
+#endif
+                    ApplyScoreDisplayMode(refreshContent: false);
+        SetupViewerDisplayModePicker();
                     ScoreImage.Rotation = _currentRotation;
                     ScoreImage.IsVisible = true;
                     if (PdfWebView != null) PdfWebView.IsVisible = false;
@@ -1178,6 +1426,7 @@ public partial class ViewerPage : ContentPage
 
         SetToolsDrawerVisibility(false);
 
+        SetupViewerDisplayModePicker();
         UpdateRotateButtonText();
         UpdateMenuBookmarkState();
         UpdateCentralMenuSize(this.Height);
@@ -1255,6 +1504,7 @@ public partial class ViewerPage : ContentPage
     {
         // Le libellé reste fixe ("Rotation sur cette page uniquement") :
         // OFF = toute la partition (comportement par défaut), ON = cette page uniquement.
+        SetupViewerDisplayModePicker();
         UpdateRotateButtonText();
     }
 

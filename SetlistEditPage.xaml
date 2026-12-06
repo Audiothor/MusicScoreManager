@@ -171,6 +171,23 @@
                                 <Label x:Name="PedalProfileNoteLabel" TextColor="#4FC3F7" FontSize="10" LineBreakMode="WordWrap" />
                             </VerticalStackLayout>
 
+                            <BoxView HeightRequest="1" Color="#2A2A2A" Margin="0,2" />
+
+                            <!-- Mode d'affichage des partitions -->
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="{Binding [Setlist_Display_Mode], Source={x:Static services:LocalizationService.Instance}}" TextColor="White" FontSize="13" FontAttributes="Bold" />
+                                <Label Text="{Binding [Setlist_Display_Mode_Desc], Source={x:Static services:LocalizationService.Instance}}" TextColor="#888888" FontSize="10" />
+                                <Border Stroke="#444444" StrokeThickness="1" BackgroundColor="#2C2C2C" Padding="8,2">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="8" />
+                                    </Border.StrokeShape>
+                                    <Picker x:Name="DisplayModePicker" 
+                                            TextColor="White" 
+                                            TitleColor="#888888" 
+                                            FontSize="13" />
+                                </Border>
+                            </VerticalStackLayout>
+
                             <!-- Bouton Supprimer la setlist -->
                             <Button x:Name="DeleteSetlistButton"
                                     Text="{Binding [Setlist_Edit_Delete_Btn], Source={x:Static services:LocalizationService.Instance}}"

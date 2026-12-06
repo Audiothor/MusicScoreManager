@@ -80,6 +80,10 @@ Masque l'en-tête du système (heure, batterie, notifications) et la barre de na
 
 Curseur réglable de **10 px à 40 px** avec aperçu direct de la taille pour adapter la lisibilité du compteur à votre distance de lecture du pupitre. Paré défaut c'est 14px
 
+- **Mode d'affichage des partitions** :
+
+Choisissez le rendu visuel par défaut dans le visualiseur parmi **5 modes** sans aucune latence : **Normal (Blanc d'origine)**, **Papier doux (Anti-éblouissement)**, **Papier Sépia / Crème**, **Nuit (Inversé noir & blanc)** et **Nuit Ambre (Fosse d'orchestre)**.
+
 **ERGONOMIE**
 
 - **Gestes ergonomiques pour tourner les pages** :

@@ -46,6 +46,7 @@ public partial class SetlistEditPage : ContentPage
         ContinuousSwitch.IsToggled = _setlist.IsContinuousReading;
         _isLocked = _setlist.IsLocked;
         PopulatePedalProfiles();
+        PopulateDisplayModes();
         UpdateLockUI(false); // Initial load, don't show alert
         PopulateStatusChips();
         AdvancedOptionsChevron.Text = AdvancedOptionsLayout.IsVisible ? "▲" : "▼";
@@ -133,6 +134,44 @@ public partial class SetlistEditPage : ContentPage
         }
     }
 
+    private void PopulateDisplayModes()
+    {
+        var defaultMode = _settingsService.ScoreDisplayMode;
+        string defaultModeName = ScoreDisplayModeHelper.GetDisplayName(defaultMode);
+        string defaultLabel = string.Format(
+            LocalizationService.Instance.GetString("Setlist_Display_Mode_Default", "Par défaut (Paramètres : {0})"),
+            defaultModeName);
+
+        var items = new List<string> { defaultLabel };
+        foreach (var mode in ScoreDisplayModeHelper.AllModes)
+        {
+            items.Add(ScoreDisplayModeHelper.GetDisplayName(mode));
+        }
+        DisplayModePicker.ItemsSource = items;
+
+        int selectedIndex = 0;
+        if (!string.IsNullOrWhiteSpace(_setlist.DisplayMode) &&
+            Enum.TryParse<ScoreDisplayMode>(_setlist.DisplayMode, true, out var parsedMode))
+        {
+            int idx = Array.IndexOf(ScoreDisplayModeHelper.AllModes, parsedMode);
+            if (idx >= 0) selectedIndex = idx + 1;
+        }
+        DisplayModePicker.SelectedIndex = selectedIndex;
+    }
+
+    private void ApplySelectedDisplayMode()
+    {
+        int idx = DisplayModePicker.SelectedIndex;
+        if (idx <= 0)
+        {
+            _setlist.DisplayMode = null;
+        }
+        else if (idx - 1 < ScoreDisplayModeHelper.AllModes.Length)
+        {
+            _setlist.DisplayMode = ScoreDisplayModeHelper.AllModes[idx - 1].ToString();
+        }
+    }
+
     private void OnLockTapped(object sender, EventArgs e)
     {
         _isLocked = !_isLocked;
@@ -155,6 +194,7 @@ public partial class SetlistEditPage : ContentPage
         StatusStack.Opacity = _isLocked ? 0.5 : 1.0;
         ContinuousSwitch.IsEnabled = !_isLocked;
         PedalProfilePicker.IsEnabled = !_isLocked;
+        DisplayModePicker.IsEnabled = !_isLocked;
         AddScoreButton.IsVisible = !_isLocked;
         DeleteSetlistButton.IsVisible = !_isLocked;
 
@@ -508,6 +548,7 @@ public partial class SetlistEditPage : ContentPage
         _setlist.IsContinuousReading = ContinuousSwitch.IsToggled;
         _setlist.IsLocked = _isLocked;
         ApplySelectedPedalProfile();
+        ApplySelectedDisplayMode();
 
         await _databaseService.SaveSetlistAsync(_setlist);
         await _databaseService.UpdateSetlistScoresAsync(_setlist.Id, _orderedScores.Select(os => os.Score.Id).ToList());

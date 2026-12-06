@@ -80,12 +80,14 @@ Music Score Manager intègre un accordeur de scène professionnel accessible dir
   - Équipée d'une poignée tactile dédiée `⠿ Déplacer` et d'une détection gestuelle fluide : glissez l'accordeur n'importe où sur l'écran pour ne masquer aucune mesure importante de votre partition.
   - Bouton de fermeture rapide `✕` en haut à droite.
 - **Moteur DSP de Précision (Algorithme YIN)** :
-  - **Détection YIN ($\theta = 0.15$)** : calcul de la différence au carré cumulée normalisée $d'(\tau)$ pour une précision chirurgicale sans sauts d'octaves ni fausses harmoniques.
-  - **Filtre passe-bas 2 pôles (1200 Hz)** : élimine les bruits de souffle, le grésillement des anches d'instruments à vent et les attaques de médiator.
-  - **Correction des sous-harmoniques & octaves** : verrouille la note fondamentale réelle même sur les instruments dont le fondamental est masqué par le 2ᵉ ou 3ᵉ harmonique (saxophones, cor, basson, hautbois, violoncelle, contrebasse).
+  - **Détection YIN ($\theta = 0.15$)** : calcul de la différence au carré cumulée normalisée $d'(\tau)$ sur fenêtre glissante de `4096` échantillons (jusqu'à `2400 Hz` pour couvrir la 3ᵉ octave de la flûte traversière) avec interpolation parabolique non biaisée sur $d(\tau)$ pour une précision chirurgicale sans sauts d'octaves.
+  - **Capture audio optimisée** : utilisation du taux d'échantillonnage matériel réel (`AudioSource.VoiceRecognition`) pour éviter que le noise-gate vocal ne coupe les notes tenues.
   - **Filtrage médian & Lissage exponentiel (EMA)** : aiguille des cents ultra-stable et sans scintillement visuel ($\alpha = 0.45$).
-- **Étalonnage du Diapason (Fréquence de Référence A4)** :
-  - Référence réglable avec précision : Baroque (415 Hz), Diapason naturel (432 Hz), Standard international (440 Hz), Orchestre symphonique (442 Hz), et jusqu'à 444 Hz.
+- **Étalonnage du Diapason & Sélecteur Intuitif** :
+  - Référence réglable avec précision : Baroque (415 Hz), Diapason naturel (432 Hz), Standard international (440 Hz), Orchestre symphonique (442 Hz).
+  - **Mode Chromatique Universel** : détection automatique par défaut (le sélecteur *Hauteur / Octave* n'apparaît que si vous sélectionnez manuellement une note précise).
+  - **Instruments dédiés** : sélection rapide via **boutons pilules directs** (`Auto` par défaut + les notes de l'instrument).
+  - **Note de référence audio** : bouton dynamique affichant la note jouée (ex. *« Écouter la note de référence La4 (442 Hz) »*).
 - **Large Palette d'Instruments & Presets Dédiés** :
   - **Accordeur Chromatique Universel** : détecte toutes les notes de la gamme tempérée avec affichage de la fréquence exacte en Hz.
   - **Guitares & Basses** : Guitare standard (E A D G B E), Basse 4 cordes (E A D G), Basse 5 cordes (B E A D G).
@@ -143,9 +145,12 @@ Le nom de la partition est affichée en dessous.
 
 2. **↻ Rotation (+90°)** :
    
-   - Fait pivoter la partition de 90° dans le sens des aiguilles d'une montre.
-   - **Option « Appliquer à cette page uniquement »** : permet de pivoter uniquement une page spécifique scannée en paysage.
+   - Fait pivoter toute la partition de 90° dans le sens des aiguilles d'une montre par défaut.
+   - **Option « Rotation sur cette page uniquement »** : activée, pivote uniquement la page courante (utile pour une page isolée scannée en paysage).
    - **Interrupteur « Mémoriser les rotations »** : enregistre l'orientation dans la base de données locale.
+
+3. **🎨 Mode d'affichage des partitions (à la volée)** :
+   - Sélecteur rapide permettant de basculer instantanément entre **Normal**, **Papier doux (Anti-éblouissement)**, **Papier Sépia / Crème**, **Nuit (Inversé noir & blanc)** et **Nuit Ambre (Fosse d'orchestre)** (également pilotable par une pédale Bluetooth configurée sur *Activer / désactiver le mode nuit*).
 
 3. **🔍 Rétablir la taille d'origine (100%)** :
    

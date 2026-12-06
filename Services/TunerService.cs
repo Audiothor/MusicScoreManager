@@ -442,31 +442,69 @@ namespace MusicScoreManager.Services
             try
             {
                 int minBuf = AudioRecord.GetMinBufferSize(SampleRate, ChannelIn.Mono, Encoding.Pcm16bit);
-                int recordBufSize = Math.Max(minBuf, BufferSize * 2);
+                int recordBufSize = Math.Max(minBuf, BufferSize * 4);
 
-                audioRecord = new AudioRecord(
-                    AudioSource.Mic,
-                    SampleRate,
-                    ChannelIn.Mono,
-                    Encoding.Pcm16bit,
-                    recordBufSize);
+                // VoiceRecognition évite le noise-gate / AGC vocal d'Android qui étouffe les notes tenues (flûte, violon...)
+                try
+                {
+                    audioRecord = new AudioRecord(
+                        AudioSource.VoiceRecognition,
+                        SampleRate,
+                        ChannelIn.Mono,
+                        Encoding.Pcm16bit,
+                        recordBufSize);
+                }
+                catch
+                {
+                    audioRecord = null;
+                }
+
+                if (audioRecord == null || audioRecord.State != State.Initialized)
+                {
+                    try { audioRecord?.Release(); audioRecord?.Dispose(); } catch { }
+                    audioRecord = new AudioRecord(
+                        AudioSource.Mic,
+                        SampleRate,
+                        ChannelIn.Mono,
+                        Encoding.Pcm16bit,
+                        recordBufSize);
+                }
 
                 if (audioRecord.State != State.Initialized)
                 {
                     return;
                 }
 
+                int actualSampleRate = audioRecord.SampleRate > 0 ? audioRecord.SampleRate : SampleRate;
                 audioRecord.StartRecording();
-                short[] pcmBuffer = new short[BufferSize];
+
+                const int chunkSize = 1024;
+                short[] readChunk = new short[chunkSize];
+                short[] slidingBuffer = new short[BufferSize];
+                int filledSamples = 0;
 
                 while (!token.IsCancellationRequested && IsListening)
                 {
-                    int read = audioRecord.Read(pcmBuffer, 0, pcmBuffer.Length);
+                    int read = audioRecord.Read(readChunk, 0, readChunk.Length);
                     if (read > 0)
                     {
-                        AnalyzePcmBuffer(pcmBuffer, read);
+                        if (read >= BufferSize)
+                        {
+                            Array.Copy(readChunk, read - BufferSize, slidingBuffer, 0, BufferSize);
+                            filledSamples = BufferSize;
+                        }
+                        else
+                        {
+                            Array.Copy(slidingBuffer, read, slidingBuffer, 0, BufferSize - read);
+                            Array.Copy(readChunk, 0, slidingBuffer, BufferSize - read, read);
+                            filledSamples = Math.Min(BufferSize, filledSamples + read);
+                        }
+
+                        if (filledSamples >= BufferSize)
+                        {
+                            AnalyzePcmBuffer(slidingBuffer, BufferSize, actualSampleRate);
+                        }
                     }
-                    Thread.Sleep(20);
                 }
             }
             catch (Exception ex)
@@ -498,21 +536,30 @@ namespace MusicScoreManager.Services
 #endif
         }
 
-        public void AnalyzePcmBuffer(short[] buffer, int count)
+        public void AnalyzePcmBuffer(short[] buffer, int count, int sampleRate = SampleRate)
         {
-            if (count < 512) return;
+            if (count < 1024 || sampleRate <= 8000) return;
 
-            // 1. Calcul du volume RMS
-            double sumSquares = 0;
-            for (int i = 0; i < count; i++)
+            int processCount = Math.Min(count, BufferSize);
+
+            // 1. Calcul de la composante continue (DC offset) et du volume RMS
+            double sumRaw = 0;
+            for (int i = 0; i < processCount; i++)
             {
-                double norm = buffer[i] / 32768.0;
-                sumSquares += norm * norm;
+                sumRaw += buffer[i];
             }
-            double rms = Math.Sqrt(sumSquares / count);
+            double dcMean = sumRaw / processCount;
+
+            double sumSquares = 0;
+            for (int i = 0; i < processCount; i++)
+            {
+                double centered = (buffer[i] - dcMean) / 32768.0;
+                sumSquares += centered * centered;
+            }
+            double rms = Math.Sqrt(sumSquares / processCount);
 
             // Seuil de silence / bruit ambiant
-            if (rms < 0.015)
+            if (rms < 0.010)
             {
                 _silentFrameCount++;
                 if (_silentFrameCount >= 4)
@@ -530,32 +577,33 @@ namespace MusicScoreManager.Services
 
             _silentFrameCount = 0;
 
-            // 2. Pré-filtrage passe-bas à 2 pôles (~1200 Hz)
-            // Élimine le grésillement des anches, le souffle d'air et les harmoniques très aigus (> 1.2 kHz)
-            // qui faussent la détection sur les instruments à vent (saxophone, hautbois, clarinette).
-            double alpha = 0.146; // Cutoff ~1200 Hz à 44.1 kHz
-            double y1 = buffer[0];
-            double y2 = buffer[0];
-            int processCount = Math.Min(count, BufferSize);
+            // 2. Pré-filtrage passe-bas léger 1 pôle (~3500 Hz) après retrait du DC offset :
+            // élimine le souffle haute fréquence tout en préservant les 3 octaves de la flûte traversière (jusqu'à Do7 ~2093 Hz).
+            double cutoffHz = 3500.0;
+            double rc = 1.0 / (2.0 * Math.PI * cutoffHz);
+            double dt = 1.0 / sampleRate;
+            double alpha = Math.Clamp(dt / (rc + dt), 0.15, 0.75);
+
+            double y = buffer[0] - dcMean;
             for (int i = 0; i < processCount; i++)
             {
-                y1 += alpha * (buffer[i] - y1);
-                y2 += alpha * (y1 - y2);
-                _filteredBuffer[i] = y2;
+                double x = buffer[i] - dcMean;
+                y += alpha * (x - y);
+                _filteredBuffer[i] = y;
             }
 
-            // 3. Algorithme YIN pour la détection de pitch
-            // Plage utile : 28 Hz (Si0 contrebasse / basse 5c) à 1100 Hz (Do6 flûte/violon)
-            int minLag = (int)(SampleRate / 1100.0); // ~40
-            int maxLag = (int)(SampleRate / 28.0);   // ~1575
-            int windowSize = 1200;
-            maxLag = Math.Min(maxLag, processCount - windowSize - 5);
+            // 3. Algorithme YIN (de Cheveigné & Kawahara, 2002)
+            // Plage complète : 28 Hz (Si0 basse 5c / contrebasse) à 2400 Hz (Ré7 flûte traversière / violon aigu)
+            int minLag = Math.Max(4, (int)(sampleRate / 2400.0));
+            int windowSize = Math.Min(2048, processCount / 2);
+            int maxLag = Math.Min((int)(sampleRate / 28.0), processCount - windowSize - 2);
             if (maxLag <= minLag) return;
 
+            _dBuffer[0] = 0.0;
             _dPrimeBuffer[0] = 1.0;
             double runningSum = 0;
 
-            // Calcul de la fonction de différence au carré d(tau) et de la moyenne cumulative normalisée d'(tau)
+            // Fonction de différence au carré d(tau) et moyenne cumulative normalisée d'(tau)
             for (int tau = 1; tau <= maxLag; tau++)
             {
                 double sum = 0;
@@ -569,10 +617,9 @@ namespace MusicScoreManager.Services
                 _dPrimeBuffer[tau] = runningSum > 0 ? (sum * tau) / runningSum : 1.0;
             }
 
-            // 4. Recherche du premier creux YIN avec seuil absolu
-            double threshold = 0.15;
+            // 4. Recherche du PREMIER minimum local sous le seuil absolu YIN (évite les sous-harmoniques 2*T0, 3*T0, 6*T0 !)
+            const double threshold = 0.15;
             int chosenLag = -1;
-            bool enteredBelowThreshold = false;
             double bestGlobalVal = double.MaxValue;
             int bestGlobalLag = -1;
 
@@ -585,27 +632,26 @@ namespace MusicScoreManager.Services
                     bestGlobalLag = tau;
                 }
 
-                if (!enteredBelowThreshold)
+                if (val < threshold)
                 {
-                    if (val < threshold)
+                    while (tau + 1 <= maxLag && _dPrimeBuffer[tau + 1] < _dPrimeBuffer[tau])
                     {
-                        enteredBelowThreshold = true;
+                        tau++;
+                        if (_dPrimeBuffer[tau] < bestGlobalVal)
+                        {
+                            bestGlobalVal = _dPrimeBuffer[tau];
+                            bestGlobalLag = tau;
+                        }
                     }
-                }
-                else
-                {
-                    if (val > _dPrimeBuffer[tau - 1])
-                    {
-                        chosenLag = tau - 1;
-                        break;
-                    }
+                    chosenLag = tau;
+                    break;
                 }
             }
 
-            // Si aucun creux n'est descendu sous 0.15, on accepte le minimum global s'il est net (< 0.38)
+            // Repli si aucun creux n'est descendu sous 0.15 : accepter le minimum global s'il est franc (< 0.35)
             if (chosenLag < 0)
             {
-                if (bestGlobalLag >= minLag && bestGlobalVal < 0.38)
+                if (bestGlobalLag >= minLag && bestGlobalVal < 0.35)
                 {
                     chosenLag = bestGlobalLag;
                 }
@@ -620,19 +666,17 @@ namespace MusicScoreManager.Services
                 }
             }
 
-            // 5. Correction des erreurs d'octave et d'harmoniques dominants (Saxophone & Instruments à vent)
-            // Sur un saxophone ou un violoncelle, le 2e harmonique (octave supérieure) ou 3e harmonique (quinte)
-            // a souvent une amplitude acoustique plus forte que la fondamentale (f0) en raison de la perce conique.
-            // On vérifie si un creux existe aussi à 2*tau ou 3*tau pour identifier la véritable fondamentale.
-            if (chosenLag > 0)
+            // 5. Protection stricte contre une fondamentale quasi-absente (cas rare où le 2e harmonique domine à >85%) :
+            // Uniquement si d'(tau) présente un résidu notable (> 0.08) ET que 2*tau est > 2.5x plus pur que tau.
+            // Ne s'active JAMAIS sur une vraie fondamentale (où d'(T0) <= d'(2*T0)), empêchant toute division par 2, 3 ou 6.
+            if (chosenLag > 0 && _dPrimeBuffer[chosenLag] > 0.08)
             {
-                // Vérification du sous-harmonique 2x (l'octave inférieure)
                 int subLag2 = chosenLag * 2;
-                if (subLag2 + 3 <= maxLag)
+                if (subLag2 + 2 <= maxLag)
                 {
                     int minSub2 = subLag2;
                     double minVal2 = double.MaxValue;
-                    for (int t = Math.Max(minLag, subLag2 - 4); t <= Math.Min(maxLag, subLag2 + 4); t++)
+                    for (int t = Math.Max(minLag, subLag2 - 2); t <= Math.Min(maxLag, subLag2 + 2); t++)
                     {
                         if (_dPrimeBuffer[t] < minVal2)
                         {
@@ -641,51 +685,30 @@ namespace MusicScoreManager.Services
                         }
                     }
 
-                    if (minVal2 < 0.30 && (minVal2 - _dPrimeBuffer[chosenLag] < 0.14))
+                    if (minVal2 < _dPrimeBuffer[chosenLag] * 0.40)
                     {
                         chosenLag = minSub2;
                     }
                 }
-
-                // Vérification du sous-harmonique 3x (3e harmonique dominant)
-                int subLag3 = chosenLag * 3;
-                if (subLag3 + 4 <= maxLag)
-                {
-                    int minSub3 = subLag3;
-                    double minVal3 = double.MaxValue;
-                    for (int t = Math.Max(minLag, subLag3 - 5); t <= Math.Min(maxLag, subLag3 + 5); t++)
-                    {
-                        if (_dPrimeBuffer[t] < minVal3)
-                        {
-                            minVal3 = _dPrimeBuffer[t];
-                            minSub3 = t;
-                        }
-                    }
-
-                    if (minVal3 < 0.32 && (minVal3 - _dPrimeBuffer[chosenLag] < 0.12))
-                    {
-                        chosenLag = minSub3;
-                    }
-                }
             }
 
-            // 6. Interpolation parabolique pour une précision sous-échantillon
+            // 6. Interpolation parabolique non biaisée sur d(tau) (étape 5 officielle YIN)
             double refinedLag = chosenLag;
             if (chosenLag > minLag && chosenLag < maxLag)
             {
-                double s0 = _dPrimeBuffer[chosenLag - 1];
-                double s1 = _dPrimeBuffer[chosenLag];
-                double s2 = _dPrimeBuffer[chosenLag + 1];
-                double denom = 2.0 * (s0 - 2.0 * s1 + s2);
+                double s0 = _dBuffer[chosenLag - 1];
+                double s1 = _dBuffer[chosenLag];
+                double s2 = _dBuffer[chosenLag + 1];
+                double denom = 2.0 * (2.0 * s1 - s2 - s0);
                 if (Math.Abs(denom) > 1e-9)
                 {
-                    double delta = (s0 - s2) / denom;
-                    refinedLag += Math.Clamp(delta, -1.0, 1.0);
+                    double delta = (s2 - s0) / denom;
+                    refinedLag += Math.Clamp(delta, -0.5, 0.5);
                 }
             }
 
-            double rawFrequency = SampleRate / refinedLag;
-            if (rawFrequency < 25 || rawFrequency > 1200)
+            double rawFrequency = sampleRate / refinedLag;
+            if (rawFrequency < 25 || rawFrequency > 2500)
             {
                 PitchDetected?.Invoke(this, new PitchDetectedEventArgs { HasSignal = false, Amplitude = rms });
                 return;

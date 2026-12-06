@@ -162,17 +162,29 @@ public partial class ViewerPage
         }
     }
 
+    private readonly List<Button> _tunerNoteButtons = new();
+
     private void PopulateTunerNotePicker(TunerInstrument instrument)
     {
         if (TunerNotePicker == null) return;
         _isUpdatingTunerPickers = true;
 
         var loc = LocalizationService.Instance;
-        var items = new List<string> { loc.GetString("Tuner_Auto_Detect", "Détection auto") };
+        _selectedTunerNote = null;
+        _selectedChromaticNoteIndex = -1;
 
         if (instrument.IsChromatic)
         {
-            if (TunerOctavesContainer != null) TunerOctavesContainer.IsVisible = true;
+            if (TunerNotePickerContainer != null) TunerNotePickerContainer.IsVisible = true;
+            if (TunerInstrumentNotesLayout != null)
+            {
+                TunerInstrumentNotesLayout.IsVisible = false;
+                TunerInstrumentNotesLayout.Children.Clear();
+            }
+            _tunerNoteButtons.Clear();
+            if (TunerOctavesContainer != null) TunerOctavesContainer.IsVisible = false;
+
+            var items = new List<string> { loc.GetString("Tuner_Auto_Detect", "Détection auto") };
             string[] solfeges = {
                 loc.GetString("Note_Do", "Do"),
                 loc.GetString("Note_Do_Sharp", "Do#"),
@@ -192,24 +204,77 @@ public partial class ViewerPage
             {
                 items.Add($"{solfeges[i]} ({anglo[i]})");
             }
-        }
 
+            TunerNotePicker.ItemsSource = items;
+            TunerNotePicker.SelectedIndex = 0; // "Détection auto" par défaut
+        }
         else
         {
+            if (TunerNotePickerContainer != null) TunerNotePickerContainer.IsVisible = false;
             if (TunerOctavesContainer != null) TunerOctavesContainer.IsVisible = false;
-            foreach (var note in instrument.Notes)
-            {
-                items.Add($"{note.NoteName} ({note.Solfege})");
-            }
+            BuildInstrumentNoteButtons(instrument);
         }
-
-        TunerNotePicker.ItemsSource = items;
-        TunerNotePicker.SelectedIndex = 0; // "Détection auto" par défaut
-        _selectedTunerNote = null;
-        _selectedChromaticNoteIndex = -1;
 
         _isUpdatingTunerPickers = false;
         UpdateTunerDisplayForSelectedNote();
+    }
+
+    private void BuildInstrumentNoteButtons(TunerInstrument instrument)
+    {
+        if (TunerInstrumentNotesLayout == null) return;
+        TunerInstrumentNotesLayout.Children.Clear();
+        _tunerNoteButtons.Clear();
+
+        var loc = LocalizationService.Instance;
+        string autoText = loc.GetString("Tuner_Auto_Short", "Auto");
+
+        var autoBtn = CreateTunerNotePillButton(autoText, null);
+        _tunerNoteButtons.Add(autoBtn);
+        TunerInstrumentNotesLayout.Children.Add(autoBtn);
+
+        foreach (var note in instrument.Notes)
+        {
+            var btn = CreateTunerNotePillButton(note.NoteName, note);
+            _tunerNoteButtons.Add(btn);
+            TunerInstrumentNotesLayout.Children.Add(btn);
+        }
+
+        TunerInstrumentNotesLayout.IsVisible = true;
+        UpdateInstrumentNoteButtonsSelection();
+    }
+
+    private Button CreateTunerNotePillButton(string text, TuningNote? note)
+    {
+        var btn = new Button
+        {
+            Text = text,
+            FontSize = 11,
+            FontAttributes = FontAttributes.Bold,
+            HeightRequest = 32,
+            MinimumWidthRequest = 46,
+            Padding = new Thickness(10, 0),
+            CornerRadius = 16,
+            Margin = new Thickness(0, 2, 6, 2),
+            CommandParameter = note
+        };
+        btn.Clicked += (s, e) =>
+        {
+            _selectedTunerNote = note;
+            UpdateInstrumentNoteButtonsSelection();
+            UpdateTunerDisplayForSelectedNote();
+        };
+        return btn;
+    }
+
+    private void UpdateInstrumentNoteButtonsSelection()
+    {
+        foreach (var btn in _tunerNoteButtons)
+        {
+            var btnNote = btn.CommandParameter as TuningNote;
+            bool isSelected = ReferenceEquals(btnNote, _selectedTunerNote);
+            btn.BackgroundColor = isSelected ? Color.FromArgb("#007ACC") : Color.FromArgb("#252535");
+            btn.TextColor = isSelected ? Colors.White : Color.FromArgb("#CCCCCC");
+        }
     }
 
     private void OnTunerNotePickerChanged(object? sender, EventArgs e)
@@ -218,9 +283,10 @@ public partial class ViewerPage
         int idx = TunerNotePicker.SelectedIndex;
         if (idx <= 0)
         {
-            // Détection auto
+            // Détection auto : masquer le sélecteur d'octave
             _selectedTunerNote = null;
             _selectedChromaticNoteIndex = -1;
+            if (TunerOctavesContainer != null) TunerOctavesContainer.IsVisible = false;
         }
         else
         {
@@ -229,6 +295,7 @@ public partial class ViewerPage
             {
                 _selectedChromaticNoteIndex = noteIdx;
                 _selectedTunerNote = TunerService.CreateChromaticNote(noteIdx, _selectedChromaticOctave, TunerService.Instance.A4Frequency);
+                if (TunerOctavesContainer != null) TunerOctavesContainer.IsVisible = true;
             }
             else
             {
@@ -253,29 +320,43 @@ public partial class ViewerPage
         UpdateTunerDisplayForSelectedNote();
     }
 
+    private static double GetEffectiveTargetFrequency(TuningNote note)
+    {
+        double a4 = TunerService.Instance.A4Frequency > 100.0 ? TunerService.Instance.A4Frequency : 440.0;
+        if (note.MidiNote > 0)
+        {
+            return a4 * Math.Pow(2.0, (note.MidiNote - 69.0) / 12.0);
+        }
+        return note.Frequency * (a4 / 440.0);
+    }
+
     private void UpdateTunerDisplayForSelectedNote()
     {
         var loc = LocalizationService.Instance;
         if (_selectedTunerNote != null)
         {
+            double effFreq = GetEffectiveTargetFrequency(_selectedTunerNote);
             if (TunerNoteLabel != null) TunerNoteLabel.Text = _selectedTunerNote.NoteName;
-            if (TunerSolfegeLabel != null) TunerSolfegeLabel.Text = string.Format(loc.GetString("Viewer_Tuner_Target"), _selectedTunerNote.Solfege, $"{_selectedTunerNote.Frequency:F1}");
-            if (TunerFreqLabel != null) TunerFreqLabel.Text = $"{_selectedTunerNote.Frequency:F1} Hz";
-            if (TunerPlayRefBtn != null) TunerPlayRefBtn.Text = string.Format(loc.GetString("Viewer_Tuner_Listen_Tone"), _selectedTunerNote.Solfege, $"{_selectedTunerNote.Frequency:F1}");
+            if (TunerSolfegeLabel != null) TunerSolfegeLabel.Text = string.Format(loc.GetString("Viewer_Tuner_Target"), _selectedTunerNote.Solfege, $"{effFreq:F1}");
+            if (TunerFreqLabel != null) TunerFreqLabel.Text = $"{effFreq:F1} Hz";
+            if (TunerPlayRefBtn != null) TunerPlayRefBtn.Text = string.Format(loc.GetString("Viewer_Tuner_Listen_Tone"), _selectedTunerNote.Solfege, $"{effFreq:F1}");
             if (TunerStatusLabel != null && !TunerService.Instance.IsListening)
             {
-                TunerStatusLabel.Text = string.Format(loc.GetString("Viewer_Tuner_Target"), _selectedTunerNote.Solfege, $"{_selectedTunerNote.Frequency:F1}");
+                TunerStatusLabel.Text = string.Format(loc.GetString("Viewer_Tuner_Target"), _selectedTunerNote.Solfege, $"{effFreq:F1}");
                 TunerStatusLabel.TextColor = Color.FromArgb("#00B4D8");
             }
         }
         else
         {
+            double a4Ref = TunerService.Instance.A4Frequency > 100.0 ? TunerService.Instance.A4Frequency : 440.0;
             if (TunerNoteLabel != null) TunerNoteLabel.Text = "--";
             if (TunerSolfegeLabel != null) TunerSolfegeLabel.Text = (_currentTunerInstrument != null && _currentTunerInstrument.IsChromatic)
                 ? loc.GetString("Viewer_Tuner_Auto_Mode")
                 : loc.GetString("Viewer_Tuner_Play_Or_Mic");
             if (TunerFreqLabel != null) TunerFreqLabel.Text = "-- Hz";
-            if (TunerPlayRefBtn != null) TunerPlayRefBtn.Text = $"🔊 {loc.GetString("Viewer_Tuner_Listen_Ref")}";
+            if (TunerPlayRefBtn != null) TunerPlayRefBtn.Text = string.Format(
+                loc.GetString("Viewer_Tuner_Listen_Ref_A4", "🔊 Écouter la note de référence La4 ({0} Hz)"),
+                $"{a4Ref:F0}");
             if (TunerStatusLabel != null && !TunerService.Instance.IsListening)
             {
                 TunerStatusLabel.Text = loc.GetString("Viewer_Tuner_Waiting_Signal");
@@ -387,7 +468,7 @@ public partial class ViewerPage
             {
                 noteName = _selectedTunerNote.NoteName;
                 solfege = _selectedTunerNote.Solfege;
-                targetFreq = _selectedTunerNote.Frequency;
+                targetFreq = GetEffectiveTargetFrequency(_selectedTunerNote);
                 if (result.Frequency > 10.0 && targetFreq > 10.0)
                 {
                     cents = 1200.0 * Math.Log2(result.Frequency / targetFreq);
@@ -469,7 +550,7 @@ public partial class ViewerPage
         try
         {
             double a4Ref = TunerService.Instance.A4Frequency > 100.0 ? TunerService.Instance.A4Frequency : 440.0;
-            double freq = _selectedTunerNote?.Frequency ?? a4Ref;
+            double freq = _selectedTunerNote != null ? GetEffectiveTargetFrequency(_selectedTunerNote) : a4Ref;
             string wavPath = TunerService.Instance.GenerateReferenceToneWav(freq);
             if (TunerTonePlayer != null)
             {

@@ -99,6 +99,8 @@ Opens the editing window:
 
    . Assign a **dedicated Bluetooth pedal profile** (takes priority during this concert and restores the default profile automatically upon exit).
 
+   . Override the **score display mode** for this specific concert (e.g., *Night Amber* or *Soft paper*, or leave on *Default* to follow global Settings).
+
    . Safely delete the setlist.
 
    . **Ultra-Fast Score Addition**: Selection modal with instant search, sorting, and **folder/category filter button `[📁]`** to quickly target a repertoire.

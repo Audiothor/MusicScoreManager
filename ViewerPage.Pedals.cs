@@ -168,8 +168,7 @@ public partial class ViewerPage
                     break;
 
                 case PedalAction.ToggleNightMode:
-                    var loc = LocalizationService.Instance;
-        await DisplayAlertAsync(loc.GetString("Viewer_NightMode_Title", "Mode Nuit"), loc.GetString("Viewer_NightMode_Future", "L'activation du mode nuit sera disponible dans une prochaine mise à jour."), loc.GetString("Common_OK", "OK"));
+                    await ToggleNightModeAsync();
                     break;
 
                 case PedalAction.ZoomIn:

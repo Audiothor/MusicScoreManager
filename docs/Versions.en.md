@@ -6,6 +6,7 @@ This document contains the official changelog of all versions of **Music Score M
 
 ## Versions Index
 
+- [v3.5.0 — 06/12/2026](#v350-06122026)
 - [v3.4.11 — 02/12/2026](#v3411-02122026)
 - [v3.4.10 — 01/12/2026](#v3410-01122026)
 - [v3.4.9 — 01/12/2026](#v349-01122026)
@@ -79,6 +80,38 @@ This document contains the official changelog of all versions of **Music Score M
 - [v2.5.2 — 07/10/2026](#v252-07102026)
 - [v2.5.1 — 07/10/2026](#v251-07102026)
 - [v2.5.0 — 07/10/2026](#v250-07102026)
+
+---
+
+## v3.5.0 — 06/12/2026
+
+### 1. Enhanced Paper Score Scanner (`ScoreScannerPage`)
+- **1.1. Post-capture 4-corner / 4-edge crop overlay:**
+  - After taking a photo (or picking a single image), a full-screen crop view opens with 4 corner and 4 edge handles to frame the score cleanly.
+  - Leaving the handles untouched and tapping **Validate** adds the full image as before.
+- **1.2. Full-screen page preview & tools from thumbnails:**
+  - Tapping a scanned page thumbnail in the bottom list opens it full-screen.
+  - A floating tools button (`🛠️`) at the bottom-right provides **Crop (4 edges)**, **Rotate (+90°)**, **Page number** (direct reordering via inline `➖`/`➕` picker), and **Delete**, with **Cancel** and **Validate** actions.
+- **1.3. Edge-crop touch reliability & processing overlay:**
+  - Added lateral margin (`24 dp`) and Android touch interception lock on left/right crop edges to prevent system edge-back gesture conflicts.
+  - Added a **"Processing..."** modal overlay during capture normalization, rotation, cropping, filter changes, and PDF generation.
+
+### 2. Score Display Modes (Settings, Setlists, Viewer & Pedals)
+- **2.1. 5 zero-latency visual modes (`ScoreDisplayMode`):**
+  - **Normal** (original white), **Soft paper** (anti-glare), **Sepia / Cream paper**, **Night (Inverted B&W)**, and **Night Amber (Orchestra pit)**.
+  - Instant GPU `ColorMatrixColorFilter` on Android and matching rendering on Windows.
+- **2.2. Global, per-Setlist, and live switching:**
+  - Default setting under **Score Settings → Viewer Display**.
+  - Optional per-**Setlist** override in *Advanced Options* (defaults to Settings value).
+  - Properly aligned quick picker in the viewer central menu (populated on open and menu display) + full implementation of the **`Toggle night mode`** pedal action.
+
+### 3. Tuner Accuracy & Empty Library Onboarding
+- **3.1. Major Pitch Detection Fix & Tuner UI Refinement (`TunerService` & `ViewerPage.Tuner.cs`):**
+  - Removed the cascading `2x` then `3x` sub-harmonic multiplier that divided detected frequencies by `6` on pure tones (e.g., transverse flute A4 detected as D2, C5 as F2, G4 as C2...).
+  - Continuous `4096`-sample sliding window using actual hardware sample rate (`AudioSource.VoiceRecognition` to bypass Android speech noise-gating), DC-offset removal, unbiased parabolic interpolation on $d(\tau)$, extended upper range up to `2400 Hz` (flute 3rd octave), and dynamic target frequency scaling for `440`, `442`, `415`, and `432 Hz` references.
+  - **Cleaner Tuner UI**: hides the *Octave* selector in Universal Chromatic mode while *Auto Detect* is active (shown only when a specific note is manually selected), displays the exact reference pitch on the listen button (*"Listen to reference note A4 (442 Hz)"*), and replaces the dropdown with direct single-select pill buttons (`Auto` + instrument notes) whenever an instrument is selected.
+- **3.2. Translucent First-Import Watermark When Library Is Empty (`ScoresPage`):**
+  - Displays a subtle translucent onboarding message guiding users to import their first PDF scores using the top-right **`+`** button whenever no scores have been imported yet (localized in all 8 languages).
 
 ---
 

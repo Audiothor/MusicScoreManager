@@ -14,8 +14,9 @@ The **Tools** menu hosts Music Score Manager's powerful suite of built-in utilit
 
 The **Score Scanner** allows you to digitize physical sheet music directly from your music stand without an external scanner:
 
-- **Instant Camera Capture & Gallery Import**:  
+- **Camera Capture, 4-Corner/Edge Cropping & Gallery Import**:  
   Take photos of each page of your score using your camera (`Take Photo`) or import previously captured photos (`Pick Image`).
+  Right after capturing a photo (or picking a single image), a full-screen crop view opens with **4 corner and 4 edge handles** so you can frame the score cleanly (leave handles untouched and tap **Validate** to keep the whole image). A *"Processing..."* overlay keeps you informed during every image/PDF operation.
 
 - **High-Visibility Enhancement Filters**:  
   
@@ -30,7 +31,8 @@ The **Score Scanner** allows you to digitize physical sheet music directly from 
 
 - **Dynamic Page Management**:  
   
-  - Thumbnail preview of every page with sequence number.  
+  - Thumbnail preview of every page with sequence number.
+  - **Full-Screen Page Preview & Tools**: tap any page thumbnail on the left to inspect it full-screen; a floating `🛠️` button at the bottom-right gives access to **Crop (4 edges)**, **Rotate (+90°)**, **Page number** (`➖` / `➕` direct reordering), and **Delete**, with **Cancel** and **Validate** buttons.
   - Individual 90° rotation (`↻`) and targeted deletion (`🗑️`).  
   - `Delete All` button to reset the scanning session.
 

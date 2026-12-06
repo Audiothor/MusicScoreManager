@@ -6,6 +6,7 @@ Ce document consigne l'historique officiel de toutes les versions de l'applicati
 
 ## Sommaire des Versions
 
+- [v3.5.0 — 06/12/2026](#v350-06122026)
 - [v3.4.11 — 02/12/2026](#v3411-02122026)
 - [v3.4.10 — 01/12/2026](#v3410-01122026)
 - [v3.4.9 — 01/12/2026](#v349-01122026)
@@ -79,6 +80,38 @@ Ce document consigne l'historique officiel de toutes les versions de l'applicati
 - [v2.5.2 — 07/10/2026](#v252-07102026)
 - [v2.5.1 — 07/10/2026](#v251-07102026)
 - [v2.5.0 — 07/10/2026](#v250-07102026)
+
+---
+
+## v3.5.0 — 06/12/2026
+
+### 1. Scanner de Partitions Papier Amélioré (`ScoreScannerPage`)
+- **1.1. Recadrage rapide 4 coins / 4 bords après capture :**
+  - Après la prise d'une photo (ou la sélection d'une image unique), une vue plein écran s'ouvre avec 4 poignées aux coins et 4 sur les bords pour cerner exactement la partition.
+  - Sans toucher aux poignées, un simple clic sur **Valider** intègre directement l'image complète comme auparavant.
+- **1.2. Aperçu plein écran & outils depuis les vignettes :**
+  - Cliquer sur la vignette d'une page numérisée dans la liste du bas l'affiche en plein écran.
+  - Un bouton d'outils flottant (`🛠️`) en bas à droite donne accès à : **Recadrer (4 bords)**, **Rotation (+90°)**, **Numéro de page** (réordonnancement direct via sélecteur dédié `➖`/`➕`) et **Supprimer**, avec boutons **Annuler** et **Valider**.
+- **1.3. Ergonomie tactile & boîte de traitement en cours :**
+  - Marge de sécurité latérale (`24 dp`) et blocage d'interception tactile Android sur les bords gauche et droit pour un recadrage fluide sur tous les bords sans conflit avec le geste retour système.
+  - Ajout d'une boîte modale **« Traitement en cours... »** pendant la capture, la rotation, le recadrage, le changement de filtre et la génération PDF.
+
+### 2. Modes d'Affichage des Partitions (Paramètres, Setlists, Visualiseur & Pédales)
+- **2.1. 5 modes visuels sans latence (`ScoreDisplayMode`) :**
+  - **Normal** (blanc d'origine), **Papier doux** (anti-éblouissement), **Papier Sépia / Crème**, **Nuit (Inversé noir & blanc)** et **Nuit Ambre (Fosse d'orchestre)**.
+  - Filtrage matériel instantané sur Android (`ColorMatrixColorFilter`) et rendu équivalent sur Windows.
+- **2.2. Réglage global, par Setlist et à la volée :**
+  - Sélecteur par défaut dans **Paramètres des partitions → Affichage du visualiseur**.
+  - Surcharge optionnelle par **Setlist** dans *Options avancées* de l'édition de setlist (par défaut : valeur des paramètres).
+  - Sélecteur rapide bien centré dans le menu central du visualiseur (initialisé dès l'ouverture et à chaque affichage du menu) + activation réelle de l'action pédalier **`Activer / désactiver le mode nuit`**.
+
+### 3. Accordeur & Accueil Bibliothèque Vide
+- **3.1. Correction majeure de la détection de hauteur & ergonomie de l'accordeur (`TunerService` & `ViewerPage.Tuner.cs`) :**
+  - Suppression de la cascade de sous-harmoniques `2x` puis `3x` qui divisait par `6` la fréquence détectée sur les sons purs (ex. flûte traversière : La4 détecté en Ré2, Do5 en Fa2, Sol4 en Do2...).
+  - Fenêtre glissante continue de `4096` échantillons au taux d'échantillonnage matériel réel (`AudioSource.VoiceRecognition` sans noise-gate vocal), retrait du DC offset, interpolation parabolique non biaisée sur $d(\tau)$, élargissement de la bande passante jusqu'à `2400 Hz` (3e octave de la flûte traversière) et recalcul dynamique des fréquences cibles selon le diapason choisi (`440`, `442`, `415`, `432 Hz`).
+  - **Interface accordeur simplifiée & plus lisible** : masquage du sélecteur *Hauteur* en mode Chromatique Universel tant que *Détection auto* est actif (affiché uniquement si une note manuelle est sélectionnée), affichage de la note exacte sur le bouton d'écoute (*« Écouter la note de référence La4 (442 Hz) »*), et remplacement du menu déroulant par des boutons pilules directs (`Auto` + notes de l'instrument) dès qu'un instrument est sélectionné.
+- **3.2. Message d'accueil en filigrane lorsque la bibliothèque est vide (`ScoresPage`) :**
+  - Tant qu'aucune partition n'a été importée, affichage d'un message discret par transparence invitant à importer ses premières partitions PDF via le bouton **`+`** en haut à droite (traduit dans les 8 langues).
 
 ---
 

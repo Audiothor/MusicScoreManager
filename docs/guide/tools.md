@@ -14,9 +14,11 @@ Le menu **Outils** regroupe la suite d'utilitaires spécialisés de Music Score 
 
 Le **Scanner de Partitions** permet de numériser directement vos partitions papier depuis votre pupitre sans scanner externe :
 
-- **Capture Photo Instantanée & Import Galerie** :
+- **Capture Photo, Recadrage 4 Coins/Bords & Import Galerie** :
 
 Prenez directement en photo chaque page de votre partition grâce à l'appareil photo (`Prendre une photo`) ou importez vos photos déjà enregistrées (`Importer une image`).
+
+Dès la prise de photo (ou l'import d'une image), une vue plein écran s'ouvre avec **4 poignées aux coins et 4 sur les bords** pour cerner précisément la partition (si vous ne touchez à rien, cliquez simplement sur **Valider** pour conserver toute l'image). Une boîte de progression *« Traitement en cours... »* vous informe pendant chaque opération.
 
 - **Filtres d'Amélioration Haute Visibilité** :
 
@@ -35,6 +37,8 @@ Prenez directement en photo chaque page de votre partition grâce à l'appareil 
 - **Gestion Dynamique des Pages Numérisées** :
 
 Aperçu miniature de chaque page avec numéro d'ordre.
+
+**Aperçu plein écran & outils sur vignette** : cliquez sur la vignette d'une page à gauche pour l'afficher en plein écran ; un bouton flottant `🛠️` en bas à droite donne accès à **Recadrer (4 bords)**, **Rotation (+90°)**, **Numéro de page** (`➖` / `➕` pour réordonner directement) et **Supprimer**, avec boutons **Annuler** et **Valider**.
 
 Rotation individuelle de 90° (`↻`) et suppression ciblée (`🗑️`).
 

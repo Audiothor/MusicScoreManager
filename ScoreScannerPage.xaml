@@ -197,5 +197,260 @@
 
             </VerticalStackLayout>
         </ScrollView>
+
+        <!-- Overlay Plein Écran : Aperçu, Recadrage 4 coins & Outils de page -->
+        <Grid x:Name="ScannerEditorOverlay"
+              Grid.RowSpan="2"
+              BackgroundColor="#F50D0D12"
+              IsVisible="False"
+              ZIndex="100"
+              RowDefinitions="Auto, *, Auto">
+
+            <!-- Barre supérieure : Annuler / Titre / Valider -->
+            <Grid Grid.Row="0" ColumnDefinitions="Auto, *, Auto" Padding="12,10" BackgroundColor="#1A1A24">
+                <Button Grid.Column="0"
+                        x:Name="EditorCancelButton"
+                        Text="{Binding [Common_Cancel], Source={x:Static services:LocalizationService.Instance}}"
+                        BackgroundColor="#333344"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        FontSize="13"
+                        CornerRadius="8"
+                        HeightRequest="38"
+                        Padding="14,0"
+                        Clicked="OnEditorCancelClicked" />
+
+                <Label Grid.Column="1"
+                       x:Name="EditorTitleLabel"
+                       Text="{Binding [ScoreScanner_Crop_Title], Source={x:Static services:LocalizationService.Instance}}"
+                       TextColor="White"
+                       FontSize="15"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       LineBreakMode="TailTruncation" />
+
+                <Button Grid.Column="2"
+                        x:Name="EditorValidateButton"
+                        Text="{Binding [Common_Validate], Source={x:Static services:LocalizationService.Instance}}"
+                        BackgroundColor="#2ECC71"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        FontSize="13"
+                        CornerRadius="8"
+                        HeightRequest="38"
+                        Padding="14,0"
+                        Clicked="OnEditorValidateClicked" />
+            </Grid>
+
+            <!-- Zone image + Canvas de recadrage 4 coins/bords + Bouton Outils flottant -->
+            <Grid Grid.Row="1" Margin="24,14" x:Name="EditorImageStage">
+                <Image x:Name="EditorPreviewImage"
+                       Aspect="AspectFit"
+                       InputTransparent="True"
+                       HorizontalOptions="Fill"
+                       VerticalOptions="Fill" />
+
+                <GraphicsView x:Name="CropOverlayCanvas"
+                              HorizontalOptions="Fill"
+                              VerticalOptions="Fill"
+                              IsVisible="False"
+                              HandlerChanged="OnCropCanvasHandlerChanged"
+                              StartInteraction="OnCropStartInteraction"
+                              DragInteraction="OnCropDragInteraction"
+                              EndInteraction="OnCropEndInteraction" />
+
+                <!-- Menu flottant des outils (en bas à droite au-dessus du bouton Outils) -->
+                <Border x:Name="EditorToolsMenu"
+                        IsVisible="False"
+                        HorizontalOptions="End"
+                        VerticalOptions="End"
+                        Margin="0,0,10,68"
+                        Padding="8"
+                        BackgroundColor="#EE1E1E2C"
+                        Stroke="#007ACC"
+                        StrokeThickness="1"
+                        ZIndex="20">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="6" WidthRequest="210">
+                        <Button Text="{Binding [ScoreScanner_Tool_Crop], Source={x:Static services:LocalizationService.Instance}}"
+                                BackgroundColor="#2A2A3C"
+                                TextColor="White"
+                                FontSize="13"
+                                FontAttributes="Bold"
+                                HeightRequest="38"
+                                CornerRadius="8"
+                                HorizontalOptions="Fill"
+                                Clicked="OnEditorToolCropClicked" />
+                        <Button Text="{Binding [ScoreScanner_Tool_Rotate], Source={x:Static services:LocalizationService.Instance}}"
+                                BackgroundColor="#2A2A3C"
+                                TextColor="White"
+                                FontSize="13"
+                                FontAttributes="Bold"
+                                HeightRequest="38"
+                                CornerRadius="8"
+                                HorizontalOptions="Fill"
+                                Clicked="OnEditorToolRotateClicked" />
+                        <Button Text="{Binding [ScoreScanner_Tool_PageNumber], Source={x:Static services:LocalizationService.Instance}}"
+                                BackgroundColor="#2A2A3C"
+                                TextColor="White"
+                                FontSize="13"
+                                FontAttributes="Bold"
+                                HeightRequest="38"
+                                CornerRadius="8"
+                                HorizontalOptions="Fill"
+                                Clicked="OnEditorToolPageNumberClicked" />
+                        <Button Text="{Binding [ScoreScanner_Tool_Delete], Source={x:Static services:LocalizationService.Instance}}"
+                                BackgroundColor="#4A1E24"
+                                TextColor="#FF6B6B"
+                                FontSize="13"
+                                FontAttributes="Bold"
+                                HeightRequest="38"
+                                CornerRadius="8"
+                                HorizontalOptions="Fill"
+                                Clicked="OnEditorToolDeleteClicked" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Petit bouton Outils en bas à droite de l'image -->
+                <Button x:Name="EditorToolsToggleButton"
+                        Text="🛠️"
+                        FontSize="20"
+                        WidthRequest="50"
+                        HeightRequest="50"
+                        CornerRadius="25"
+                        BackgroundColor="#007ACC"
+                        TextColor="White"
+                        BorderColor="#66B2FF"
+                        BorderWidth="1"
+                        HorizontalOptions="End"
+                        VerticalOptions="End"
+                        Margin="0,0,10,10"
+                        ZIndex="21"
+                        IsVisible="False"
+                        Clicked="OnEditorToolsToggleClicked" />
+            </Grid>
+
+            <!-- Indication en bas -->
+            <Border Grid.Row="2" BackgroundColor="#1A1A24" StrokeThickness="0" Padding="12,8">
+                <Label x:Name="EditorHintLabel"
+                       Text="{Binding [ScoreScanner_Crop_Hint], Source={x:Static services:LocalizationService.Instance}}"
+                       TextColor="#AAAAAA"
+                       FontSize="12"
+                       HorizontalTextAlignment="Center" />
+            </Border>
+
+            <!-- Boîte inline : Changement de numéro de page -->
+            <Grid x:Name="EditorPageNumberModal"
+                  Grid.RowSpan="3"
+                  BackgroundColor="#B0000000"
+                  IsVisible="False"
+                  ZIndex="50">
+                <Border BackgroundColor="#1E1E2A"
+                        Stroke="#007ACC"
+                        StrokeThickness="1.5"
+                        Padding="18"
+                        WidthRequest="280"
+                        HorizontalOptions="Center"
+                        VerticalOptions="Center">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="14" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="14">
+                        <Label Text="{Binding [ScoreScanner_PageNumber_Title], Source={x:Static services:LocalizationService.Instance}}"
+                               TextColor="White"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               HorizontalTextAlignment="Center" />
+                        <Label x:Name="PageNumberModalRangeLabel"
+                               Text="Page 1 / 1"
+                               TextColor="#88AACC"
+                               FontSize="12"
+                               HorizontalTextAlignment="Center" />
+                        <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="10" HorizontalOptions="Center">
+                            <Button Grid.Column="0"
+                                    x:Name="PageNumberMinusBtn"
+                                    Text="➖"
+                                    WidthRequest="48"
+                                    HeightRequest="44"
+                                    CornerRadius="8"
+                                    BackgroundColor="#2D2D3D"
+                                    TextColor="White"
+                                    FontSize="16"
+                                    Clicked="OnPageNumberMinusClicked" />
+                            <Label Grid.Column="1"
+                                   x:Name="PageNumberModalValueLabel"
+                                   Text="1"
+                                   TextColor="White"
+                                   FontSize="22"
+                                   FontAttributes="Bold"
+                                   WidthRequest="60"
+                                   HorizontalTextAlignment="Center"
+                                   VerticalTextAlignment="Center" />
+                            <Button Grid.Column="2"
+                                    x:Name="PageNumberPlusBtn"
+                                    Text="➕"
+                                    WidthRequest="48"
+                                    HeightRequest="44"
+                                    CornerRadius="8"
+                                    BackgroundColor="#2D2D3D"
+                                    TextColor="White"
+                                    FontSize="16"
+                                    Clicked="OnPageNumberPlusClicked" />
+                        </Grid>
+                        <Grid ColumnDefinitions="*, *" ColumnSpacing="10">
+                            <Button Grid.Column="0"
+                                    Text="{Binding [Common_Cancel], Source={x:Static services:LocalizationService.Instance}}"
+                                    BackgroundColor="#333344"
+                                    TextColor="White"
+                                    CornerRadius="8"
+                                    HeightRequest="40"
+                                    Clicked="OnPageNumberModalCancelClicked" />
+                            <Button Grid.Column="1"
+                                    Text="{Binding [Common_OK], Source={x:Static services:LocalizationService.Instance}}"
+                                    BackgroundColor="#007ACC"
+                                    TextColor="White"
+                                    FontAttributes="Bold"
+                                    CornerRadius="8"
+                                    HeightRequest="40"
+                                    Clicked="OnPageNumberModalConfirmClicked" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <!-- Boîte de traitement en cours -->
+        <Grid x:Name="ScannerLoadingOverlay"
+              Grid.RowSpan="2"
+              BackgroundColor="#B0000000"
+              IsVisible="False"
+              ZIndex="200">
+            <Border BackgroundColor="#1E1E2A"
+                    Stroke="#007ACC"
+                    StrokeThickness="1.5"
+                    Padding="24,20"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="14" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="12" HorizontalOptions="Center" WidthRequest="240">
+                    <ActivityIndicator IsRunning="True"
+                                       Color="#00B4D8"
+                                       WidthRequest="38"
+                                       HeightRequest="38"
+                                       HorizontalOptions="Center" />
+                    <Label x:Name="ScannerLoadingLabel"
+                           Text="{Binding [Scanner_Processing], Source={x:Static services:LocalizationService.Instance}}"
+                           TextColor="White"
+                           FontSize="14"
+                           FontAttributes="Bold"
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
     </Grid>
 </ContentPage>

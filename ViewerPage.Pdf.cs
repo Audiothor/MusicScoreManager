@@ -295,7 +295,10 @@ public partial class ViewerPage
 #else
                 if (rendered.ImageBytes.Length > 0)
                 {
-                    ScoreImage.Source = ImageSource.FromStream(() => new MemoryStream(rendered.ImageBytes));
+                    byte[] displayBytes = _currentDisplayMode == ScoreDisplayMode.Normal
+                        ? rendered.ImageBytes
+                        : ApplyDisplayModeToBytes(rendered.ImageBytes, _currentDisplayMode);
+                    ScoreImage.Source = ImageSource.FromStream(() => new MemoryStream(displayBytes));
                 }
 #endif
 
