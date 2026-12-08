@@ -917,6 +917,56 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#v350-06122026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v3.5.0 — 06/12/2026
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="v3.5.0 — 06/12/2026">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-enhanced-paper-score-scanner-scorescannerpage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Enhanced Paper Score Scanner (ScoreScannerPage)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-score-display-modes-settings-setlists-viewer-pedals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Score Display Modes (Settings, Setlists, Viewer &amp; Pedals)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-tuner-accuracy-empty-library-onboarding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Tuner Accuracy &amp; Empty Library Onboarding
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#v3411-02122026" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4706,6 +4756,56 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#v350-06122026" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v3.5.0 — 06/12/2026
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="v3.5.0 — 06/12/2026">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-enhanced-paper-score-scanner-scorescannerpage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Enhanced Paper Score Scanner (ScoreScannerPage)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-score-display-modes-settings-setlists-viewer-pedals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Score Display Modes (Settings, Setlists, Viewer &amp; Pedals)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-tuner-accuracy-empty-library-onboarding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Tuner Accuracy &amp; Empty Library Onboarding
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#v3411-02122026" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -8474,6 +8574,7 @@
 <hr />
 <h2 id="versions-index">Versions Index</h2>
 <ul>
+<li><a href="#v350-06122026">v3.5.0 — 06/12/2026</a></li>
 <li><a href="#v3411-02122026">v3.4.11 — 02/12/2026</a></li>
 <li><a href="#v3410-01122026">v3.4.10 — 01/12/2026</a></li>
 <li><a href="#v349-01122026">v3.4.9 — 01/12/2026</a></li>
@@ -8547,6 +8648,39 @@
 <li><a href="#v252-07102026">v2.5.2 — 07/10/2026</a></li>
 <li><a href="#v251-07102026">v2.5.1 — 07/10/2026</a></li>
 <li><a href="#v250-07102026">v2.5.0 — 07/10/2026</a></li>
+</ul>
+<hr />
+<h2 id="v350-06122026">v3.5.0 — 06/12/2026</h2>
+<h3 id="1-enhanced-paper-score-scanner-scorescannerpage">1. Enhanced Paper Score Scanner (<code>ScoreScannerPage</code>)</h3>
+<ul>
+<li><strong>1.1. Post-capture 4-corner / 4-edge crop overlay:</strong></li>
+<li>After taking a photo (or picking a single image), a full-screen crop view opens with 4 corner and 4 edge handles to frame the score cleanly.</li>
+<li>Leaving the handles untouched and tapping <strong>Validate</strong> adds the full image as before.</li>
+<li><strong>1.2. Full-screen page preview &amp; tools from thumbnails:</strong></li>
+<li>Tapping a scanned page thumbnail in the bottom list opens it full-screen.</li>
+<li>A floating tools button (<code>🛠️</code>) at the bottom-right provides <strong>Crop (4 edges)</strong>, <strong>Rotate (+90°)</strong>, <strong>Page number</strong> (direct reordering via inline <code>➖</code>/<code>➕</code> picker), and <strong>Delete</strong>, with <strong>Cancel</strong> and <strong>Validate</strong> actions.</li>
+<li><strong>1.3. Edge-crop touch reliability &amp; processing overlay:</strong></li>
+<li>Added lateral margin (<code>24 dp</code>) and Android touch interception lock on left/right crop edges to prevent system edge-back gesture conflicts.</li>
+<li>Added a <strong>"Processing..."</strong> modal overlay during capture normalization, rotation, cropping, filter changes, and PDF generation.</li>
+</ul>
+<h3 id="2-score-display-modes-settings-setlists-viewer-pedals">2. Score Display Modes (Settings, Setlists, Viewer &amp; Pedals)</h3>
+<ul>
+<li><strong>2.1. 5 zero-latency visual modes (<code>ScoreDisplayMode</code>):</strong></li>
+<li><strong>Normal</strong> (original white), <strong>Soft paper</strong> (anti-glare), <strong>Sepia / Cream paper</strong>, <strong>Night (Inverted B&amp;W)</strong>, and <strong>Night Amber (Orchestra pit)</strong>.</li>
+<li>Instant GPU <code>ColorMatrixColorFilter</code> on Android and matching rendering on Windows.</li>
+<li><strong>2.2. Global, per-Setlist, and live switching:</strong></li>
+<li>Default setting under <strong>Score Settings → Viewer Display</strong>.</li>
+<li>Optional per-<strong>Setlist</strong> override in <em>Advanced Options</em> (defaults to Settings value).</li>
+<li>Properly aligned quick picker in the viewer central menu (populated on open and menu display) + full implementation of the <strong><code>Toggle night mode</code></strong> pedal action.</li>
+</ul>
+<h3 id="3-tuner-accuracy-empty-library-onboarding">3. Tuner Accuracy &amp; Empty Library Onboarding</h3>
+<ul>
+<li><strong>3.1. Major Pitch Detection Fix &amp; Tuner UI Refinement (<code>TunerService</code> &amp; <code>ViewerPage.Tuner.cs</code>):</strong></li>
+<li>Removed the cascading <code>2x</code> then <code>3x</code> sub-harmonic multiplier that divided detected frequencies by <code>6</code> on pure tones (e.g., transverse flute A4 detected as D2, C5 as F2, G4 as C2...).</li>
+<li>Continuous <code>4096</code>-sample sliding window using actual hardware sample rate (<code>AudioSource.VoiceRecognition</code> to bypass Android speech noise-gating), DC-offset removal, unbiased parabolic interpolation on $d(\tau)$, extended upper range up to <code>2400 Hz</code> (flute 3rd octave), and dynamic target frequency scaling for <code>440</code>, <code>442</code>, <code>415</code>, and <code>432 Hz</code> references.</li>
+<li><strong>Cleaner Tuner UI</strong>: hides the <em>Octave</em> selector in Universal Chromatic mode while <em>Auto Detect</em> is active (shown only when a specific note is manually selected), displays the exact reference pitch on the listen button (<em>"Listen to reference note A4 (442 Hz)"</em>), and replaces the dropdown with direct single-select pill buttons (<code>Auto</code> + instrument notes) whenever an instrument is selected.</li>
+<li><strong>3.2. Translucent First-Import Watermark When Library Is Empty (<code>ScoresPage</code>):</strong></li>
+<li>Displays a subtle translucent onboarding message guiding users to import their first PDF scores using the top-right <strong><code>+</code></strong> button whenever no scores have been imported yet (localized in all 8 languages).</li>
 </ul>
 <hr />
 <h2 id="v3411-02122026">v3.4.11 — 02/12/2026</h2>

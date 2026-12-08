@@ -1338,12 +1338,14 @@ A noter que dans les paramètres de partitions, il est possible de définir l'af
 <li>Équipée d'une poignée tactile dédiée <code>⠿ Déplacer</code> et d'une détection gestuelle fluide : glissez l'accordeur n'importe où sur l'écran pour ne masquer aucune mesure importante de votre partition.</li>
 <li>Bouton de fermeture rapide <code>✕</code> en haut à droite.</li>
 <li><strong>Moteur DSP de Précision (Algorithme YIN)</strong> :</li>
-<li><strong>Détection YIN ($\theta = 0.15$)</strong> : calcul de la différence au carré cumulée normalisée $d'(\tau)$ pour une précision chirurgicale sans sauts d'octaves ni fausses harmoniques.</li>
-<li><strong>Filtre passe-bas 2 pôles (1200 Hz)</strong> : élimine les bruits de souffle, le grésillement des anches d'instruments à vent et les attaques de médiator.</li>
-<li><strong>Correction des sous-harmoniques &amp; octaves</strong> : verrouille la note fondamentale réelle même sur les instruments dont le fondamental est masqué par le 2ᵉ ou 3ᵉ harmonique (saxophones, cor, basson, hautbois, violoncelle, contrebasse).</li>
+<li><strong>Détection YIN ($\theta = 0.15$)</strong> : calcul de la différence au carré cumulée normalisée $d'(\tau)$ sur fenêtre glissante de <code>4096</code> échantillons (jusqu'à <code>2400 Hz</code> pour couvrir la 3ᵉ octave de la flûte traversière) avec interpolation parabolique non biaisée sur $d(\tau)$ pour une précision chirurgicale sans sauts d'octaves.</li>
+<li><strong>Capture audio optimisée</strong> : utilisation du taux d'échantillonnage matériel réel (<code>AudioSource.VoiceRecognition</code>) pour éviter que le noise-gate vocal ne coupe les notes tenues.</li>
 <li><strong>Filtrage médian &amp; Lissage exponentiel (EMA)</strong> : aiguille des cents ultra-stable et sans scintillement visuel ($\alpha = 0.45$).</li>
-<li><strong>Étalonnage du Diapason (Fréquence de Référence A4)</strong> :</li>
-<li>Référence réglable avec précision : Baroque (415 Hz), Diapason naturel (432 Hz), Standard international (440 Hz), Orchestre symphonique (442 Hz), et jusqu'à 444 Hz.</li>
+<li><strong>Étalonnage du Diapason &amp; Sélecteur Intuitif</strong> :</li>
+<li>Référence réglable avec précision : Baroque (415 Hz), Diapason naturel (432 Hz), Standard international (440 Hz), Orchestre symphonique (442 Hz).</li>
+<li><strong>Mode Chromatique Universel</strong> : détection automatique par défaut (le sélecteur <em>Hauteur / Octave</em> n'apparaît que si vous sélectionnez manuellement une note précise).</li>
+<li><strong>Instruments dédiés</strong> : sélection rapide via <strong>boutons pilules directs</strong> (<code>Auto</code> par défaut + les notes de l'instrument).</li>
+<li><strong>Note de référence audio</strong> : bouton dynamique affichant la note jouée (ex. <em>« Écouter la note de référence La4 (442 Hz) »</em>).</li>
 <li><strong>Large Palette d'Instruments &amp; Presets Dédiés</strong> :</li>
 <li><strong>Accordeur Chromatique Universel</strong> : détecte toutes les notes de la gamme tempérée avec affichage de la fréquence exacte en Hz.</li>
 <li><strong>Guitares &amp; Basses</strong> : Guitare standard (E A D G B E), Basse 4 cordes (E A D G), Basse 5 cordes (B E A D G).</li>
@@ -1394,11 +1396,17 @@ Sortie propre du visualiseur.</p>
 <p><strong>↻ Rotation (+90°)</strong> :</p>
 </li>
 <li>
-<p>Fait pivoter la partition de 90° dans le sens des aiguilles d'une montre.</p>
+<p>Fait pivoter toute la partition de 90° dans le sens des aiguilles d'une montre par défaut.</p>
 </li>
-<li><strong>Option « Appliquer à cette page uniquement »</strong> : permet de pivoter uniquement une page spécifique scannée en paysage.</li>
+<li><strong>Option « Rotation sur cette page uniquement »</strong> : activée, pivote uniquement la page courante (utile pour une page isolée scannée en paysage).</li>
 <li>
 <p><strong>Interrupteur « Mémoriser les rotations »</strong> : enregistre l'orientation dans la base de données locale.</p>
+</li>
+<li>
+<p><strong>🎨 Mode d'affichage des partitions (à la volée)</strong> :</p>
+</li>
+<li>
+<p>Sélecteur rapide permettant de basculer instantanément entre <strong>Normal</strong>, <strong>Papier doux (Anti-éblouissement)</strong>, <strong>Papier Sépia / Crème</strong>, <strong>Nuit (Inversé noir &amp; blanc)</strong> et <strong>Nuit Ambre (Fosse d'orchestre)</strong> (également pilotable par une pédale Bluetooth configurée sur <em>Activer / désactiver le mode nuit</em>).</p>
 </li>
 <li>
 <p><strong>🔍 Rétablir la taille d'origine (100%)</strong> :</p>

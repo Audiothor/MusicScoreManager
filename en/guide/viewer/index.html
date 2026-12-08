@@ -1338,12 +1338,14 @@ Note that in score settings, you can toggle global page number display across al
 <li>Features a dedicated <code>⠿ Move</code> touch handle and smooth gesture detection: drag the tuner anywhere on screen so it never hides any important measure.</li>
 <li>Fast close button <code>✕</code> in the top right corner.</li>
 <li><strong>Precision DSP Engine (YIN Algorithm)</strong>:</li>
-<li><strong>YIN Pitch Detection ($\theta = 0.15$)</strong>: Cumulative normalized difference calculation $d'(\tau)$ for surgical precision with zero octave jumps or false harmonics.</li>
-<li><strong>2-Pole Low-Pass Filter (1200 Hz)</strong>: Eliminates breath noise, reed rattle, and guitar pick transients.</li>
-<li><strong>Sub-Harmonic &amp; Octave Correction</strong>: Locks onto the real fundamental pitch even on instruments where the fundamental is masked by the 2nd or 3rd harmonic (saxophones, French horn, bassoon, oboe, cello, double bass).</li>
+<li><strong>YIN Pitch Detection ($\theta = 0.15$)</strong>: Cumulative normalized difference calculation $d'(\tau)$ over a continuous <code>4096</code>-sample sliding window (up to <code>2400 Hz</code> covering the flute 3rd octave) with unbiased parabolic interpolation on $d(\tau)$ for surgical pitch accuracy without octave errors.</li>
+<li><strong>Optimized Audio Capture</strong>: Uses actual hardware sample rate (<code>AudioSource.VoiceRecognition</code>) to prevent Android speech noise-gating from cutting sustained notes.</li>
 <li><strong>Median Filtering &amp; Exponential Moving Average (EMA)</strong>: Smooth, rock-solid cent needle without visual jitter ($\alpha = 0.45$).</li>
-<li><strong>Reference Pitch Calibration (A4 Frequency)</strong>:</li>
-<li>Finely adjustable base pitch: Baroque (415 Hz), Natural pitch (432 Hz), International Standard (440 Hz), Symphony Orchestra (442 Hz), and up to 444 Hz.</li>
+<li><strong>Reference Pitch Calibration &amp; Streamlined Selector</strong>:</li>
+<li>Finely adjustable base pitch: Baroque (415 Hz), Natural pitch (432 Hz), International Standard (440 Hz), Symphony Orchestra (442 Hz).</li>
+<li><strong>Universal Chromatic Mode</strong>: Auto-detection by default (the <em>Octave</em> selector only appears when manually picking a specific note).</li>
+<li><strong>Dedicated Instruments</strong>: Quick single-select <strong>pill buttons</strong> (<code>Auto</code> by default + instrument notes).</li>
+<li><strong>Reference Tone Button</strong>: Dynamically shows the exact reference note played (e.g., <em>"Listen to reference note A4 (442 Hz)"</em>).</li>
 <li><strong>Extensive Instrument Library &amp; Dedicated Presets</strong>:</li>
 <li><strong>Universal Chromatic Tuner</strong>: Detects all notes in the equal-tempered scale with exact Hz frequency readout.</li>
 <li><strong>Guitars &amp; Basses</strong>: Standard Guitar (E A D G B E), 4-String Bass (E A D G), 5-String Bass (B E A D G).</li>
@@ -1386,9 +1388,11 @@ Note that in score settings, you can toggle global page number display across al
 <li><strong>Page Bookmark</strong>:
    Toggling this switch places a handy bookmark flag on the current page, which can be triggered via Bluetooth pedals or direct touch. Tapping a bookmark allows giving it a short 3-letter name, jumping to next/previous bookmarks, or removing it.</li>
 <li><strong>↻ Rotate (+90°)</strong>:</li>
-<li>Rotates the score 90° clockwise.</li>
-<li><strong>« Apply to this page only » toggle</strong>: Rotates only an individual page scanned in landscape mode.</li>
+<li>Rotates the entire score 90° clockwise by default.</li>
+<li><strong>« Rotate this page only » toggle</strong>: When enabled, rotates only the current page (useful for a single page scanned in landscape).</li>
 <li><strong>« Remember rotations » toggle</strong>: Saves the rotation permanently in the local database.</li>
+<li><strong>🎨 Score Display Mode (live switching)</strong>:</li>
+<li>Quick picker to switch instantly between <strong>Normal</strong>, <strong>Soft paper (Anti-glare)</strong>, <strong>Sepia / Cream paper</strong>, <strong>Night (Inverted B&amp;W)</strong>, and <strong>Night Amber (Orchestra pit)</strong> (also triggerable via a Bluetooth pedal mapped to <em>Toggle night mode</em>).</li>
 <li><strong>🔍 Restore original size (100%)</strong>:</li>
 <li>Instantly resets zoom and perfectly reframes the page to fit the screen.</li>
 <li><strong>✏️ Edit score</strong>: Direct access to edit score metadata.</li>
